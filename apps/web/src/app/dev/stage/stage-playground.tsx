@@ -15,14 +15,9 @@ import {
 	UNUSUAL_EFFECT_IDS,
 	type UnusualEffectId,
 } from "@party.tf/stage";
-import {
-	type ChangeEvent,
-	type MouseEvent,
-	useCallback,
-	useEffect,
-	useState,
-} from "react";
+import { type ChangeEvent, useCallback, useEffect, useState } from "react";
 
+import { ChoiceGroup, label } from "@/components/stage/choice-group";
 import { MercStageView } from "@/components/stage/merc-stage-view";
 
 const ASSET_BASE = "/assets/tf";
@@ -42,54 +37,6 @@ const SHOWCASE: Readonly<Record<TfClass, readonly ItemPick[]>> = {
 
 /** The weapon the merc holds, from the slots TF2's loadout picks from. */
 type Slot = (typeof HELD_ORDER)[number];
-
-function label(text: string): string {
-	return text
-		.split("-")
-		.map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-		.join(" ");
-}
-
-/** A row of toggle buttons, one pressed: the picked choice. */
-function ChoiceGroup<T extends string>({
-	choices,
-	legend,
-	onPick,
-	picked,
-}: {
-	choices: readonly T[];
-	legend: string;
-	onPick: (choice: T) => void;
-	picked: T;
-}) {
-	const pick = useCallback(
-		(event: MouseEvent<HTMLButtonElement>) => {
-			const wanted = event.currentTarget.dataset.choice;
-			const choice = choices.find((entry) => entry === wanted);
-			if (choice) {
-				onPick(choice);
-			}
-		},
-		[choices, onPick]
-	);
-	return (
-		<fieldset className="grid grid-cols-3 gap-1">
-			<legend className="mb-1 text-muted-foreground">{legend}</legend>
-			{choices.map((id) => (
-				<button
-					aria-pressed={id === picked}
-					className="rounded border px-2 py-1 aria-pressed:bg-foreground aria-pressed:text-background"
-					data-choice={id}
-					key={id}
-					onClick={pick}
-					type="button"
-				>
-					{label(id)}
-				</button>
-			))}
-		</fieldset>
-	);
-}
 
 export function StagePlayground({ first }: { first: TfClass }) {
 	const [cls, setCls] = useState<TfClass>(first);

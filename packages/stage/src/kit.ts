@@ -3,6 +3,7 @@
 // here is on the GPU, so every stage on a page shares it.
 
 import type * as Three from "three";
+import type { OutlineEffect } from "three/examples/jsm/effects/OutlineEffect.js";
 import type { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import type { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import type { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -13,6 +14,8 @@ export interface StageKit {
 	cloneSkinned: typeof clone;
 	GLTFLoader: typeof GLTFLoader;
 	MeshoptDecoder: typeof MeshoptDecoder;
+	/** Ink outlines round every mesh, for the cel look. */
+	OutlineEffect: typeof OutlineEffect;
 	RoomEnvironment: typeof RoomEnvironment;
 	THREE: typeof Three;
 }
@@ -26,10 +29,12 @@ export function loadStageKit(): Promise<StageKit> {
 		import("three/examples/jsm/libs/meshopt_decoder.module.js"),
 		import("three/examples/jsm/utils/SkeletonUtils.js"),
 		import("three/examples/jsm/environments/RoomEnvironment.js"),
-	]).then(([THREE, loader, meshopt, skeleton, room]) => ({
+		import("three/examples/jsm/effects/OutlineEffect.js"),
+	]).then(([THREE, loader, meshopt, skeleton, room, outline]) => ({
 		cloneSkinned: skeleton.clone,
 		GLTFLoader: loader.GLTFLoader,
 		MeshoptDecoder: meshopt.MeshoptDecoder,
+		OutlineEffect: outline.OutlineEffect,
 		RoomEnvironment: room.RoomEnvironment,
 		THREE,
 	}));

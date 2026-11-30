@@ -53,3 +53,20 @@ export function softDisc(
 		context.fillRect(0, 0, size, size);
 	});
 }
+
+/** A canvas filled top to bottom with a gradient from `top` to `bottom`. */
+export function verticalGradient(
+	height: number,
+	top: string,
+	bottom: string
+): HTMLCanvasElement {
+	const { canvas, context } = blankCanvas(2, height);
+	if (context) {
+		const gradient = context.createLinearGradient(0, 0, 0, height);
+		gradient.addColorStop(0, top);
+		gradient.addColorStop(1, bottom);
+		context.fillStyle = gradient;
+		context.fillRect(0, 0, 2, height);
+	}
+	return canvas;
+}

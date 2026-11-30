@@ -7,26 +7,22 @@
 //   await stage.setMerc({ cls: "soldier", items: ["player/items/soldier/soldier_hat"] });
 //   stage.dispose();
 
-import type { GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
-
-import { assetBase, classModelUrl } from "./assets";
-import { promiseCache } from "./cache";
 import { CLASS_HEIGHTS, CLASS_YAW, STAGE_YAW, type TfClass } from "./classes";
 import type { StageItem } from "./dress";
-import { loadStageKit } from "./kit";
+import type { LightId } from "./lighting";
 import { type BuiltMerc, buildMerc, type MercPose } from "./merc-build";
-import { blobShadow, lightRoom, shadowTexture } from "./room";
+import { blobShadow, shadowTexture } from "./room";
+import {
+	createStageCore,
+	prefersReducedMotion,
+	type StageCoreOptions,
+} from "./stage-core";
 import { fetchStances, type Stances } from "./stance";
-import { disposeTree } from "./tree";
 import { createTurner } from "./turn";
 import { type UnusualEffectId, unusualId } from "./unusual-ids";
 import { type UnusualHalo, unusualHalo } from "./unusual-sprite";
 
-export interface MercStageOptions {
-	/** Base URL of the assets; "/assets/tf" by default. */
-	assetBase?: string;
-	/** Tone mapping exposure; 1.2 by default. */
-	exposure?: number;
+export interface MercStageOptions extends StageCoreOptions {
 	/** Drag to turn, click to spin. On by default. */
 	interactive?: boolean;
 	/** Called as the stage loads a merc, shows it, or fails to. */
@@ -56,6 +52,8 @@ export interface MercSpec {
 
 export interface MercStage {
 	dispose: () => void;
+	/** Changes the light mood (Studio, 2Fort noon, Dusk, Spotlight). */
+	setLight: (light: LightId) => void;
 	/** Shows this merc once it is built; answers false if it could not be. */
 	setMerc: (spec: MercSpec) => Promise<boolean>;
 	/** Poses the merc on stage again, without rebuilding it. */
@@ -69,45 +67,21 @@ export interface MercStage {
 const FRAME_HEIGHT = 1.1;
 const FOV = 24;
 
-function prefersReducedMotion(): boolean {
-	return (
-		typeof window !== "undefined" &&
-		window.matchMedia("(prefers-reduced-motion: reduce)").matches
-	);
-}
-
 export async function createMercStage(
 	canvas: HTMLCanvasElement,
 	options: MercStageOptions = {}
 ): Promise<MercStage> {
-	const kit = await loadStageKit();
-	const { GLTFLoader, MeshoptDecoder, THREE } = kit;
-	const base = assetBase(options.assetBase);
+	const core = await createStageCore(canvas, FOV, options);
+	const { base, camera, kit, load, renderer, scene } = core;
+	const { THREE } = kit;
 	const reducedMotion = options.reducedMotion ?? prefersReducedMotion();
 	const relative = options.relativeHeights ?? true;
 
-	const renderer = new THREE.WebGLRenderer({
-		alpha: true,
-		antialias: true,
-		canvas,
-		powerPreference: "low-power",
-	});
-	renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-	const scene = new THREE.Scene();
-	const camera = new THREE.PerspectiveCamera(FOV, 1, 0.05, 100);
-	const room = lightRoom(kit, renderer, scene, options.exposure);
 	const turntable = new THREE.Group();
 	scene.add(turntable);
 	const shadow = blobShadow(THREE, shadowTexture(THREE));
 	shadow.mesh.visible = false;
 	scene.add(shadow.mesh);
-
-	const loader = new GLTFLoader();
-	loader.setMeshoptDecoder(MeshoptDecoder);
-	const load = (url: string) => loader.loadAsync(url);
-	const classModels = promiseCache(
-		(cls): Promise<GLTF> => load(classModelUrl(base, cls))
-	);
 
 	const turner = createTurner(
 		canvas,
@@ -199,7 +173,7 @@ export async function createMercStage(
 		options.onState?.("loading");
 		try {
 			const [gltf, stances] = await Promise.all([
-				classModels.get(spec.cls),
+				core.classModel(spec.cls),
 				fetchStances(base, spec.cls).catch((): Stances | null => null),
 			]);
 			if (!live()) {
@@ -253,7 +227,6 @@ export async function createMercStage(
 		dispose() {
 			disposed = true;
 			token += 1;
-			renderer.setAnimationLoop(null);
 			resizeObserver.disconnect();
 			intersection.disconnect();
 			turner.dispose();
@@ -262,21 +235,9 @@ export async function createMercStage(
 				current = null;
 			}
 			shadow.dispose();
-			room.dispose();
-			// The clones share these, so one pass over each loaded model frees
-			// all of them, also a model that lands after the dispose.
-			for (const pending of classModels.pending()) {
-				pending
-					.then((gltf) => disposeTree(THREE, gltf.scene))
-					.catch(() => undefined);
-			}
-			renderer.dispose();
-			// Give the context back now, but only once the canvas is gone: a
-			// remount (React's strict mode) may already draw on it.
-			if (!canvas.isConnected) {
-				renderer.forceContextLoss();
-			}
+			core.dispose();
 		},
+		setLight: core.lighting.set,
 		setMerc,
 		setPose(pose) {
 			if (current) {

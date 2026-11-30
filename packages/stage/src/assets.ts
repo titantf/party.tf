@@ -3,6 +3,8 @@
 //
 //   <base>/classes/<class>.glb       the nine class models (idle and proud clips)
 //   <base>/stances/<class>.json      TF2's stand poses per weapon slot
+//   <base>/anims/<class>.glb         TF2's animations per class (anims.py)
+//   <base>/anims/<class>.json        their clip index: name, length, loop...
 //   <base>/models/<item path>.glb    converted item models, by TF2 model path
 //   <base>/icons/<icon path>.webp    backpack icons
 //   <base>/items-<class>.json        the item catalog of one class
@@ -28,6 +30,14 @@ export function classModelUrl(base: string, cls: string): string {
 
 export function stanceUrl(base: string, cls: string): string {
 	return `${base}/stances/${cls}.json`;
+}
+
+export function clipsUrl(base: string, cls: string): string {
+	return `${base}/anims/${cls}.glb`;
+}
+
+export function clipIndexUrl(base: string, cls: string): string {
+	return `${base}/anims/${cls}.json`;
 }
 
 /**
