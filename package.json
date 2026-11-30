@@ -29,6 +29,7 @@
     }
   },
   "scripts": {
+    "assets:link": "bun tools/tf-assets/link.ts",
     "build": "turbo run build",
     "check": "ultracite check",
     "check-types": "turbo run check-types",

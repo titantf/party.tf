@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@ai-sdk/react": "catalog:",
+    "@party.tf/stage": "workspace:*",
     "@party.tf/ui": "workspace:*",
     "@polar-sh/better-auth": "catalog:",
     "@polar-sh/sdk": "catalog:",
