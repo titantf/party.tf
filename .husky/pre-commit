@@ -1,6 +1,8 @@
 #!/bin/sh
-# Files under 500 lines
+# Files under 500 lines, split by responsibility
 bun tools/check-file-length.ts || exit 1
+# No copy-pasted blocks in or next to staged files (DRY)
+bun tools/check-duplication.ts || exit 1
 
 # ultracite
 # Fix only the staged files

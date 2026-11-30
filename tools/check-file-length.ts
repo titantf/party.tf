@@ -1,6 +1,12 @@
 // Pre-commit guard: every staged source file stays under the line limit.
 // Usage: bun tools/check-file-length.ts            (checks staged files)
 //        bun tools/check-file-length.ts --all      (checks every tracked file)
+//
+// The limit is a design signal, not a cutting rule: a file that nears it does
+// too much. Split it by responsibility into modules, and move repeated logic
+// into one shared helper (tools/check-duplication.ts guards that part).
+
+import { listFiles, sourceFilter } from "./lib/source-files";
 
 const MAX_LINES = 500;
 
@@ -10,47 +16,11 @@ const SOURCE_EXTENSIONS = new Set([
 	".js",
 	".jsx",
 	".mjs",
+	".py",
 	".sp",
 	".ts",
 	".tsx",
 ]);
-
-// Vendored or generated paths that we do not write by hand.
-const SKIPPED_PREFIXES = [
-	".agents/",
-	".claude/",
-	".cursor/",
-	"apps/fumadocs/.source/",
-];
-const SKIPPED_SUFFIXES = [".d.ts", ".gen.ts", "/env.ts", "/sw.js"];
-
-function extensionOf(path: string): string {
-	const dot = path.lastIndexOf(".");
-	return dot === -1 ? "" : path.slice(dot);
-}
-
-function isChecked(path: string): boolean {
-	if (!SOURCE_EXTENSIONS.has(extensionOf(path))) {
-		return false;
-	}
-	if (SKIPPED_PREFIXES.some((prefix) => path.startsWith(prefix))) {
-		return false;
-	}
-	return !SKIPPED_SUFFIXES.some((suffix) => path.endsWith(suffix));
-}
-
-async function listFiles(all: boolean): Promise<string[]> {
-	const args = all
-		? ["git", "ls-files", "-z"]
-		: ["git", "diff", "--cached", "--name-only", "-z", "--diff-filter=ACMR"];
-	const proc = Bun.spawn(args, { stderr: "inherit", stdout: "pipe" });
-	const output = await new Response(proc.stdout).text();
-	const exitCode = await proc.exited;
-	if (exitCode !== 0) {
-		throw new Error(`git exited with code ${exitCode}`);
-	}
-	return output.split("\0").filter((path) => path.length > 0);
-}
 
 async function countLines(path: string): Promise<number> {
 	const file = Bun.file(path);
@@ -66,7 +36,7 @@ async function countLines(path: string): Promise<number> {
 }
 
 const files = (await listFiles(process.argv.includes("--all"))).filter(
-	isChecked
+	sourceFilter(SOURCE_EXTENSIONS)
 );
 const counts = await Promise.all(
 	files.map(async (path) => ({ lines: await countLines(path), path }))
@@ -74,7 +44,9 @@ const counts = await Promise.all(
 const tooLong = counts.filter((entry) => entry.lines > MAX_LINES);
 
 if (tooLong.length > 0) {
-	console.error(`Files over ${MAX_LINES} lines. Split them before committing.`);
+	console.error(
+		`Files over ${MAX_LINES} lines. Redesign them into modules split by responsibility, with shared logic in one helper. Never cut a file at a line count.`
+	);
 	for (const entry of tooLong) {
 		console.error(`  ${entry.path} (${entry.lines} lines)`);
 	}

@@ -6,7 +6,13 @@ TF2 community tools in one site: Loadouts, Easy SFM, HUD builder, Trading board.
 
 - Use bun, never npm, pnpm or yarn.
 - Git worktrees only in `D:\wt\<name>`. One heavy build at a time.
-- Source files stay under 500 lines (pre-commit hook, `tools/check-file-length.ts`).
+- Source files stay under 500 lines (pre-commit hook, `tools/check-file-length.ts`). The limit is about design: a file
+  that nears it does too much. Split it by responsibility into modules with clear names and a small public surface.
+  Never split by cut and paste at a line count or into "part 1 / part 2" files.
+- DRY: before writing a function, search the repo for one that does the job and reuse or generalise it. Shared types
+  and zod schemas live in one place and are imported, never copied between server, client and web. The pre-commit hook
+  rejects copy-pasted blocks of 6 or more lines that touch a staged file (`tools/check-duplication.ts`; run it with
+  `--all` to scan the whole repo).
 - Stay close to TF2's own art style. One coherent product, not tools taped together.
 - Never sell items made from Valve's TF2 assets for real money. Nothing sold may affect gameplay.
 - No em dashes in written copy.
