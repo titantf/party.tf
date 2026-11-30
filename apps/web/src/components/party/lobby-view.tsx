@@ -121,9 +121,7 @@ export function LobbyView() {
 				>
 					<StationArt tool={mode} />
 					<span>
-						<small>Mode</small>
 						<b>{tool.name}</b>
-						<em>{tool.kicker}</em>
 					</span>
 					<i className="pt-tag pt-tag--tool">Change</i>
 				</button>

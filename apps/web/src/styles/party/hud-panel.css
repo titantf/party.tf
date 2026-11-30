@@ -9,13 +9,6 @@
 	align-items: center;
 }
 
-.pt-hud__layers > span {
-	font-family: var(--pt-label);
-	font-size: 17px;
-	color: var(--pt-muted);
-	text-transform: uppercase;
-}
-
 .pt-hud__layers .pt-picks {
 	flex: 1;
 }

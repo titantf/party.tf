@@ -15,31 +15,8 @@
 	display: grid;
 	gap: 16px;
 	align-content: start;
-	padding: 0 18px 18px;
+	padding: 16px 18px 18px;
 	border-top: 12px solid var(--pt-ink);
-}
-
-.pt-sheet header {
-	display: flex;
-	align-items: baseline;
-	justify-content: space-between;
-	padding: 16px 0 10px;
-	border-bottom: 2px solid var(--pt-ink);
-}
-
-.pt-sheet header b {
-	font-family: var(--pt-display);
-	font-size: 30px;
-	font-weight: 400;
-	line-height: 1;
-	text-transform: uppercase;
-}
-
-.pt-sheet header span {
-	font-family: var(--pt-label);
-	font-size: 16px;
-	color: var(--pt-ink-soft);
-	text-transform: uppercase;
 }
 
 .pt-sheet > fieldset {
@@ -237,8 +214,7 @@
 		0 3px 0 rgba(0, 0, 0, 0.4);
 }
 
-.pt-sheet__moments small,
-.pt-sheet__looks small {
+.pt-sheet__moments small {
 	font-family: var(--pt-label);
 	font-size: 14px;
 	line-height: 1.05;
@@ -247,12 +223,6 @@
 
 .pt-sheet__moments small {
 	order: -1;
-}
-
-.pt-sheet__looks small {
-	font-family: var(--pt-text);
-	font-size: 11px;
-	text-transform: none;
 }
 
 .pt-sheet__moments button:hover,
@@ -266,8 +236,7 @@
 	background: var(--pt-fill-tool);
 }
 
-.pt-sheet__moments button.is-on small,
-.pt-sheet__looks button.is-on small {
+.pt-sheet__moments button.is-on small {
 	color: var(--pt-ink);
 }
 
@@ -284,7 +253,7 @@
 
 @media (max-width: 760px) {
 	.pt-sheet {
-		padding: 0 14px 18px;
+		padding: 14px 14px 18px;
 	}
 
 	.pt-sheet__sets {

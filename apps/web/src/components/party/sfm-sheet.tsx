@@ -69,9 +69,7 @@ function Moments({
 							on={entry.name === clip?.name}
 							onClick={() => onClip(entry.name)}
 						>
-							<small>
-								{CATEGORY_NAMES[entry.category]} · {clipLength(entry)}
-							</small>
+							<small>{clipLength(entry)}</small>
 							{entry.title}
 						</Pick>
 					))}
@@ -91,7 +89,6 @@ export function SfmSheet({
 	onLook,
 	onSet,
 	set,
-	shots,
 	wearing,
 }: {
 	clip: ClipInfo | undefined;
@@ -106,19 +103,11 @@ export function SfmSheet({
 	onLook: (look: LookId) => void;
 	onSet: (id: string) => void;
 	set: StageSet;
-	shots: number;
 	/** One line on what the merc wears. */
 	wearing: string;
 }) {
 	return (
 		<div className="pt-paper pt-scroll pt-sheet">
-			<header>
-				<b>Call sheet</b>
-				<span>
-					{shots} {shots === 1 ? "shot" : "shots"}
-				</span>
-			</header>
-
 			<fieldset>
 				<legend>
 					<i>1</i>Set
@@ -167,7 +156,6 @@ export function SfmSheet({
 					{LOOK_IDS.map((id) => (
 						<Pick key={id} on={id === look} onClick={() => onLook(id)}>
 							{LOOKS[id].name}
-							<small>{LOOKS[id].note}</small>
 						</Pick>
 					))}
 				</div>

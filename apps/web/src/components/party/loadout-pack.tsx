@@ -96,7 +96,6 @@ const EMPTY: Readonly<Record<CatalogState["state"], string>> = {
 };
 
 export function LoadoutPack({
-	className,
 	catalog,
 	onPick,
 	pick,
@@ -105,8 +104,6 @@ export function LoadoutPack({
 	slotName,
 }: {
 	catalog: CatalogState;
-	/** The class's name, as the heading says it. */
-	className: string;
 	/** Puts an item in the open slot, or empties it. */
 	onPick: (pick: ItemPick | undefined) => void;
 	/** What the open slot holds now. */
@@ -125,7 +122,7 @@ export function LoadoutPack({
 	return (
 		<div className="pt-lo__pack pt-panel">
 			<h2 className="pt-panel__head">
-				{slotName} for {className}
+				{slotName}
 				<small>
 					{found.length.toLocaleString("en")}{" "}
 					{found.length === 1 ? "item" : "items"}

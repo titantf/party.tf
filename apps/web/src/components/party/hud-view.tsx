@@ -165,7 +165,6 @@ export function HudView() {
 						</div>
 					</div>
 					<div className="pt-hud__layers">
-						<span>Elements</span>
 						<Picks
 							at={current.id}
 							label="Element"
@@ -186,7 +185,6 @@ export function HudView() {
 
 				<aside className="pt-hud__inspect pt-panel pt-scroll">
 					<div className="pt-hud__now">
-						<small className="pt-cap">Selected</small>
 						<b>{current.name}</b>
 						<span className="pt-cap">{current.file}</span>
 					</div>
@@ -235,7 +233,6 @@ export function HudView() {
 					</div>
 
 					<div className="pt-field">
-						<span>Font</span>
 						<div className="pt-hud__fonts">
 							{FONTS.map((entry) => (
 								<Pick
@@ -256,7 +253,7 @@ export function HudView() {
 					</div>
 
 					<div className="pt-field">
-						<span>Number colour</span>
+						<span>Colour</span>
 						<div className="pt-hud__inks">
 							{SWATCHES.map((entry) => (
 								<Pick
@@ -272,7 +269,7 @@ export function HudView() {
 					</div>
 
 					<div className="pt-field">
-						<span>Preview health at</span>
+						<span>Health</span>
 						<Picks
 							at={health}
 							className="pt-hud__health"

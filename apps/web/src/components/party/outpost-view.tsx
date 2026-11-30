@@ -111,25 +111,21 @@ export function OutpostView() {
 					<button className="pt-btn pt-btn--tool" type="button">
 						Post a trade
 					</button>
-					<label className="pt-field">
-						<span>Search</span>
-						<input
-							className="pt-input"
-							onChange={(event) => setQuery(event.target.value)}
-							placeholder="Team Captain"
-							type="search"
-							value={query}
-						/>
-					</label>
-					<fieldset className="pt-field">
-						<legend className="pt-cap">Quality</legend>
-						<Picks
-							at={filter}
-							className="pt-op__filters"
-							onPick={setFilter}
-							options={QUALITY_OPTIONS}
-						/>
-					</fieldset>
+					<input
+						aria-label="Search trades"
+						className="pt-input"
+						onChange={(event) => setQuery(event.target.value)}
+						placeholder="Search items"
+						type="search"
+						value={query}
+					/>
+					<Picks
+						at={filter}
+						className="pt-op__filters"
+						label="Quality"
+						onPick={setFilter}
+						options={QUALITY_OPTIONS}
+					/>
 					<p className="pt-cap pt-op__rule">Items for items. Never cash.</p>
 				</aside>
 

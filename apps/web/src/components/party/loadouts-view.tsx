@@ -170,16 +170,14 @@ export function LoadoutsView() {
 			<Subtabs at={tab} onPick={setTab} tabs={TABS} />
 			<section className="pt-lo">
 				<div className="pt-panel pt-scroll pt-side">
-					<label className="pt-field">
-						<span>Loadout name</span>
-						<input
-							className="pt-input"
-							maxLength={MAX_LOADOUT_NAME}
-							onChange={(event) => setName(event.target.value)}
-							placeholder={`Name this ${clsName}`}
-							value={name}
-						/>
-					</label>
+					<input
+						aria-label="Loadout name"
+						className="pt-input"
+						maxLength={MAX_LOADOUT_NAME}
+						onChange={(event) => setName(event.target.value)}
+						placeholder={`Name this ${clsName}`}
+						value={name}
+					/>
 					<ul className="pt-lo__slots">
 						{SLOTS.map((entry) => {
 							const pick = slotPick(catalog.catalog, kit, entry.id);
@@ -214,26 +212,23 @@ export function LoadoutsView() {
 							);
 						})}
 					</ul>
-					<label className="pt-field">
-						<span>Unusual effect</span>
-						<select
-							className="pt-input"
-							onChange={(event) =>
-								setEffect(
-									UNUSUAL_EFFECT_IDS.find((id) => id === event.target.value) ??
-										""
-								)
-							}
-							value={effect}
-						>
-							<option value="">None</option>
-							{UNUSUAL_EFFECT_IDS.map((id) => (
-								<option key={id} value={id}>
-									{effectName(id)}
-								</option>
-							))}
-						</select>
-					</label>
+					<select
+						aria-label="Unusual effect"
+						className="pt-input"
+						onChange={(event) =>
+							setEffect(
+								UNUSUAL_EFFECT_IDS.find((id) => id === event.target.value) ?? ""
+							)
+						}
+						value={effect}
+					>
+						<option value="">No unusual effect</option>
+						{UNUSUAL_EFFECT_IDS.map((id) => (
+							<option key={id} value={id}>
+								{effectName(id)}
+							</option>
+						))}
+					</select>
 					<div className="pt-lo__actions">
 						<button className="pt-btn pt-btn--tool" type="button">
 							Save loadout
@@ -277,7 +272,6 @@ export function LoadoutsView() {
 
 				<LoadoutPack
 					catalog={catalog}
-					className={clsName}
 					key={`${cls} ${slot}`}
 					onPick={wear}
 					pick={slotPick(catalog.catalog, kit, slot)}

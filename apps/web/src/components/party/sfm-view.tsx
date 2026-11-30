@@ -213,8 +213,7 @@ export function SfmView() {
 					onLook={setLook}
 					onSet={setSetId}
 					set={set}
-					shots={reel.length}
-					wearing={worn ? "Your loadout" : "Stock"}
+					wearing={worn ? "Your loadout" : "Stock loadout"}
 				/>
 
 				<div className="pt-sfm__right">
@@ -225,9 +224,6 @@ export function SfmView() {
 								onStage={setStage}
 								onTime={onTime}
 							/>
-							<p className="pt-screen__slate pt-tag pt-tag--tool">
-								{set.name} · {LOOKS[look].name} · {clip?.title ?? "Idle"}
-							</p>
 						</div>
 					</div>
 					<SfmTransport listener={clock} seconds={seconds} stage={stage} />

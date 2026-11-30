@@ -159,12 +159,6 @@ a.pt-row:hover {
 	gap: 6px;
 }
 
-/* A group of choices names itself with a legend, set like a field's label. */
-.pt-field > legend {
-	padding: 0;
-	margin-bottom: 6px;
-}
-
 /* The small label: over a field, beside a count, under a heading. */
 .pt-cap,
 .pt-field > span {
