@@ -12,6 +12,8 @@ import {
 	type LookId,
 	type TfClass,
 } from "@party.tf/stage";
+import type { Route } from "next";
+import Link from "next/link";
 import { useState } from "react";
 
 import { ClassPicker } from "./classes";
@@ -96,7 +98,7 @@ export function SfmSheet({
 	clips: readonly ClipInfo[];
 	cls: TfClass;
 	/** The Loadouts link that opens what the merc wears. */
-	lockers: string;
+	lockers: Route;
 	look: LookId;
 	onClass: (cls: TfClass) => void;
 	onClip: (name: string) => void;
@@ -135,10 +137,10 @@ export function SfmSheet({
 					<i>2</i>Cast
 				</legend>
 				<ClassPicker at={cls} className="pt-sheet__cast" onPick={onClass} />
-				<a className="pt-sheet__wear" href={lockers}>
+				<Link className="pt-sheet__wear" href={lockers}>
 					<Flag team="red" />
 					{wearing}
-				</a>
+				</Link>
 			</fieldset>
 
 			<fieldset>

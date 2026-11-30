@@ -119,28 +119,36 @@
 	transform: translateX(
 		clamp(100vw - 100%, var(--pt-target, 50vw) - var(--pt-at) * 1%, 0px)
 	);
-	transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+	transition:
+		transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1),
+		filter 500ms;
 }
 
 /* Behind a tool the room steps back, so the panels read. */
-.pt-app > .pt-room {
+.pt-app:not([data-tool="lobby"]) > .pt-room {
 	filter: brightness(0.56);
 }
 
 /* Lamplight: the station you are at is lit, the rest waits in shade. The
- * shade gives now and then, the way an old bulb does. */
+ * light is a box twice the room's width that slides with the station, so it
+ * travels when the room pans. It gives now and then, the way an old bulb
+ * does. */
 .pt-room::after {
 	position: absolute;
-	inset: 0;
+	top: 0;
+	bottom: 0;
+	left: calc(var(--pt-at) * 1% - 100%);
+	width: 200%;
 	pointer-events: none;
 	content: "";
 	background:
 		var(--pt-grain),
 		radial-gradient(
-			ellipse 15% 82% at calc(var(--pt-at) * 1%) 52%,
+			ellipse 7.5% 82% at 50% 52%,
 			rgba(18, 12, 8, 0) 50%,
 			rgba(18, 12, 8, 0.6)
 		);
+	transition: left 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
 	animation: pt-lamp 9s steps(1, end) infinite;
 }
 

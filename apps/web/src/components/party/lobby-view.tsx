@@ -2,44 +2,42 @@
 
 // The lobby: your merc standing in the rec room, the mode you picked, and
 // one button to start it. Left and right change the mode, Enter starts it.
-// The room turns to the mode's station as you pick.
+// The room behind (the frame's) turns to the mode's station as you pick.
 
+import type { Route } from "next";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { classTitle } from "./classes";
 import { mercSpec } from "./loadout-kit";
 import { type LoadoutLink, recallLoadout, writeLoadout } from "./loadout-link";
 import { LobbyFeed } from "./lobby-feed";
+import { useMenu } from "./menu";
 import { MercBooth } from "./merc-booth";
 import { ModeSelect } from "./mode-select";
-import { Room, StationArt } from "./room";
-import { readStored, writeStored } from "./stored";
-import { isToolId, TOOLS, type ToolId, toolById } from "./tools";
+import { StationArt } from "./room";
+import { type ToolId, toolById } from "./tools";
 import { useCatalog } from "./use-catalog";
 
-/** Where this browser keeps the mode it last picked. */
-const LAST_MODE = "party.tf:mode";
 const TYPING = new Set(["INPUT", "SELECT", "TEXTAREA"]);
 
 /** A mode's address. The merc's own loadout goes along to the two modes
  * that dress or film it. */
-function startHref(mode: ToolId, merc: LoadoutLink | null): string {
+function startHref(mode: ToolId, merc: LoadoutLink | null): Route {
 	const { href } = toolById(mode);
 	const carries = mode === "loadouts" || mode === "sfm";
-	return merc && carries ? `${href}?${writeLoadout(merc)}` : href;
+	return merc && carries ? (`${href}?${writeLoadout(merc)}` as Route) : href;
 }
 
 export function LobbyView() {
-	const [mode, setMode] = useState<ToolId>("loadouts");
+	const { mode, pick, step } = useMenu();
+	const router = useRouter();
 	const [picking, setPicking] = useState(false);
 	// The merc this browser last dressed at the lockers, if any.
 	const [merc, setMerc] = useState<LoadoutLink | null>(null);
 
 	useEffect(() => {
-		const last = readStored(LAST_MODE) ?? "";
-		if (isToolId(last)) {
-			setMode(last);
-		}
 		setMerc(recallLoadout());
 	}, []);
 
@@ -61,11 +59,6 @@ export function LobbyView() {
 
 	const card = useRef<HTMLButtonElement>(null);
 
-	function pick(next: ToolId) {
-		setMode(next);
-		writeStored(LAST_MODE, next);
-	}
-
 	/** Shuts mode select and hands the focus back to the card that opened it. */
 	function shut() {
 		setPicking(false);
@@ -84,23 +77,18 @@ export function LobbyView() {
 			if (target && TYPING.has(target.tagName)) {
 				return;
 			}
-			const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
-			if (step) {
-				const now = TOOLS.findIndex((entry) => entry.id === mode);
-				const next = TOOLS[(now + step + TOOLS.length) % TOOLS.length];
-				setMode(next.id);
-				writeStored(LAST_MODE, next.id);
+			if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+				step(event.key === "ArrowLeft" ? -1 : 1);
 			} else if (event.key === "Enter" && target === document.body) {
-				window.location.assign(href);
+				router.push(href);
 			}
 		}
 		window.addEventListener("keydown", onKey);
 		return () => window.removeEventListener("keydown", onKey);
-	}, [href, mode, picking]);
+	}, [href, picking, router, step]);
 
 	return (
 		<div className="pt-lobby" data-tool={mode}>
-			<Room at={mode} />
 			<div className="pt-lobby__merc">
 				<MercBooth
 					label={`Your ${classTitle(cls)}`}
@@ -125,9 +113,9 @@ export function LobbyView() {
 					</span>
 					<i className="pt-tag pt-tag--tool">Change</i>
 				</button>
-				<a className="pt-btn pt-btn--tool pt-btn--xl" href={href}>
+				<Link className="pt-btn pt-btn--tool pt-btn--xl" href={href}>
 					{tool.go}
-				</a>
+				</Link>
 			</div>
 
 			<p className="pt-lobby__legal">

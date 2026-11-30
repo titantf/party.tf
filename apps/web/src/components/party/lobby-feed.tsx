@@ -1,13 +1,15 @@
 // The lobby's feed: what just came in from the four modes, a row each.
 
 import { LOOKS } from "@party.tf/stage";
+import type { Route } from "next";
+import Link from "next/link";
 
 import { CLIPS, HUDS, LOADOUTS, TRADES } from "./example-data";
 import { type Item, ItemTile } from "./parts";
 import type { ToolId } from "./tools";
 
 interface FeedRow {
-	href: string;
+	href: Route;
 	item?: Item;
 	name: string;
 	note: string;
@@ -66,7 +68,7 @@ export function LobbyFeed() {
 			<ul className="pt-rows pt-scroll">
 				{ROWS.map((row) => (
 					<li data-tool={row.tool} key={row.name}>
-						<a className="pt-row" href={row.href}>
+						<Link className="pt-row" href={row.href}>
 							{row.item ? (
 								<ItemTile item={row.item} size={44} />
 							) : (
@@ -79,7 +81,7 @@ export function LobbyFeed() {
 							<span className="pt-row__value">
 								<small>{row.value}</small>
 							</span>
-						</a>
+						</Link>
 					</li>
 				))}
 			</ul>

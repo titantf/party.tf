@@ -1,14 +1,18 @@
 /* The lobby: the rec room at full light, your merc in it, the mode card and
  * the start button. Then mode select, which lies over it. */
 
+/* In the lobby the room looks a little right of the middle, where the merc
+ * is not standing. */
+.pt-app[data-tool="lobby"] {
+	--pt-target: 60vw;
+}
+
 /* The lobby fills the screen edge to edge and brings its own room. */
 .pt-app[data-tool="lobby"] .pt-main {
 	padding: 0;
 }
 
 .pt-lobby {
-	--pt-target: 60vw;
-
 	position: relative;
 	min-height: 0;
 	overflow: hidden;
@@ -262,9 +266,16 @@
 /* ---------- Narrow screens: merc on top, start under it, then the feed ---------- */
 
 @media (max-width: 1100px) {
-	.pt-lobby {
+	.pt-app[data-tool="lobby"] {
 		--pt-target: 50vw;
+	}
 
+	/* The room stands behind the merc only; the panels under it are on the wall. */
+	.pt-app[data-tool="lobby"] > .pt-room {
+		height: 70svh;
+	}
+
+	.pt-lobby {
 		display: grid;
 		grid-template-rows: minmax(300px, 52svh) auto auto auto;
 		grid-template-columns: minmax(0, 1fr);
@@ -279,10 +290,6 @@
 
 	.pt-lobby__legal {
 		order: 2;
-	}
-
-	.pt-lobby > .pt-room {
-		height: 62svh;
 	}
 
 	.pt-lobby::after {

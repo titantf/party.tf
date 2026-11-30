@@ -14,6 +14,8 @@ import {
 	UNUSUAL_EFFECT_IDS,
 	type UnusualEffectId,
 } from "@party.tf/stage";
+import type { Route } from "next";
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 
 import { ClassPicker, classTitle } from "./classes";
@@ -244,10 +246,10 @@ export function LoadoutsView() {
 							<Glyph name={copied ? "check" : "copy"} />
 							{copied ? "Copied" : "Copy link"}
 						</button>
-						<a className="pt-btn pt-btn--row" href={`/sfm?${link}`}>
+						<Link className="pt-btn pt-btn--row" href={`/sfm?${link}` as Route}>
 							<Flag team="ylw" />
 							Film it
-						</a>
+						</Link>
 					</div>
 				</div>
 

@@ -2,6 +2,8 @@
 // where each one stands in the rec room painting. Every screen reads from
 // this list, so the bar, the lobby and the backdrop cannot drift apart.
 
+import type { Route } from "next";
+
 export type ToolId = "loadouts" | "sfm" | "hud" | "outpost";
 export type Team = "red" | "ylw" | "blu" | "grn";
 
@@ -10,7 +12,7 @@ interface Tool {
 	at: number;
 	/** What the lobby's start button says. */
 	go: string;
-	href: string;
+	href: Route;
 	id: ToolId;
 	/** Three words on what the mode is for. */
 	kicker: string;

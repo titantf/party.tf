@@ -13,6 +13,7 @@ import {
 	type SfmStage,
 	type TfClass,
 } from "@party.tf/stage";
+import type { Route } from "next";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { SfmStageView } from "@/components/stage/sfm-stage-view";
@@ -206,7 +207,9 @@ export function SfmView() {
 					clip={clip}
 					clips={clips}
 					cls={cls}
-					lockers={`/loadouts?${worn ? writeLoadout(worn) : `c=${cls}`}`}
+					lockers={
+						`/loadouts?${worn ? writeLoadout(worn) : `c=${cls}`}` as Route
+					}
 					look={look}
 					onClass={pickClass}
 					onClip={setClipName}

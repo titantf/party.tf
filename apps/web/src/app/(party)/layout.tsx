@@ -1,5 +1,9 @@
-// The lobby and the four tools share one set of stylesheets. Each page
-// renders the frame itself, so it can tell the frame which tool it is.
+// The lobby and the four tools share one frame and one set of stylesheets.
+// The frame stays up while the screen inside it changes, as a game's menu
+// does: nothing reloads, and the room behind pans to the next station.
+
+import { Frame } from "@/components/party/frame";
+import { MenuProvider } from "@/components/party/menu";
 
 import "@/styles/party/tokens.css";
 import "@/styles/party/frame.css";
@@ -23,5 +27,9 @@ export default function PartyLayout({
 }: {
 	children: React.ReactNode;
 }) {
-	return children;
+	return (
+		<MenuProvider>
+			<Frame>{children}</Frame>
+		</MenuProvider>
+	);
 }
