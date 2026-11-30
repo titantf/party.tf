@@ -5,7 +5,7 @@
 
 import { useEffect, useRef } from "react";
 
-import { Flag } from "./parts";
+import { Flag, Pick } from "./parts";
 import { StationArt } from "./room";
 import { TOOLS, type ToolId } from "./tools";
 
@@ -66,16 +66,15 @@ export function ModeSelect({
 				<h2>Select mode</h2>
 				<div className="pt-modes__row">
 					{TOOLS.map((tool, index) => (
-						<button
-							aria-pressed={tool.id === mode}
+						<Pick
 							className="pt-modes__tile"
 							data-tool={tool.id}
 							key={tool.id}
+							on={tool.id === mode}
 							onClick={() => onPick(tool.id)}
 							ref={(node) => {
 								tiles.current[index] = node;
 							}}
-							type="button"
 						>
 							<StationArt tool={tool.id} />
 							<b>
@@ -83,7 +82,7 @@ export function ModeSelect({
 								{tool.name}
 							</b>
 							<small>{tool.kicker}</small>
-						</button>
+						</Pick>
 					))}
 				</div>
 			</div>

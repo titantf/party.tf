@@ -20,7 +20,7 @@ import {
 	SWATCHES,
 	TOGGLES,
 } from "./hud-data";
-import { Glyph, Subtabs, Who } from "./parts";
+import { Glyph, Pick, Picks, Subtabs, Who } from "./parts";
 import { Pic } from "./pic";
 
 type Layout = Record<ScreenId, HudElement[]>;
@@ -135,38 +135,22 @@ export function HudView() {
 			<section className="pt-hud">
 				<div className="pt-hud__table">
 					<div className="pt-hud-bar">
-						<fieldset aria-label="Screen" className="pt-picks">
-							{SCREENS.map((entry) => (
-								<button
-									aria-pressed={entry.id === screenId}
-									className={entry.id === screenId ? "is-on" : ""}
-									key={entry.id}
-									onClick={() => pickScreen(entry.id)}
-									type="button"
-								>
-									{entry.name}
-								</button>
-							))}
-						</fieldset>
-						<fieldset
-							aria-label="Aspect ratio"
-							className="pt-hud-bar__ratios pt-picks"
-						>
-							{RATIOS.map((entry) => (
-								<button
-									aria-pressed={entry.id === ratioId}
-									className={entry.id === ratioId ? "is-on" : ""}
-									key={entry.id}
-									onClick={() => setRatioId(entry.id)}
-									type="button"
-								>
-									{entry.name}
-								</button>
-							))}
-						</fieldset>
+						<Picks
+							at={screenId}
+							label="Screen"
+							onPick={pickScreen}
+							options={SCREENS}
+						/>
+						<Picks
+							at={ratioId}
+							className="pt-hud-bar__ratios"
+							label="Aspect ratio"
+							onPick={setRatioId}
+							options={RATIOS}
+						/>
 					</div>
 
-					<div className="pt-hud__fit">
+					<div className="pt-fit">
 						<div className="pt-hud__frame">
 							<HudCanvas
 								elements={elements}
@@ -182,19 +166,12 @@ export function HudView() {
 					</div>
 					<div className="pt-hud__layers">
 						<span>Elements</span>
-						<div className="pt-picks">
-							{elements.map((entry) => (
-								<button
-									aria-pressed={entry.id === current.id}
-									className={entry.id === current.id ? "is-on" : ""}
-									key={entry.id}
-									onClick={() => setSelected(entry.id)}
-									type="button"
-								>
-									{entry.name}
-								</button>
-							))}
-						</div>
+						<Picks
+							at={current.id}
+							label="Element"
+							onPick={setSelected}
+							options={elements}
+						/>
 						<label className="pt-switch">
 							<input
 								checked={grid}
@@ -209,9 +186,9 @@ export function HudView() {
 
 				<aside className="pt-hud__inspect pt-panel pt-scroll">
 					<div className="pt-hud__now">
-						<small>Selected</small>
+						<small className="pt-cap">Selected</small>
 						<b>{current.name}</b>
-						<span>{current.file}</span>
+						<span className="pt-cap">{current.file}</span>
 					</div>
 
 					<div className="pt-hud__pos">
@@ -261,17 +238,15 @@ export function HudView() {
 						<span>Font</span>
 						<div className="pt-hud__fonts">
 							{FONTS.map((entry) => (
-								<button
-									aria-pressed={entry.id === fontId}
-									className={entry.id === fontId ? "is-on" : ""}
+								<Pick
 									key={entry.id}
+									on={entry.id === fontId}
 									onClick={() => setFontId(entry.id)}
 									style={{ fontFamily: entry.family }}
-									type="button"
 								>
 									<b>185</b>
 									{entry.name}
-								</button>
+								</Pick>
 							))}
 							<button className="pt-hud__upload" type="button">
 								<Glyph name="plus" />
@@ -284,15 +259,13 @@ export function HudView() {
 						<span>Number colour</span>
 						<div className="pt-hud__inks">
 							{SWATCHES.map((entry) => (
-								<button
+								<Pick
 									aria-label={entry.name}
-									aria-pressed={entry.hex === ink}
-									className={entry.hex === ink ? "is-on" : ""}
 									key={entry.hex}
+									on={entry.hex === ink}
 									onClick={() => setInk(entry.hex)}
 									style={{ background: entry.hex }}
 									title={entry.name}
-									type="button"
 								/>
 							))}
 						</div>
@@ -300,19 +273,12 @@ export function HudView() {
 
 					<div className="pt-field">
 						<span>Preview health at</span>
-						<div className="pt-hud__health pt-picks">
-							{HEALTH_STATES.map((entry) => (
-								<button
-									aria-pressed={entry.id === health}
-									className={entry.id === health ? "is-on" : ""}
-									key={entry.id}
-									onClick={() => setHealth(entry.id)}
-									type="button"
-								>
-									{entry.name}
-								</button>
-							))}
-						</div>
+						<Picks
+							at={health}
+							className="pt-hud__health"
+							onPick={setHealth}
+							options={HEALTH_STATES}
+						/>
 					</div>
 
 					<div className="pt-hud__toggles">

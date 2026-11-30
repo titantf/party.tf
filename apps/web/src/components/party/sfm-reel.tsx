@@ -4,8 +4,8 @@
 
 import type { CameraPreset, TfClass } from "@party.tf/stage";
 
-import { Glyph } from "./parts";
-import { Pic } from "./pic";
+import { ClassCoin } from "./classes";
+import { Glyph, Pick } from "./parts";
 import { MAX_REEL, type StageSet, shotName, shotStart } from "./sfm-scene";
 
 export function SfmReel({
@@ -41,23 +41,22 @@ export function SfmReel({
 						// biome-ignore lint/suspicious/noArrayIndexKey: see above
 						key={`${index} ${shot}`}
 					>
-						<button
-							aria-pressed={index === at}
+						<Pick
 							className="pt-reel__shot"
+							on={index === at}
 							onClick={() => onPick(index)}
-							type="button"
 						>
 							<i data-shot={shot} style={{ background: backdrop }}>
-								<Pic alt="" kind="class" src={`/assets/tf2/class-${cls}.png`} />
+								<ClassCoin cls={cls} />
 							</i>
-							<span>
+							<span className="pt-strip">
 								<b>{index + 1}</b>
 								{shotName(shot)}
 								<small>
 									{shotStart(index, reel.length, seconds).toFixed(1)} s
 								</small>
 							</span>
-						</button>
+						</Pick>
 						{reel.length > 1 ? (
 							<button
 								aria-label={`Remove shot ${index + 1}`}

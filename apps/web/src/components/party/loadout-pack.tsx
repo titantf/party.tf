@@ -14,7 +14,7 @@ import {
 	tileItem,
 } from "./loadout-kit";
 import { PAINTS, paintCss } from "./paints";
-import { ItemTile } from "./parts";
+import { ItemTile, Pick } from "./parts";
 import type { CatalogState } from "./use-catalog";
 
 /** Items shown at first, and added by each "Show more". */
@@ -35,24 +35,22 @@ function Paints({
 				<small>{worn?.name ?? "None"}</small>
 			</span>
 			<div className="pt-lo__paints">
-				<button
+				<Pick
 					aria-label="No paint"
-					aria-pressed={paint === undefined}
 					className="pt-lo__paint pt-lo__paint--none"
+					on={paint === undefined}
 					onClick={() => onPaint(undefined)}
 					title="No paint"
-					type="button"
 				/>
 				{PAINTS.map((entry) => (
-					<button
+					<Pick
 						aria-label={entry.name}
-						aria-pressed={entry.color === paint}
 						className="pt-lo__paint"
 						key={entry.color}
+						on={entry.color === paint}
 						onClick={() => onPaint(entry.color)}
 						style={{ background: paintCss(entry.color) }}
 						title={entry.name}
-						type="button"
 					/>
 				))}
 			</div>
@@ -77,24 +75,13 @@ function Styles({
 		<div className="pt-lo__option">
 			<span>Style</span>
 			<div className="pt-picks">
-				<button
-					aria-pressed={style === undefined}
-					className={style === undefined ? "is-on" : ""}
-					onClick={() => onStyle(undefined)}
-					type="button"
-				>
+				<Pick on={style === undefined} onClick={() => onStyle(undefined)}>
 					Default
-				</button>
+				</Pick>
 				{ids.map((id) => (
-					<button
-						aria-pressed={id === style}
-						className={id === style ? "is-on" : ""}
-						key={id}
-						onClick={() => onStyle(id)}
-						type="button"
-					>
+					<Pick key={id} on={id === style} onClick={() => onStyle(id)}>
 						Style {id + 1}
-					</button>
+					</Pick>
 				))}
 			</div>
 		</div>
@@ -188,16 +175,15 @@ export function LoadoutPack({
 					{found.slice(0, shown).map(({ defindex, entry }) => {
 						const on = pick?.defindex === defindex;
 						return (
-							<button
-								aria-pressed={on}
-								className={on ? "is-on pt-lo__pick" : "pt-lo__pick"}
+							<Pick
+								className="pt-lo__pick"
 								key={defindex}
+								on={on}
 								onClick={() => onPick({ defindex })}
-								type="button"
 							>
 								<ItemTile item={tileItem(entry)} />
 								<span className="pt-q-unique">{entry.n}</span>
-							</button>
+							</Pick>
 						);
 					})}
 					{found.length > shown ? (

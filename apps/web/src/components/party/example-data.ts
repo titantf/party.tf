@@ -168,18 +168,6 @@ export const ITEMS = {
 	wrench: item("backpack/weapons/w_models/w_wrench", "Wrench", "strange"),
 } as const;
 
-export const CLASSES: readonly { id: TfClass; name: string }[] = [
-	{ id: "scout", name: "Scout" },
-	{ id: "soldier", name: "Soldier" },
-	{ id: "pyro", name: "Pyro" },
-	{ id: "demoman", name: "Demoman" },
-	{ id: "heavy", name: "Heavy" },
-	{ id: "engineer", name: "Engineer" },
-	{ id: "medic", name: "Medic" },
-	{ id: "sniper", name: "Sniper" },
-	{ id: "spy", name: "Spy" },
-];
-
 export interface SavedLoadout {
 	by: string;
 	classId: TfClass;

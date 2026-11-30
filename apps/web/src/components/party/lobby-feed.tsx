@@ -59,7 +59,7 @@ const ROWS: readonly FeedRow[] = [
 export function LobbyFeed() {
 	return (
 		<aside className="pt-lobby__feed">
-			<h2>
+			<h2 className="pt-panel__head">
 				Just in
 				<small>Example data</small>
 			</h2>

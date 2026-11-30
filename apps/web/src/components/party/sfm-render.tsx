@@ -6,7 +6,7 @@
 import type { SfmStage } from "@party.tf/stage";
 import { useEffect, useState } from "react";
 
-import { Glyph } from "./parts";
+import { Glyph, Picks } from "./parts";
 
 const OUTPUTS = [
 	{
@@ -68,7 +68,8 @@ export function SfmRender({
 	name: string;
 	stage: SfmStage | null;
 }) {
-	const [output, setOutput] = useState<Output>(OUTPUTS[0]);
+	const [outputId, setOutputId] = useState<Output["id"]>(OUTPUTS[0].id);
+	const output = OUTPUTS.find((entry) => entry.id === outputId) ?? OUTPUTS[0];
 	const [progress, setProgress] = useState<number | null>(null);
 	const [written, setWritten] = useState<Written | null>(null);
 	const [problem, setProblem] = useState("");
@@ -110,19 +111,12 @@ export function SfmRender({
 
 	return (
 		<div className="pt-sfm__out">
-			<div className="pt-picks">
-				{OUTPUTS.map((entry) => (
-					<button
-						aria-pressed={entry.id === output.id}
-						className={entry.id === output.id ? "is-on" : ""}
-						key={entry.id}
-						onClick={() => setOutput(entry)}
-						type="button"
-					>
-						{entry.name}
-					</button>
-				))}
-			</div>
+			<Picks
+				at={output.id}
+				label="Output"
+				onPick={setOutputId}
+				options={OUTPUTS}
+			/>
 			<button
 				className="pt-btn pt-btn--tool pt-btn--xl"
 				disabled={!stage || progress !== null}

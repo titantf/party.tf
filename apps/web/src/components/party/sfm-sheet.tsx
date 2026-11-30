@@ -14,9 +14,8 @@ import {
 } from "@party.tf/stage";
 import { useState } from "react";
 
-import { CLASSES } from "./example-data";
-import { Flag } from "./parts";
-import { Pic } from "./pic";
+import { ClassPicker } from "./classes";
+import { Flag, Pick, Picks } from "./parts";
 import { clipLength, SETS, type StageSet } from "./sfm-scene";
 
 const CATEGORY_NAMES: Readonly<Record<ClipCategory, string>> = {
@@ -53,36 +52,28 @@ function Moments({
 	return (
 		<>
 			{categories.length > 1 ? (
-				<div className="pt-picks pt-sheet__drawers">
-					{categories.map((category) => (
-						<button
-							aria-pressed={category === open}
-							className={category === open ? "is-on" : ""}
-							key={category}
-							onClick={() => setPicked(category)}
-							type="button"
-						>
-							{CATEGORY_NAMES[category]}
-						</button>
-					))}
-				</div>
+				<Picks
+					at={open}
+					className="pt-sheet__drawers"
+					label="Kind of clip"
+					onPick={setPicked}
+					options={categories.map((id) => ({ id, name: CATEGORY_NAMES[id] }))}
+				/>
 			) : null}
 			<div className="pt-sheet__moments">
 				{clips
 					.filter((entry) => entry.category === open)
 					.map((entry) => (
-						<button
-							aria-pressed={entry.name === clip?.name}
-							className={entry.name === clip?.name ? "is-on" : ""}
+						<Pick
 							key={entry.name}
+							on={entry.name === clip?.name}
 							onClick={() => onClip(entry.name)}
-							type="button"
 						>
 							<small>
 								{CATEGORY_NAMES[entry.category]} · {clipLength(entry)}
 							</small>
 							{entry.title}
-						</button>
+						</Pick>
 					))}
 			</div>
 		</>
@@ -134,20 +125,18 @@ export function SfmSheet({
 				</legend>
 				<div className="pt-sheet__sets">
 					{SETS.map((entry) => (
-						<button
-							aria-pressed={entry.id === set.id}
-							className={entry.id === set.id ? "is-on" : ""}
+						<Pick
 							key={entry.id}
+							on={entry.id === set.id}
 							onClick={() => onSet(entry.id)}
-							type="button"
 						>
 							<i
 								style={{
 									background: `linear-gradient(${entry.background.top}, ${entry.background.bottom})`,
 								}}
 							/>
-							<span>{entry.name}</span>
-						</button>
+							<span className="pt-strip">{entry.name}</span>
+						</Pick>
 					))}
 				</div>
 			</fieldset>
@@ -156,25 +145,7 @@ export function SfmSheet({
 				<legend>
 					<i>2</i>Cast
 				</legend>
-				<div className="pt-sheet__cast">
-					{CLASSES.map((entry) => (
-						<button
-							aria-label={entry.name}
-							aria-pressed={entry.id === cls}
-							className={entry.id === cls ? "is-on" : ""}
-							key={entry.id}
-							onClick={() => onClass(entry.id)}
-							title={entry.name}
-							type="button"
-						>
-							<Pic
-								alt=""
-								kind="class"
-								src={`/assets/tf2/class-${entry.id}.png`}
-							/>
-						</button>
-					))}
-				</div>
+				<ClassPicker at={cls} className="pt-sheet__cast" onPick={onClass} />
 				<a className="pt-sheet__wear" href={lockers}>
 					<Flag team="red" />
 					{wearing}
@@ -194,16 +165,10 @@ export function SfmSheet({
 				</legend>
 				<div className="pt-sheet__looks">
 					{LOOK_IDS.map((id) => (
-						<button
-							aria-pressed={id === look}
-							className={id === look ? "is-on" : ""}
-							key={id}
-							onClick={() => onLook(id)}
-							type="button"
-						>
+						<Pick key={id} on={id === look} onClick={() => onLook(id)}>
 							{LOOKS[id].name}
 							<small>{LOOKS[id].note}</small>
-						</button>
+						</Pick>
 					))}
 				</div>
 			</fieldset>

@@ -11,14 +11,6 @@
 
 /* ---------- The kit: name, slots, effect, save ---------- */
 
-.pt-lo__kit {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr);
-	gap: 12px;
-	align-content: start;
-	padding: 14px;
-}
-
 .pt-lo__slots {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
@@ -135,46 +127,6 @@
 	position: relative;
 	width: 100%;
 	min-height: 0;
-}
-
-.pt-merc {
-	position: absolute;
-	inset: 0;
-}
-
-.pt-merc canvas {
-	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-	touch-action: pan-y;
-	cursor: grab;
-	opacity: 0;
-	transition: opacity 240ms;
-}
-
-.pt-merc canvas:active {
-	cursor: grabbing;
-}
-
-.pt-merc canvas[data-state="ready"] {
-	opacity: 1;
-}
-
-/* Until the model is in, the class emblem holds the spot. */
-.pt-merc__wait {
-	position: absolute;
-	top: 50%;
-	left: 50%;
-	width: 160px;
-	height: 160px;
-	object-fit: contain;
-	opacity: 0.5;
-	transform: translate(-50%, -50%);
-}
-
-.pt-merc:has(canvas[data-state="ready"]) .pt-merc__wait {
-	display: none;
 }
 
 .pt-lo__lights {

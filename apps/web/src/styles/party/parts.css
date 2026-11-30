@@ -1,27 +1,33 @@
-/* Parts every screen shares: buttons, plates, paper, tags, item tiles. */
+/* What you press or read at a glance: buttons, picks, switches, tags and
+ * the pennant. Surfaces are in panels.css. */
 
 /* ---------- Buttons: one shape, three jobs ---------- */
+
+/* The plate every button and pick is cut from. */
+.pt-btn,
+.pt-picks button {
+	align-items: center;
+	font-family: var(--pt-display);
+	line-height: 1;
+	color: var(--pt-ink);
+	text-transform: uppercase;
+	white-space: nowrap;
+	cursor: pointer;
+	background: var(--pt-fill-plate);
+	border: 0;
+	border-radius: 2px;
+}
 
 .pt-btn {
 	display: inline-flex;
 	flex-direction: column;
 	gap: 2px;
-	align-items: center;
 	justify-content: center;
 	padding: 10px 22px 9px;
-	font-family: var(--pt-display);
 	font-size: 20px;
-	line-height: 1;
-	color: var(--pt-ink);
 	text-align: center;
-	text-transform: uppercase;
-	white-space: nowrap;
 	text-decoration: none;
-	cursor: pointer;
-	background: linear-gradient(#f1e8d0, var(--pt-tan) 55%, var(--pt-tan-dark));
-	border: 0;
-	border-radius: 2px;
-	box-shadow: var(--pt-bevel), var(--pt-drop);
+	box-shadow: var(--pt-bevel-drop);
 	transition:
 		transform 90ms,
 		box-shadow 90ms,
@@ -64,11 +70,7 @@
 .pt-btn--tool,
 .pt-app a.pt-btn--tool {
 	color: var(--pt-on-tool);
-	background: linear-gradient(
-		var(--pt-tool-hi),
-		var(--pt-tool) 50%,
-		var(--pt-tool-dark)
-	);
+	background: var(--pt-fill-tool);
 }
 
 [data-tool="loadouts"] .pt-btn--tool,
@@ -150,138 +152,6 @@
 	transform: rotate(-7deg);
 }
 
-/* ---------- Paper, panel, rows ---------- */
-
-.pt-paper {
-	position: relative;
-	color: var(--pt-ink);
-	background: linear-gradient(var(--pt-paper), var(--pt-paper-low));
-	border-radius: 2px;
-	box-shadow: 0 6px 0 rgba(0, 0, 0, 0.5);
-}
-
-.pt-panel {
-	padding: 22px 24px;
-	background: var(--pt-stripes), var(--pt-panel);
-	border: 2px solid var(--pt-panel-deep);
-	border-radius: 2px;
-	box-shadow:
-		inset 0 2px 0 rgba(255, 255, 255, 0.06),
-		var(--pt-drop);
-}
-
-.pt-panel__head {
-	display: flex;
-	gap: 12px;
-	align-items: baseline;
-	justify-content: space-between;
-	margin: 0 0 14px;
-	font-family: var(--pt-display);
-	font-size: 22px;
-	font-weight: 400;
-	line-height: 1;
-	text-transform: uppercase;
-}
-
-.pt-panel__head small {
-	font-family: var(--pt-label);
-	font-size: 16px;
-	color: var(--pt-muted);
-}
-
-.pt-rows {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr);
-	gap: 8px;
-	padding: 0;
-	margin: 0;
-	list-style: none;
-}
-
-.pt-row {
-	display: flex;
-	gap: 14px;
-	align-items: center;
-	width: 100%;
-	padding: 10px 16px 9px;
-	color: var(--pt-ink);
-	text-align: left;
-	text-decoration: none;
-	background: linear-gradient(#f1e8d0, var(--pt-tan) 60%, #b3a892);
-	border: 0;
-	border-radius: 2px;
-	box-shadow: var(--pt-bevel), var(--pt-drop);
-}
-
-.pt-app a.pt-row {
-	color: var(--pt-ink);
-}
-
-button.pt-row,
-a.pt-row {
-	cursor: pointer;
-}
-
-button.pt-row:hover,
-a.pt-row:hover {
-	filter: brightness(1.06);
-}
-
-.pt-row__name {
-	flex: 1;
-	min-width: 0;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	font-family: var(--pt-display);
-	font-size: 21px;
-	line-height: 1;
-	text-transform: uppercase;
-	white-space: nowrap;
-}
-
-.pt-row__name small {
-	display: block;
-	margin-top: 4px;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	font-family: var(--pt-label);
-	font-size: 16px;
-	line-height: 1;
-	color: var(--pt-ink-soft);
-	white-space: nowrap;
-}
-
-.pt-row__value {
-	flex: none;
-	font-family: var(--pt-display);
-	font-size: 20px;
-	line-height: 1;
-	text-align: right;
-	text-transform: uppercase;
-}
-
-.pt-row__value small {
-	display: block;
-	margin-top: 4px;
-	font-family: var(--pt-label);
-	font-size: 15px;
-	color: var(--pt-ink-soft);
-}
-
-.pt-app .pt-row.is-on {
-	color: var(--pt-on-tool);
-	background: linear-gradient(
-		var(--pt-tool-hi),
-		var(--pt-tool) 50%,
-		var(--pt-tool-dark)
-	);
-}
-
-.pt-row.is-on small {
-	color: inherit;
-	opacity: 0.8;
-}
-
 /* ---------- Picks: class row, filters, small switches ---------- */
 
 .pt-picks {
@@ -293,18 +163,8 @@ a.pt-row:hover {
 .pt-picks button {
 	display: flex;
 	gap: 8px;
-	align-items: center;
 	padding: 8px 14px 6px;
-	font-family: var(--pt-display);
 	font-size: 17px;
-	line-height: 1;
-	color: var(--pt-ink);
-	text-transform: uppercase;
-	white-space: nowrap;
-	cursor: pointer;
-	background: linear-gradient(#f1e8d0, var(--pt-tan) 55%, var(--pt-tan-dark));
-	border: 0;
-	border-radius: 2px;
 	box-shadow:
 		var(--pt-bevel),
 		0 3px 0 rgba(0, 0, 0, 0.5);
@@ -316,11 +176,7 @@ a.pt-row:hover {
 
 .pt-picks button.is-on {
 	color: var(--pt-on-tool);
-	background: linear-gradient(
-		var(--pt-tool-hi),
-		var(--pt-tool) 50%,
-		var(--pt-tool-dark)
-	);
+	background: var(--pt-fill-tool);
 }
 
 .pt-picks img {
@@ -330,31 +186,92 @@ a.pt-row:hover {
 	object-fit: contain;
 }
 
-.pt-input {
-	width: 100%;
-	padding: 10px 14px 9px;
-	font-family: var(--pt-text);
-	font-size: 15px;
-	color: var(--pt-ink);
-	background: var(--pt-paper);
-	border: 2px solid var(--pt-panel-deep);
-	border-radius: 2px;
-	box-shadow: inset 0 3px 0 rgba(42, 39, 37, 0.14);
-}
-
-.pt-input::placeholder {
-	color: #8a8274;
-}
-
-.pt-field {
-	display: grid;
-	gap: 6px;
-}
-
-.pt-field > span {
+/* An on/off switch: a lever in a slot, lit in the tool's colour. */
+.pt-switch {
+	display: inline-flex;
+	gap: 9px;
+	align-items: center;
 	font-family: var(--pt-label);
 	font-size: 16px;
 	line-height: 1;
-	color: var(--pt-muted);
 	text-transform: uppercase;
+	cursor: pointer;
+}
+
+.pt-switch input {
+	position: absolute;
+	pointer-events: none;
+	opacity: 0;
+}
+
+.pt-switch i {
+	position: relative;
+	flex: none;
+	width: 40px;
+	height: 22px;
+	background: var(--pt-panel-deep);
+	border-radius: 2px;
+	box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.45);
+}
+
+.pt-switch i::after {
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: 16px;
+	height: 16px;
+	content: "";
+	background: linear-gradient(#f1e8d0, var(--pt-tan-dark));
+	border-radius: 2px;
+	box-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
+	transition: transform 120ms;
+}
+
+.pt-switch input:checked + i {
+	background: var(--pt-tool);
+}
+
+.pt-switch input:checked + i::after {
+	transform: translateX(18px);
+}
+
+.pt-switch input:focus-visible + i {
+	outline: 3px solid var(--pt-cream);
+	outline-offset: 2px;
+}
+
+/* A pennant in the tool's colour. */
+.pt-flag {
+	flex: none;
+	width: 15px;
+	height: 17px;
+	margin-top: -3px;
+	background: linear-gradient(90deg, var(--flag) 50%, var(--flag-dark) 50%);
+	clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.pt-flag--red {
+	--flag: var(--pt-red);
+	--flag-dark: var(--pt-red-dark);
+}
+
+.pt-flag--ylw {
+	--flag: var(--pt-ylw);
+	--flag-dark: var(--pt-ylw-dark);
+}
+
+.pt-flag--blu {
+	--flag: var(--pt-blu);
+	--flag-dark: var(--pt-blu-dark);
+}
+
+.pt-flag--grn {
+	--flag: var(--pt-grn);
+	--flag-dark: var(--pt-grn-dark);
+}
+
+@media (max-width: 760px) {
+	.pt-btn--xl {
+		font-size: 40px;
+	}
 }

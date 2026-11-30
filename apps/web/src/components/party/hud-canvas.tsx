@@ -5,9 +5,9 @@
 // values. Everything is drawn in the chosen font and colour.
 
 import { type CSSProperties, type PointerEvent, useRef } from "react";
-
-import { CLASSES } from "./example-data";
+import { CLASSES, ClassCoin } from "./classes";
 import type { ElementKind, HealthState, HudElement } from "./hud-data";
+import { Pick } from "./parts";
 import { Pic } from "./pic";
 
 export interface HudLook {
@@ -110,11 +110,7 @@ function Draw({ kind, look }: { kind: ElementKind; look: HudLook }) {
 							</b>
 							{CLASSES.slice(0, 6).map((entry, index) => (
 								<span key={entry.id}>
-									<Pic
-										alt=""
-										kind="class"
-										src={`/assets/tf2/class-${entry.id}.png`}
-									/>
+									<ClassCoin cls={entry.id} />
 									{entry.name} player
 									<em>{40 - index * 6}</em>
 								</span>
@@ -147,12 +143,7 @@ function Draw({ kind, look }: { kind: ElementKind; look: HudLook }) {
 			return (
 				<span className="pt-hk__classes">
 					{CLASSES.map((entry) => (
-						<Pic
-							alt=""
-							key={entry.id}
-							kind="class"
-							src={`/assets/tf2/class-${entry.id}.png`}
-						/>
+						<ClassCoin cls={entry.id} key={entry.id} />
 					))}
 				</span>
 			);
@@ -254,23 +245,22 @@ export function HudCanvas({
 					return null;
 				}
 				return (
-					<button
+					<Pick
 						aria-label={`${item.name}, drag to move`}
-						aria-pressed={item.id === selected}
 						className={`pt-hk pt-hk--${item.kind}${item.id === selected ? "is-on" : ""}`}
 						key={item.id}
+						on={item.id === selected}
 						onPointerCancel={up}
 						onPointerDown={(event) => down(event, item)}
 						onPointerMove={move}
 						onPointerUp={up}
 						style={{ left: `${item.x}%`, top: `${item.y}%` }}
-						type="button"
 					>
 						<Draw kind={item.kind} look={look} />
 						{item.id === selected ? (
 							<span className="pt-hk__tag">{item.name}</span>
 						) : null}
-					</button>
+					</Pick>
 				);
 			})}
 		</div>

@@ -36,10 +36,6 @@
 	transform: translateX(-50%);
 }
 
-.pt-lobby__merc .pt-merc {
-	inset: 0;
-}
-
 .pt-lobby__feed {
 	position: absolute;
 	top: 52px;
@@ -54,23 +50,9 @@
 }
 
 .pt-lobby__feed h2 {
-	display: flex;
-	gap: 10px;
-	align-items: baseline;
-	justify-content: space-between;
 	margin: 0;
-	font-family: var(--pt-display);
 	font-size: 24px;
-	font-weight: 400;
-	line-height: 1;
-	text-transform: uppercase;
 	text-shadow: 2px 2px 0 #17100c;
-}
-
-.pt-lobby__feed h2 small {
-	font-family: var(--pt-label);
-	font-size: 15px;
-	color: var(--pt-muted);
 }
 
 .pt-lobby__feed .pt-row {
@@ -111,20 +93,25 @@
 	width: clamp(380px, 30vw, 520px);
 }
 
-.pt-mode {
+/* A mode as a paper card: in the lobby's corner, and as a tile to pick. */
+.pt-mode,
+.pt-modes__tile {
 	display: grid;
-	grid-template-columns: 128px minmax(0, 1fr) auto;
-	gap: 14px;
-	align-items: center;
-	padding: 8px 14px 8px 8px;
 	font: inherit;
 	color: var(--pt-ink);
 	text-align: left;
 	cursor: pointer;
-	background: linear-gradient(var(--pt-paper), var(--pt-paper-low));
+	background: var(--pt-fill-paper);
 	border: 0;
 	border-radius: 2px;
-	box-shadow: var(--pt-bevel), var(--pt-drop);
+}
+
+.pt-mode {
+	grid-template-columns: 128px minmax(0, 1fr) auto;
+	gap: 14px;
+	align-items: center;
+	padding: 8px 14px 8px 8px;
+	box-shadow: var(--pt-bevel-drop);
 	transition: transform 120ms;
 }
 
@@ -154,22 +141,14 @@
 
 .pt-mode b {
 	font-family: var(--pt-display);
-	font-size: 30px;
+	font-size: clamp(22px, 2.1vw, 30px);
 	font-weight: 400;
 	line-height: 0.95;
 	text-transform: uppercase;
 }
 
 .pt-mode > i {
-	padding: 6px 10px 4px;
-	font-family: var(--pt-display);
-	font-size: 15px;
 	font-style: normal;
-	line-height: 1;
-	color: var(--pt-on-tool);
-	text-transform: uppercase;
-	background: var(--pt-tool);
-	border-radius: 2px;
 }
 
 .pt-lobby__start .pt-btn--xl {
@@ -234,18 +213,10 @@
 }
 
 .pt-modes__tile {
-	display: grid;
 	gap: 8px;
 	align-content: start;
 	padding: 10px 10px 14px;
-	font: inherit;
-	color: var(--pt-ink);
-	text-align: left;
-	cursor: pointer;
-	background: linear-gradient(var(--pt-paper), var(--pt-paper-low));
-	border: 0;
 	border-top: 10px solid var(--pt-tool);
-	border-radius: 2px;
 	box-shadow: 0 7px 0 rgba(0, 0, 0, 0.55);
 	transition: transform 140ms;
 }

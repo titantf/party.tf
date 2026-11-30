@@ -42,7 +42,7 @@
 	text-transform: uppercase;
 }
 
-.pt-sheet fieldset {
+.pt-sheet > fieldset {
 	display: grid;
 	gap: 10px;
 	min-width: 0;
@@ -107,18 +107,22 @@
 	transition: filter 140ms;
 }
 
-.pt-sheet__sets span {
+/* The caption strip along the foot of a thumbnail: a set, a shot. */
+.pt-strip {
 	position: absolute;
 	right: 0;
 	bottom: 0;
 	left: 0;
-	padding: 5px 6px 3px;
 	font-family: var(--pt-display);
 	font-size: 15px;
 	line-height: 1;
 	color: #fff3e2;
-	text-align: left;
 	text-transform: uppercase;
+}
+
+.pt-sheet__sets span {
+	padding: 5px 6px 3px;
+	text-align: left;
 	background: rgba(25, 20, 18, 0.82);
 }
 
@@ -148,7 +152,7 @@
 	place-items: center;
 	aspect-ratio: 1;
 	padding: 4px;
-	background: linear-gradient(#f1e8d0, var(--pt-tan) 55%, var(--pt-tan-dark));
+	background: var(--pt-fill-plate);
 	box-shadow:
 		var(--pt-bevel),
 		0 3px 0 rgba(0, 0, 0, 0.4);
@@ -163,11 +167,7 @@
 }
 
 .pt-sheet__cast button.is-on {
-	background: linear-gradient(
-		var(--pt-tool-hi),
-		var(--pt-tool) 50%,
-		var(--pt-tool-dark)
-	);
+	background: var(--pt-fill-tool);
 }
 
 .pt-sheet__wear {
@@ -231,7 +231,7 @@
 	color: var(--pt-ink);
 	text-align: left;
 	text-transform: uppercase;
-	background: linear-gradient(#f1e8d0, var(--pt-tan) 55%, var(--pt-tan-dark));
+	background: var(--pt-fill-plate);
 	box-shadow:
 		var(--pt-bevel),
 		0 3px 0 rgba(0, 0, 0, 0.4);
@@ -263,14 +263,35 @@
 
 .pt-sheet__moments button.is-on,
 .pt-sheet__looks button.is-on {
-	background: linear-gradient(
-		var(--pt-tool-hi),
-		var(--pt-tool) 50%,
-		var(--pt-tool-dark)
-	);
+	background: var(--pt-fill-tool);
 }
 
 .pt-sheet__moments button.is-on small,
 .pt-sheet__looks button.is-on small {
 	color: var(--pt-ink);
+}
+
+@media (max-width: 1100px) {
+	.pt-sfm {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.pt-sheet {
+		margin-top: 18px;
+		transform: none;
+	}
+}
+
+@media (max-width: 760px) {
+	.pt-sheet {
+		padding: 0 14px 18px;
+	}
+
+	.pt-sheet__sets {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.pt-sheet__cast {
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+	}
 }

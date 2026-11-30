@@ -1,0 +1,218 @@
+/* Surfaces and what sits on them: paper, panels, rows, form fields, the
+ * small label, and the empty state. */
+
+/* ---------- Paper, panel, rows ---------- */
+
+.pt-paper {
+	position: relative;
+	color: var(--pt-ink);
+	background: var(--pt-fill-paper);
+	border-radius: 2px;
+	box-shadow: 0 6px 0 rgba(0, 0, 0, 0.5);
+}
+
+.pt-panel {
+	padding: 22px 24px;
+	background: var(--pt-stripes), var(--pt-panel);
+	border: 2px solid var(--pt-panel-deep);
+	border-radius: 2px;
+	box-shadow:
+		inset 0 2px 0 rgba(255, 255, 255, 0.06),
+		var(--pt-drop);
+}
+
+/* A side panel: one column of controls beside a tool's main thing. */
+.pt-side {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 16px;
+	align-content: start;
+	padding: 16px;
+}
+
+.pt-panel__head {
+	display: flex;
+	gap: 12px;
+	align-items: baseline;
+	justify-content: space-between;
+	margin: 0 0 14px;
+	font-family: var(--pt-display);
+	font-size: 22px;
+	font-weight: 400;
+	line-height: 1;
+	text-transform: uppercase;
+}
+
+.pt-panel__head small {
+	font-family: var(--pt-label);
+	font-size: 16px;
+	color: var(--pt-muted);
+}
+
+.pt-rows {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 8px;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.pt-row {
+	display: flex;
+	gap: 14px;
+	align-items: center;
+	width: 100%;
+	padding: 10px 16px 9px;
+	color: var(--pt-ink);
+	text-align: left;
+	text-decoration: none;
+	background: linear-gradient(#f1e8d0, var(--pt-tan) 60%, #b3a892);
+	border: 0;
+	border-radius: 2px;
+	box-shadow: var(--pt-bevel-drop);
+}
+
+.pt-app a.pt-row {
+	color: var(--pt-ink);
+}
+
+button.pt-row,
+a.pt-row {
+	cursor: pointer;
+}
+
+button.pt-row:hover,
+a.pt-row:hover {
+	filter: brightness(1.06);
+}
+
+.pt-row__name {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	font-family: var(--pt-display);
+	font-size: 21px;
+	line-height: 1;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.pt-row__name small {
+	display: block;
+	margin-top: 4px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	font-family: var(--pt-label);
+	font-size: 16px;
+	line-height: 1;
+	color: var(--pt-ink-soft);
+	white-space: nowrap;
+}
+
+.pt-row__value {
+	flex: none;
+	font-family: var(--pt-display);
+	font-size: 20px;
+	line-height: 1;
+	text-align: right;
+	text-transform: uppercase;
+}
+
+.pt-row__value small {
+	display: block;
+	margin-top: 4px;
+	font-family: var(--pt-label);
+	font-size: 15px;
+	color: var(--pt-ink-soft);
+}
+
+.pt-app .pt-row.is-on {
+	color: var(--pt-on-tool);
+	background: var(--pt-fill-tool);
+}
+
+.pt-row.is-on small {
+	color: inherit;
+	opacity: 0.8;
+}
+
+.pt-input {
+	width: 100%;
+	padding: 10px 14px 9px;
+	font-family: var(--pt-text);
+	font-size: 15px;
+	color: var(--pt-ink);
+	background: var(--pt-paper);
+	border: 2px solid var(--pt-panel-deep);
+	border-radius: 2px;
+	box-shadow: inset 0 3px 0 rgba(42, 39, 37, 0.14);
+}
+
+.pt-input::placeholder {
+	color: #8a8274;
+}
+
+.pt-field {
+	display: grid;
+	gap: 6px;
+}
+
+/* A group of choices names itself with a legend, set like a field's label. */
+.pt-field > legend {
+	padding: 0;
+	margin-bottom: 6px;
+}
+
+/* The small label: over a field, beside a count, under a heading. */
+.pt-cap,
+.pt-field > span {
+	font-family: var(--pt-label);
+	font-size: 16px;
+	line-height: 1;
+	color: var(--pt-muted);
+	text-transform: uppercase;
+}
+
+.pt-empty {
+	display: grid;
+	gap: 6px;
+	justify-items: center;
+	padding: 34px 20px;
+	text-align: center;
+	border: 2px dashed var(--pt-line);
+}
+
+.pt-empty strong {
+	font-family: var(--pt-display);
+	font-size: 22px;
+	font-weight: 400;
+	line-height: 1;
+	text-transform: uppercase;
+}
+
+.pt-empty small {
+	max-width: 420px;
+	font-size: 13px;
+	color: var(--pt-muted);
+}
+
+@media (max-width: 760px) {
+	.pt-row {
+		gap: 10px;
+		padding: 9px 12px 8px;
+	}
+
+	.pt-row__name {
+		font-size: 18px;
+	}
+
+	.pt-row__value {
+		font-size: 17px;
+	}
+
+	.pt-panel {
+		padding: 18px 16px;
+	}
+}

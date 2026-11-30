@@ -7,11 +7,13 @@
 import { useState } from "react";
 
 import { TRADES, type Trade } from "./example-data";
-import { type Item, ItemTile, itemTitle, Subtabs, Who } from "./parts";
+import { type Item, ItemTile, itemTitle, Picks, Subtabs, Who } from "./parts";
 import { TradeBox } from "./trade-box";
 import { CLASSIFIEDS, type Order, QUALITY_FILTERS } from "./trade-data";
 
 type Filter = (typeof QUALITY_FILTERS)[number];
+
+const QUALITY_OPTIONS = QUALITY_FILTERS.map((name) => ({ id: name, name }));
 
 const TABS = [
 	{ id: "open", name: "Open trades" },
@@ -69,7 +71,7 @@ function Orders({
 function PriceCheck({ item }: { item: Item }) {
 	const classified = CLASSIFIEDS.find((entry) => entry.item.icon === item.icon);
 	return (
-		<aside className="pt-panel pt-price pt-scroll">
+		<aside className="pt-panel pt-price pt-scroll pt-side">
 			<h2 className="pt-panel__head">Price check</h2>
 			<div className="pt-price__item">
 				<ItemTile item={item} size={84} />
@@ -105,7 +107,7 @@ export function OutpostView() {
 		<div className="pt-view">
 			<Subtabs at={tab} note="Example data" onPick={setTab} tabs={TABS} />
 			<section className="pt-op">
-				<aside className="pt-op__find pt-panel pt-scroll">
+				<aside className="pt-panel pt-scroll pt-side">
 					<button className="pt-btn pt-btn--tool" type="button">
 						Post a trade
 					</button>
@@ -120,22 +122,15 @@ export function OutpostView() {
 						/>
 					</label>
 					<fieldset className="pt-field">
-						<legend>Quality</legend>
-						<div className="pt-op__filters pt-picks">
-							{QUALITY_FILTERS.map((entry) => (
-								<button
-									aria-pressed={entry === filter}
-									className={entry === filter ? "is-on" : ""}
-									key={entry}
-									onClick={() => setFilter(entry)}
-									type="button"
-								>
-									{entry}
-								</button>
-							))}
-						</div>
+						<legend className="pt-cap">Quality</legend>
+						<Picks
+							at={filter}
+							className="pt-op__filters"
+							onPick={setFilter}
+							options={QUALITY_OPTIONS}
+						/>
 					</fieldset>
-					<p className="pt-op__rule">Items for items. Never cash.</p>
+					<p className="pt-cap pt-op__rule">Items for items. Never cash.</p>
 				</aside>
 
 				{tab === "open" ? (

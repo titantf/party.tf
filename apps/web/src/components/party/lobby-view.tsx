@@ -6,7 +6,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { CLASSES } from "./example-data";
+import { classTitle } from "./classes";
 import { mercSpec } from "./loadout-kit";
 import { type LoadoutLink, recallLoadout, writeLoadout } from "./loadout-link";
 import { LobbyFeed } from "./lobby-feed";
@@ -103,7 +103,7 @@ export function LobbyView() {
 			<Room at={mode} />
 			<div className="pt-lobby__merc">
 				<MercBooth
-					label={`Your ${CLASSES.find((entry) => entry.id === cls)?.name ?? "merc"}`}
+					label={`Your ${classTitle(cls)}`}
 					light={merc?.light ?? "studio"}
 					spec={spec}
 				/>
@@ -125,7 +125,7 @@ export function LobbyView() {
 						<b>{tool.name}</b>
 						<em>{tool.kicker}</em>
 					</span>
-					<i>Change</i>
+					<i className="pt-tag pt-tag--tool">Change</i>
 				</button>
 				<a className="pt-btn pt-btn--tool pt-btn--xl" href={href}>
 					{tool.go}

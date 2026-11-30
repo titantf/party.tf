@@ -2,7 +2,7 @@
 // and the tabs of a tool's screen.
 
 import { DEFAULT_ASSET_BASE, iconUrl } from "@party.tf/stage";
-import type { CSSProperties, ReactNode } from "react";
+import type { ComponentProps, CSSProperties, ReactNode } from "react";
 
 import { Pic } from "./pic";
 import type { Team } from "./tools";
@@ -164,7 +164,61 @@ export function Who({ name }: { name: string }) {
 	);
 }
 
-/** The tabs of one tool's screen, and a note on the right if it needs one. */
+/** One choice among several: a button that knows whether it is the one
+ * picked. Styles read `.is-on`, screen readers the pressed state. */
+export function Pick({
+	children,
+	className,
+	on,
+	...rest
+}: Omit<ComponentProps<"button">, "type"> & { on: boolean }) {
+	const classes = [on ? "is-on" : "", className ?? ""].filter(Boolean);
+	return (
+		<button
+			aria-pressed={on}
+			className={classes.join(" ") || undefined}
+			type="button"
+			{...rest}
+		>
+			{children}
+		</button>
+	);
+}
+
+/** A row of choices by name, one of them picked. */
+export function Picks<T extends string>({
+	at,
+	className,
+	label,
+	onPick,
+	options,
+}: {
+	at: T;
+	className?: string;
+	/** What the row chooses, for screen readers. */
+	label?: string;
+	onPick: (id: T) => void;
+	options: readonly { id: T; name: string }[];
+}) {
+	return (
+		<fieldset
+			aria-label={label}
+			className={className ? `pt-picks ${className}` : "pt-picks"}
+		>
+			{options.map((option) => (
+				<Pick
+					key={option.id}
+					on={option.id === at}
+					onClick={() => onPick(option.id)}
+				>
+					{option.name}
+				</Pick>
+			))}
+		</fieldset>
+	);
+}
+
+/** The views of one tool's screen, and a note on the right if it needs one. */
 export function Subtabs<T extends string>({
 	at,
 	note,
@@ -178,20 +232,8 @@ export function Subtabs<T extends string>({
 }) {
 	return (
 		<div className="pt-subtabs">
-			<div className="pt-picks">
-				{tabs.map((tab) => (
-					<button
-						aria-pressed={tab.id === at}
-						className={tab.id === at ? "is-on" : ""}
-						key={tab.id}
-						onClick={() => onPick(tab.id)}
-						type="button"
-					>
-						{tab.name}
-					</button>
-				))}
-			</div>
-			{note ? <small>{note}</small> : null}
+			<Picks at={at} onPick={onPick} options={tabs} />
+			{note ? <small className="pt-cap">{note}</small> : null}
 		</div>
 	);
 }

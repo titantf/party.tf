@@ -8,7 +8,7 @@ import type { LightId, MercSpec } from "@party.tf/stage";
 
 import { MercStageView } from "@/components/stage/merc-stage-view";
 
-import { Pic } from "./pic";
+import { ClassCoin } from "./classes";
 
 export function MercBooth({
 	label,
@@ -22,13 +22,7 @@ export function MercBooth({
 }) {
 	return (
 		<div className="pt-merc">
-			<Pic
-				alt=""
-				className="pt-merc__wait"
-				eager
-				kind="class"
-				src={`/assets/tf2/class-${spec.cls}.png`}
-			/>
+			<ClassCoin className="pt-merc__wait" cls={spec.cls} eager />
 			<MercStageView label={label} light={light} spec={spec} />
 		</div>
 	);

@@ -24,10 +24,23 @@
  *     inside itself.
  *   - No text that only explains the screen. A label, a name, a number.
  *
- * Files: tokens.css (this), frame.css (bar, backdrop, screen), parts.css,
- * items.css and cards.css (shared parts), then the screens: lobby, loadouts,
- * sfm, sfm-screen and sfm-clips, hud and hud-panel, outpost. Each stays
- * under 500 lines.
+ * Files, each one job and under 500 lines:
+ *   tokens.css (this)   colours, type, fills
+ *   frame.css           the bar, the rec room behind, the screen
+ *   parts.css           buttons, picks, switches, tags, the pennant
+ *   panels.css          paper, panels, rows, fields, the small label
+ *   items.css           the item tile, a person
+ *   cards.css           saved loadouts and saved HUDs as cards
+ *   stage.css           the merc's booth, the box that fits one thing
+ *   lobby.css           the lobby and mode select
+ *   loadouts.css        Loadouts
+ *   sfm.css             Easy SFM: the call sheet
+ *   sfm-screen.css      Easy SFM: screen, transport, reel, render
+ *   sfm-clips.css       Easy SFM: finished clips
+ *   hud.css             HUD builder: screens, the frame, the board
+ *   hud-kit.css         HUD builder: the HUD parts on the board
+ *   hud-panel.css       HUD builder: the element list, the inspector
+ *   outpost.css         The Outpost
  * ========================================================================== */
 
 @font-face {
@@ -109,9 +122,30 @@
 		rgba(255, 255, 255, 0.035) 0 3px,
 		transparent 3px 9px
 	);
+	/* Fills and lifts: one definition each, used on every screen. */
+	--pt-fill-paper: linear-gradient(var(--pt-paper), var(--pt-paper-low));
+	--pt-fill-plate: linear-gradient(
+		#f1e8d0,
+		var(--pt-tan) 55%,
+		var(--pt-tan-dark)
+	);
+	--pt-fill-plate-flat: linear-gradient(#f1e8d0, var(--pt-tan));
+	--pt-bevel-drop: var(--pt-bevel), var(--pt-drop);
+
 	/* The rec room painting, shared by the backdrop and every crop of it. */
 	--pt-painting: url("/assets/art/rec-room-4096.webp");
 	--pt-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 -.16'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* The tool's own fill. It is declared wherever a tool's colours are set, so
+ * it is mixed from that tool's colours and not from the page's. */
+:root,
+[data-tool] {
+	--pt-fill-tool: linear-gradient(
+		var(--pt-tool-hi),
+		var(--pt-tool) 50%,
+		var(--pt-tool-dark)
+	);
 }
 
 [data-tool="loadouts"] {

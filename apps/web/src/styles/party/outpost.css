@@ -9,24 +9,6 @@
 	min-height: 0;
 }
 
-.pt-op__find {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr);
-	gap: 18px;
-	align-content: start;
-	padding: 18px;
-}
-
-.pt-op__find legend {
-	padding: 0;
-	margin-bottom: 6px;
-	font-family: var(--pt-label);
-	font-size: 16px;
-	line-height: 1;
-	color: var(--pt-muted);
-	text-transform: uppercase;
-}
-
 .pt-op__filters button {
 	flex: 1 1 40%;
 	justify-content: center;
@@ -34,10 +16,6 @@
 
 .pt-op__rule {
 	margin: 0;
-	font-family: var(--pt-label);
-	font-size: 16px;
-	color: var(--pt-muted);
-	text-transform: uppercase;
 }
 
 .pt-op__list {
@@ -67,7 +45,7 @@
 	align-items: center;
 	padding: 8px 10px 8px 12px;
 	color: var(--pt-ink);
-	background: linear-gradient(#f1e8d0, var(--pt-tan));
+	background: var(--pt-fill-plate-flat);
 }
 
 .pt-trade header small {
@@ -157,14 +135,6 @@
 }
 
 /* ---------- Price check ---------- */
-
-.pt-price {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr);
-	gap: 18px;
-	align-content: start;
-	padding: 18px;
-}
 
 .pt-price .pt-panel__head {
 	margin: 0;

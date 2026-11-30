@@ -16,7 +16,8 @@ import {
 } from "@party.tf/stage";
 import { useEffect, useMemo, useState } from "react";
 
-import { CLASSES, LOADOUTS } from "./example-data";
+import { ClassPicker, classTitle } from "./classes";
+import { LOADOUTS } from "./example-data";
 import { LoadoutCard } from "./loadout-card";
 import {
 	isWeaponSlot,
@@ -38,11 +39,12 @@ import {
 } from "./loadout-link";
 import { LoadoutPack } from "./loadout-pack";
 import { MercBooth } from "./merc-booth";
-import { Flag, Glyph, ItemTile, Subtabs } from "./parts";
-import { Pic } from "./pic";
+import { Flag, Glyph, ItemTile, Pick, Picks, Subtabs } from "./parts";
 import { useCatalog } from "./use-catalog";
 
 const COPIED_MS = 2000;
+
+const LIGHT_OPTIONS = LIGHT_IDS.map((id) => ({ id, name: LIGHTS[id].name }));
 
 const TABS = [
 	{ id: "build", name: "Build" },
@@ -117,7 +119,7 @@ export function LoadoutsView() {
 		return () => window.clearTimeout(timer);
 	}, [copied]);
 
-	const clsName = CLASSES.find((entry) => entry.id === cls)?.name ?? "";
+	const clsName = classTitle(cls);
 	const slotName = SLOTS.find((entry) => entry.id === slot)?.name ?? "";
 
 	function pickClass(next: TfClass) {
@@ -167,7 +169,7 @@ export function LoadoutsView() {
 		<div className="pt-view">
 			<Subtabs at={tab} onPick={setTab} tabs={TABS} />
 			<section className="pt-lo">
-				<div className="pt-lo__kit pt-panel pt-scroll">
+				<div className="pt-panel pt-scroll pt-side">
 					<label className="pt-field">
 						<span>Loadout name</span>
 						<input
@@ -186,13 +188,10 @@ export function LoadoutsView() {
 								: undefined;
 							return (
 								<li key={entry.id}>
-									<button
-										aria-pressed={entry.id === slot}
-										className={
-											entry.id === slot ? "is-on pt-lo__slot" : "pt-lo__slot"
-										}
+									<Pick
+										className="pt-lo__slot"
+										on={entry.id === slot}
 										onClick={() => openSlot(entry.id)}
-										type="button"
 									>
 										{item ? (
 											<ItemTile item={tileItem(item, pick)} size={46} />
@@ -210,7 +209,7 @@ export function LoadoutsView() {
 												{item?.n ?? "Empty"}
 											</b>
 										</span>
-									</button>
+									</Pick>
 								</li>
 							);
 						})}
@@ -255,25 +254,11 @@ export function LoadoutsView() {
 				</div>
 
 				<div className="pt-lo__mid">
-					<fieldset aria-label="Class" className="pt-lo__classes pt-picks">
-						{CLASSES.map((entry) => (
-							<button
-								aria-label={entry.name}
-								aria-pressed={entry.id === cls}
-								className={entry.id === cls ? "is-on" : ""}
-								key={entry.id}
-								onClick={() => pickClass(entry.id)}
-								title={entry.name}
-								type="button"
-							>
-								<Pic
-									alt=""
-									kind="class"
-									src={`/assets/tf2/class-${entry.id}.png`}
-								/>
-							</button>
-						))}
-					</fieldset>
+					<ClassPicker
+						at={cls}
+						className="pt-lo__classes pt-picks"
+						onPick={pickClass}
+					/>
 					<div className="pt-lo__stage">
 						<MercBooth
 							label={`${clsName} in this loadout`}
@@ -281,19 +266,13 @@ export function LoadoutsView() {
 							spec={spec}
 						/>
 					</div>
-					<div className="pt-lo__lights pt-picks">
-						{LIGHT_IDS.map((id) => (
-							<button
-								aria-pressed={id === light}
-								className={id === light ? "is-on" : ""}
-								key={id}
-								onClick={() => setLight(id)}
-								type="button"
-							>
-								{LIGHTS[id].name}
-							</button>
-						))}
-					</div>
+					<Picks
+						at={light}
+						className="pt-lo__lights"
+						label="Light"
+						onPick={setLight}
+						options={LIGHT_OPTIONS}
+					/>
 				</div>
 
 				<LoadoutPack

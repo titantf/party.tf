@@ -17,7 +17,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { SfmStageView } from "@/components/stage/sfm-stage-view";
 
-import { CLASSES, CLIPS } from "./example-data";
+import { ClassCoin, classTitle } from "./classes";
+import { CLIPS } from "./example-data";
 import { starterKit } from "./loadout-kit";
 import { type LoadoutLink, readLoadout, writeLoadout } from "./loadout-link";
 import { Subtabs } from "./parts";
@@ -98,7 +99,7 @@ export function SfmView() {
 	const worn = link?.cls === cls ? link : null;
 	const set = SETS.find((entry) => entry.id === setId) ?? SETS[0];
 	const seconds = filmSeconds(clip, reel.length);
-	const clsName = CLASSES.find((entry) => entry.id === cls)?.name ?? "";
+	const clsName = classTitle(cls);
 
 	// The scene as text: it is loaded again when what it says changes, not
 	// on every new object.
@@ -183,13 +184,8 @@ export function SfmView() {
 						>
 							<span className="pt-clip__frame">
 								<Pic alt="" kind="map" src={`/assets/maps/${entry.set}.webp`} />
-								<Pic
-									alt=""
-									className="pt-clip__merc"
-									kind="class"
-									src={`/assets/tf2/class-${entry.classId}.png`}
-								/>
-								<em>{entry.length}</em>
+								<ClassCoin className="pt-clip__merc" cls={entry.classId} />
+								<em className="pt-tag pt-tag--tool">{entry.length}</em>
 							</span>
 							<b>{entry.title}</b>
 							<small>
@@ -222,14 +218,14 @@ export function SfmView() {
 				/>
 
 				<div className="pt-sfm__right">
-					<div className="pt-screen-fit">
+					<div className="pt-fit">
 						<div className="pt-screen">
 							<SfmStageView
 								label={`${clsName}, ${clip?.title ?? "idle"}, ${set.name}`}
 								onStage={setStage}
 								onTime={onTime}
 							/>
-							<p className="pt-screen__slate">
+							<p className="pt-screen__slate pt-tag pt-tag--tool">
 								{set.name} · {LOOKS[look].name} · {clip?.title ?? "Idle"}
 							</p>
 						</div>

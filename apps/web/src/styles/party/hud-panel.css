@@ -40,15 +40,6 @@
 	border-bottom: 2px solid var(--pt-line);
 }
 
-.pt-hud__now small,
-.pt-hud__now span {
-	font-family: var(--pt-label);
-	font-size: 16px;
-	line-height: 1;
-	color: var(--pt-muted);
-	text-transform: uppercase;
-}
-
 .pt-hud__now b {
 	font-family: var(--pt-display);
 	font-size: 30px;
@@ -103,7 +94,7 @@
 	padding: 0;
 	color: var(--pt-ink);
 	cursor: pointer;
-	background: linear-gradient(#f1e8d0, var(--pt-tan) 55%, var(--pt-tan-dark));
+	background: var(--pt-fill-plate);
 	border: 0;
 	border-radius: 2px;
 	box-shadow:
@@ -165,7 +156,7 @@
 	color: var(--pt-ink);
 	text-align: left;
 	cursor: pointer;
-	background: linear-gradient(#f1e8d0, var(--pt-tan) 55%, var(--pt-tan-dark));
+	background: var(--pt-fill-plate);
 	border: 0;
 	border-radius: 2px;
 	box-shadow:
@@ -180,11 +171,7 @@
 
 .pt-hud__fonts button.is-on {
 	color: var(--pt-on-tool);
-	background: linear-gradient(
-		var(--pt-tool-hi),
-		var(--pt-tool) 50%,
-		var(--pt-tool-dark)
-	);
+	background: var(--pt-fill-tool);
 }
 
 .pt-app .pt-hud__fonts .pt-hud__upload {
@@ -234,6 +221,17 @@
 	outline-offset: 2px;
 }
 
+/* Three health states on one row in the narrow panel. */
+.pt-hud__health {
+	display: grid;
+	grid-template-columns: repeat(3, auto);
+}
+
+.pt-picks.pt-hud__health button {
+	justify-content: center;
+	padding-inline: 10px;
+}
+
 .pt-hud__toggles {
 	display: grid;
 	gap: 11px;
@@ -247,8 +245,6 @@
 	font-size: 30px;
 }
 
-/* ---------- From the drafting table ---------- */
-
 .pt-hud__inspect {
 	padding: 16px 18px;
 }
@@ -260,110 +256,14 @@
 	z-index: 1;
 }
 
-.pt-huds {
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-	gap: 24px 20px;
-	align-content: start;
-	padding: 4px 6px 10px 0;
-}
-
-.pt-hud-card {
-	display: grid;
-	gap: 9px;
-	padding: 10px 10px 12px;
-}
-
-.pt-hud-card__shot {
-	position: relative;
-	aspect-ratio: 16 / 9;
-	overflow: hidden;
-	background: #000;
-}
-
-.pt-hud-card__shot img {
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-	filter: brightness(0.8);
-}
-
-.pt-hud-card__hp,
-.pt-hud-card__ammo {
-	position: absolute;
-	bottom: 8px;
-	font-family: var(--pt-display);
-	font-size: 30px;
-	line-height: 1;
-	color: #fff3e2;
-	text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.6);
-}
-
-.pt-hud-card__hp {
-	left: 12px;
-}
-
-.pt-hud-card__ammo {
-	right: 12px;
-}
-
-.pt-hud-card h3 {
-	margin: 2px 4px 0;
-	font-family: var(--pt-display);
-	font-size: 22px;
-	font-weight: 400;
-	line-height: 1;
-	text-transform: uppercase;
-}
-
-.pt-hud-card p {
-	display: flex;
-	gap: 10px;
-	align-items: center;
-	margin: 0 4px;
-	font-size: 12px;
-	color: var(--pt-ink-soft);
-}
-
 @media (max-width: 1100px) {
-	.pt-hud {
-		grid-template-columns: minmax(0, 1fr);
-	}
-}
-
-@media (max-width: 1100px) {
-	/* No fixed height here: the frame is as wide as the screen allows. */
-	.pt-hud__fit {
-		--pt-fit-h: 62svh;
-
-		container-type: inline-size;
+	/* The panel is as tall as its settings here, so the download ends it. */
+	.pt-hud__inspect .pt-hud__export {
+		position: static;
 	}
 }
 
 @media (max-width: 760px) {
-	.pt-hud__frame {
-		padding: 12px;
-	}
-
-	.pt-hud__fit .pt-hud-board {
-		width: min(100cqw - 24px, (var(--pt-fit-h) - 24px) * var(--hud-ratio));
-	}
-
-	.pt-hud__frame::before,
-	.pt-hud__frame::after {
-		width: 56px;
-		height: 18px;
-	}
-
-	.pt-hud-bar .pt-picks button {
-		padding: 8px 10px 6px;
-		font-size: 15px;
-	}
-
-	.pt-hk__tag {
-		font-size: 12px;
-	}
-
 	.pt-hud__layers .pt-picks {
 		flex: 1 1 100%;
 		order: 2;
@@ -372,15 +272,4 @@
 	.pt-hud__layers .pt-switch {
 		margin-left: auto;
 	}
-}
-
-/* Three health states on one row in the narrow panel. */
-.pt-hud__health {
-	display: grid;
-	grid-template-columns: repeat(3, auto);
-}
-
-.pt-picks.pt-hud__health button {
-	justify-content: center;
-	padding-inline: 10px;
 }

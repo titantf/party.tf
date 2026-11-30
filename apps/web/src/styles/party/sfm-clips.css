@@ -57,15 +57,7 @@
 	position: absolute;
 	right: 6px;
 	bottom: 6px;
-	padding: 4px 7px 2px;
-	font-family: var(--pt-display);
-	font-size: 14px;
 	font-style: normal;
-	line-height: 1;
-	color: var(--pt-ink);
-	text-transform: uppercase;
-	background: var(--pt-tool);
-	border-radius: 2px;
 }
 
 .pt-clip b {
