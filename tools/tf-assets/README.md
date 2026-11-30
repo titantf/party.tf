@@ -8,7 +8,7 @@ archives directly, like GCFScape, so nothing has to be extracted by hand.
 
 - A TF2 client install (default `E:\SteamLibrary\steamapps\common\Team Fortress 2\tf`)
 - Blender 4.5 with the SourceIO add-on (`--blender`, `--blender-scripts`)
-- gltf-transform and Node for the shrink step (`--gltf`, `--node`)
+- gltf-transform for the shrink step (`--gltf`), on Node from nvm (the version in `.nvmrc`; `--node` overrides it)
 
 ## Run
 

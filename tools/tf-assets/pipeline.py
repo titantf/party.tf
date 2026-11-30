@@ -44,7 +44,9 @@ parser.add_argument("--textures", default=r"E:\SteamLibrary\steamapps\common\Tea
 parser.add_argument("--work", default=r"E:\party-tf\work")
 parser.add_argument("--blender", default=r"E:\renown-3d\blender-4.5.17-windows-x64\blender.exe")
 parser.add_argument("--blender-scripts", default=r"E:\renown-3d\bscripts")
-parser.add_argument("--node", default=r"D:\wt\renown-effect-scratch\node\node-v22.23.5-win-x64")
+# Node comes from nvm: NVM_SYMLINK (classic nvm-windows) or NVM_HOME\.nodejs.
+_nvm_node = os.environ.get("NVM_SYMLINK") or os.path.join(os.environ.get("NVM_HOME", ""), ".nodejs")
+parser.add_argument("--node", default=_nvm_node)
 parser.add_argument(
     "--gltf",
     default=r"C:\Users\jiawei\OpenBot\Agents\agent-a0a6b016-b343-438a-81d5-f5c9030e09ac\tools\gltf\node_modules\.bin\gltf-transform.cmd",
