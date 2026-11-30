@@ -2,8 +2,9 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
 	return {
-		background_color: "#ffffff",
-		description: "my pwa app",
+		background_color: "#191412",
+		description:
+			"TF2 community tools: Loadouts, Easy SFM, a HUD builder and The Outpost.",
 		display: "standalone",
 		icons: [
 			{
@@ -20,6 +21,6 @@ export default function manifest(): MetadataRoute.Manifest {
 		name: "party.tf",
 		short_name: "party.tf",
 		start_url: "/",
-		theme_color: "#000000",
+		theme_color: "#191412",
 	};
 }
