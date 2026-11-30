@@ -269,9 +269,12 @@
 /* ---------- Narrow screens: the screen scrolls, the page still does not ---------- */
 
 @media (max-width: 1100px) {
-	/* The screen is as tall as what is in it, and scrolls. */
+	/* The screen is as tall as what is in it, and scrolls. It starts under the
+	 * bunting, so what scrolls never slides behind the flags. */
 	.pt-main {
 		display: block;
+		padding-top: 14px;
+		margin-top: 31px;
 		overflow-y: auto;
 		scrollbar-width: thin;
 	}
@@ -323,7 +326,8 @@
 	}
 
 	.pt-main {
-		padding: 34px var(--pt-gutter) 16px;
+		padding: 12px var(--pt-gutter) 16px;
+		margin-top: 22px;
 	}
 }
 
