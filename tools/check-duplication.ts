@@ -18,6 +18,14 @@ const JSCPD = "jscpd@4.3.0";
 const MIN_LINES = 6;
 const MIN_TOKENS = 50;
 const SCANNED_DIRS = ["apps", "packages", "tools"];
+// Skipped for speed; the git filter in findClones is what makes the result exact.
+const BUILD_OUTPUT_GLOBS = [
+	"**/node_modules/**",
+	"**/.next/**",
+	"**/.turbo/**",
+	"**/dist/**",
+	"**/build/**",
+];
 const FORMATS = ["typescript", "tsx", "javascript", "jsx", "python"];
 const SOURCE_EXTENSIONS = new Set([
 	".cjs",
@@ -58,7 +66,7 @@ async function findClones(root: string): Promise<Clone[]> {
 				"--format",
 				FORMATS.join(","),
 				"--ignore",
-				["**/node_modules/**", ...SKIPPED_GLOBS].join(","),
+				[...BUILD_OUTPUT_GLOBS, ...SKIPPED_GLOBS].join(","),
 				"--reporters",
 				"json",
 				"--output",
@@ -74,7 +82,11 @@ async function findClones(root: string): Promise<Clone[]> {
 		const report = (await Bun.file(
 			join(outputDir, "jscpd-report.json")
 		).json()) as { duplicates: Clone[] };
-		const keep = sourceFilter(SOURCE_EXTENSIONS);
+		// Only files git tracks or would track: jscpd reads the root .gitignore
+		// alone, so nested ignores (apps/web/.next) need this filter.
+		const known = new Set(await listFiles("worktree"));
+		const isSource = sourceFilter(SOURCE_EXTENSIONS);
+		const keep = (path: string) => known.has(path) && isSource(path);
 		return report.duplicates
 			.map((clone) => ({
 				...clone,
@@ -101,7 +113,7 @@ function describe(clone: Clone): string {
 }
 
 const all = process.argv.includes("--all");
-const staged = new Set(await listFiles(false));
+const staged = new Set(await listFiles("staged"));
 if (!all && staged.size === 0) {
 	process.exit(0);
 }

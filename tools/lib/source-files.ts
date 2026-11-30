@@ -39,12 +39,38 @@ export function normalisePath(path: string, root: string): string {
 	return forward.startsWith(base) ? forward.slice(base.length) : forward;
 }
 
-/** Staged (added, copied, modified, renamed) files, or every tracked file with `all`. */
-export async function listFiles(all: boolean): Promise<string[]> {
-	const args = all
-		? ["git", "ls-files", "-z"]
-		: ["git", "diff", "--cached", "--name-only", "-z", "--diff-filter=ACMR"];
-	const proc = Bun.spawn(args, { stderr: "inherit", stdout: "pipe" });
+/**
+ * staged: added, copied, modified or renamed in the index.
+ * tracked: every file git tracks.
+ * worktree: tracked files plus new files git does not ignore (work in progress).
+ */
+export type FileScope = "staged" | "tracked" | "worktree";
+
+const LIST_COMMANDS: Record<FileScope, string[]> = {
+	staged: [
+		"git",
+		"diff",
+		"--cached",
+		"--name-only",
+		"-z",
+		"--diff-filter=ACMR",
+	],
+	tracked: ["git", "ls-files", "-z"],
+	worktree: [
+		"git",
+		"ls-files",
+		"-z",
+		"--cached",
+		"--others",
+		"--exclude-standard",
+	],
+};
+
+export async function listFiles(scope: FileScope): Promise<string[]> {
+	const proc = Bun.spawn(LIST_COMMANDS[scope], {
+		stderr: "inherit",
+		stdout: "pipe",
+	});
 	const output = await new Response(proc.stdout).text();
 	const exitCode = await proc.exited;
 	if (exitCode !== 0) {

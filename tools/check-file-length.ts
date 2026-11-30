@@ -35,9 +35,8 @@ async function countLines(path: string): Promise<number> {
 	return text.endsWith("\n") ? lines - 1 : lines;
 }
 
-const files = (await listFiles(process.argv.includes("--all"))).filter(
-	sourceFilter(SOURCE_EXTENSIONS)
-);
+const scope = process.argv.includes("--all") ? "tracked" : "staged";
+const files = (await listFiles(scope)).filter(sourceFilter(SOURCE_EXTENSIONS));
 const counts = await Promise.all(
 	files.map(async (path) => ({ lines: await countLines(path), path }))
 );
