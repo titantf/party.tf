@@ -1,8 +1,9 @@
 // One trade, laid out the way TF2 Outpost did it: who and when on a bar,
-// then a row of what they have, a row of what they want, and their notes.
+// what they have on the left, an arrow, what they want on the right, and
+// their notes under it. It reads left to right, as a trade does.
 
 import type { Trade } from "./example-data";
-import { Glyph, type Item, ItemTile, Who } from "./parts";
+import { Glyph, type Item, ItemTile, Pick, Who } from "./parts";
 
 function Side({
 	items,
@@ -30,9 +31,13 @@ function Side({
 }
 
 export function TradeBox({
+	bookmarked,
+	onBookmark,
 	onItem,
 	trade,
 }: {
+	bookmarked: boolean;
+	onBookmark: () => void;
 	/** Opens an item in the price check. */
 	onItem: (item: Item) => void;
 	trade: Trade;
@@ -49,21 +54,32 @@ export function TradeBox({
 				<small>
 					{trade.bumped} · #{trade.id.slice(2)}
 				</small>
-				<button className="pt-btn pt-btn--row pt-btn--sm" type="button">
-					<Glyph name="bookmark" />
-					Watch
-				</button>
-				<button className="pt-btn pt-btn--sm pt-btn--tool" type="button">
-					Send offer
-				</button>
+				<span className="pt-trade__do">
+					<Pick
+						className="pt-btn pt-btn--row pt-btn--sm"
+						on={bookmarked}
+						onClick={onBookmark}
+					>
+						<Glyph name="bookmark" />
+						Bookmark
+					</Pick>
+					<button className="pt-btn pt-btn--sm pt-btn--tool" type="button">
+						Send offer
+					</button>
+				</span>
 			</header>
-			<Side items={trade.has} name="Has" onItem={onItem} />
-			<Side
-				items={trade.wants}
-				name="Wants"
-				onItem={onItem}
-				or={trade.wantsText}
-			/>
+			<div className="pt-trade__swap">
+				<Side items={trade.has} name="Has" onItem={onItem} />
+				<span aria-hidden="true" className="pt-trade__arrow">
+					<Glyph name="arrow" />
+				</span>
+				<Side
+					items={trade.wants}
+					name="Wants"
+					onItem={onItem}
+					or={trade.wantsText}
+				/>
+			</div>
 			<p>{trade.notes}</p>
 		</article>
 	);

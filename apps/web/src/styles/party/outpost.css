@@ -14,6 +14,18 @@
 	justify-content: center;
 }
 
+/* Anywhere, Has, Wants: three on one line. */
+.pt-op__sides {
+	flex-wrap: nowrap;
+}
+
+.pt-op__sides button {
+	flex: 1 1 auto;
+	min-width: 0;
+	padding-inline: 6px;
+	font-size: 15px;
+}
+
 .pt-op__rule {
 	margin: 0;
 }
@@ -27,13 +39,12 @@
 	margin: 0;
 }
 
-/* ---------- A trade: a bar, a Has row, a Wants row, notes ---------- */
+/* ---------- A trade: a bar, Has, an arrow, Wants, and the notes ---------- */
 
 .pt-trade {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	background: var(--pt-stripes), var(--pt-panel);
-	border: 2px solid var(--pt-panel-deep);
 	border-radius: 2px;
 	box-shadow: var(--pt-drop);
 }
@@ -49,12 +60,18 @@
 }
 
 .pt-trade header small {
-	margin-right: auto;
 	font-family: var(--pt-label);
 	font-size: 15px;
 	color: var(--pt-ink-soft);
 	text-transform: uppercase;
 	white-space: nowrap;
+}
+
+/* The two things you can do with a trade stay together, at the right. */
+.pt-trade__do {
+	display: flex;
+	gap: 8px;
+	margin-left: auto;
 }
 
 .pt-trade__rep {
@@ -80,34 +97,62 @@
 		0 2px 0 rgba(0, 0, 0, 0.45);
 }
 
+/* A bookmarked trade keeps its button lit. */
+.pt-trade header .pt-btn.is-on {
+	color: var(--pt-on-tool);
+	background: var(--pt-fill-tool);
+}
+
 .pt-trade header .pt-btn svg {
 	width: 14px;
 	height: 14px;
 }
 
-.pt-trade__side {
+/* Has on the left, Wants on the right, the arrow between them: a trade
+ * reads left to right. */
+.pt-trade__swap {
 	display: grid;
-	grid-template-columns: 74px minmax(0, 1fr);
-	gap: 12px;
-	align-items: center;
-	padding: 10px 12px;
-	background: var(--pt-panel-deep);
+	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+	gap: 8px;
+	align-items: stretch;
+	padding: 10px 10px 0;
 }
 
-.pt-trade__side + .pt-trade__side {
-	border-top: 2px dashed var(--pt-line);
+.pt-trade__arrow {
+	display: grid;
+	place-items: center;
+	color: var(--pt-tool-hi);
+	filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.45));
+}
+
+.pt-trade__arrow svg {
+	width: 38px;
+	height: 38px;
+	fill: currentColor;
+}
+
+/* One side of the trade, sunk into the box. */
+.pt-trade__side {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 8px;
+	align-content: start;
+	padding: 9px 12px 12px;
+	background: var(--pt-panel-deep);
+	border-radius: 2px;
+	box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.3);
 }
 
 .pt-trade__side > b {
 	font-family: var(--pt-display);
-	font-size: 20px;
+	font-size: 18px;
 	font-weight: 400;
 	line-height: 1;
 	color: var(--pt-cream);
 	text-transform: uppercase;
 }
 
-.pt-trade__side + .pt-trade__side > b {
+.pt-trade__side:last-child > b {
 	color: var(--pt-grn-hi);
 }
 
@@ -279,5 +324,18 @@
 @media (max-width: 1100px) {
 	.pt-op {
 		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 760px) {
+	/* Too narrow for two sides abreast: Has over Wants, the arrow turned down. */
+	.pt-trade__swap {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.pt-trade__arrow svg {
+		width: 30px;
+		height: 30px;
+		rotate: 90deg;
 	}
 }
