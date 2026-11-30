@@ -1,0 +1,222 @@
+/* Frame, part two: the wire, the page, the footer, and the narrow-screen rules for the whole frame. */
+
+/* ---------- The wire: one line of what just happened ---------- */
+
+.pt-wire {
+	display: flex;
+	height: 38px;
+	overflow: hidden;
+	background: #14110f;
+	border-bottom: 2px solid #000;
+}
+
+.pt-wire > b {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex: none;
+	gap: 9px;
+	align-items: center;
+	padding: 2px 18px 0 var(--pt-gutter);
+	font-family: var(--pt-display);
+	font-size: 18px;
+	font-weight: 400;
+	color: var(--pt-on-tool);
+	text-transform: uppercase;
+	background: var(--pt-tool);
+}
+
+.pt-wire__track {
+	display: flex;
+	flex: none;
+	width: max-content;
+	animation: pt-wire 80s linear infinite;
+}
+
+.pt-wire ul {
+	display: flex;
+	flex: none;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.pt-wire li {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	padding: 2px 0 0 26px;
+	font-family: var(--pt-label);
+	font-size: 18px;
+	line-height: 36px;
+	color: var(--pt-cream);
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.pt-wire li .pt-flag {
+	width: 12px;
+	height: 13px;
+}
+
+@keyframes pt-wire {
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+/* ---------- Page ---------- */
+
+.pt-page {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 44px;
+	max-width: 1560px;
+	padding: 32px var(--pt-gutter) 72px;
+	margin: 0 auto;
+	animation: pt-view-in 220ms backwards;
+}
+
+@keyframes pt-view-in {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+}
+
+.pt-foot {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px 28px;
+	align-items: center;
+	justify-content: space-between;
+	max-width: 1560px;
+	padding: 22px var(--pt-gutter) 34px;
+	margin: 0 auto;
+	font-size: 12px;
+	color: #8d8474;
+	border-top: 2px solid var(--pt-line);
+}
+
+.pt-foot p {
+	max-width: 760px;
+	margin: 0;
+}
+
+.pt-foot nav {
+	display: flex;
+	gap: 18px;
+}
+
+.pt-foot a {
+	font-family: var(--pt-label);
+	font-size: 17px;
+	color: var(--pt-muted);
+	text-transform: uppercase;
+	text-decoration: none;
+}
+
+.pt-foot a:hover {
+	color: var(--pt-cream);
+}
+
+/* ---------- Narrow screens ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+	.pt-wire__track,
+	.pt-room::after {
+		animation: none !important;
+	}
+}
+
+@media (max-width: 1100px) {
+	.pt-mast__note {
+		display: none;
+	}
+
+	.pt-logo__word {
+		font-size: 68px;
+		-webkit-text-stroke-width: 10px;
+	}
+
+	.pt-scene__title {
+		display: none;
+	}
+
+	.pt-tabs a {
+		padding: 11px 15px 8px;
+		font-size: 20px;
+	}
+}
+
+@media (max-width: 760px) {
+	.pt-mast {
+		height: 52px;
+	}
+
+	.pt-mast::after {
+		height: 22px;
+		background-size: 120px 22px;
+	}
+
+	.pt-logo {
+		top: 8px;
+	}
+
+	.pt-logo__kicker {
+		padding: 4px 8px 1px;
+		margin: 0 0 -3px 3px;
+		font-size: 14px;
+	}
+
+	.pt-logo__word {
+		font-size: 42px;
+		-webkit-text-stroke-width: 7px;
+		text-shadow:
+			0 2px 0 #26170e,
+			0 5px 0 #26170e,
+			0 8px 0 rgba(0, 0, 0, 0.45);
+	}
+
+	/* The logo takes the left half; sign-in shrinks to the Steam mark. */
+	.pt-mast__signin span {
+		display: none;
+	}
+
+	.pt-mast__signin {
+		padding: 8px 10px 7px;
+	}
+
+	.pt-scene {
+		--pt-scene-h: 176px;
+		--pt-target: 56vw;
+	}
+
+	.pt-tabs {
+		left: 0;
+		max-width: 100%;
+		padding: 0 16px;
+	}
+
+	.pt-tabs a {
+		gap: 7px;
+		padding: 10px 12px 7px;
+		font-size: 18px;
+	}
+
+	.pt-wire {
+		height: 32px;
+	}
+
+	.pt-wire > b,
+	.pt-wire li {
+		font-size: 15px;
+		line-height: 30px;
+	}
+
+	.pt-page {
+		gap: 32px;
+		padding-top: 20px;
+		padding-bottom: 48px;
+	}
+}

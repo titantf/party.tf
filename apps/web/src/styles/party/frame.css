@@ -1,0 +1,297 @@
+/* The frame every screen sits in: bar, bunting, scene, tabs, wire, footer. */
+
+/* ---------- Masthead: striped bar, the logo hangs into the scene ---------- */
+
+.pt-mast {
+	position: relative;
+	z-index: 6;
+	display: flex;
+	gap: 14px;
+	align-items: center;
+	justify-content: flex-end;
+	height: 60px;
+	padding: 0 var(--pt-gutter);
+	background: var(--pt-stripes), #1b1715;
+	box-shadow: 0 3px 0 #0c0a09;
+}
+
+/* Bunting under the bar: the four teams on one string. party.tf's own mark,
+ * and the only place all four colours sit side by side. */
+.pt-mast::after {
+	position: absolute;
+	top: 100%;
+	right: 0;
+	left: 0;
+	height: 31px;
+	pointer-events: none;
+	content: "";
+	background:
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='31'%3E%3Cpath d='M4 3h34L21 31z' fill='%23b8383b'/%3E%3Cpath d='M21 3h17L21 31z' fill='%237e2527'/%3E%3Cpath d='M46 3h34L63 31z' fill='%235885a2'/%3E%3Cpath d='M63 3h17L63 31z' fill='%23395a70'/%3E%3Cpath d='M88 3h34l-17 28z' fill='%23e3ac2f'/%3E%3Cpath d='M105 3h17l-17 28z' fill='%23a97a1f'/%3E%3Cpath d='M130 3h34l-17 28z' fill='%237fa645'/%3E%3Cpath d='M147 3h17l-17 28z' fill='%234c6b22'/%3E%3C/svg%3E")
+		0 0 / 168px 31px repeat-x;
+	filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.4));
+}
+
+.pt-logo {
+	position: absolute;
+	top: 9px;
+	left: var(--pt-gutter);
+	z-index: 2;
+	display: grid;
+	justify-items: start;
+	color: var(--pt-cream);
+	text-decoration: none;
+	transform: rotate(-3deg);
+	transform-origin: 0 0;
+	transition: transform 140ms;
+}
+
+.pt-logo:hover {
+	transform: rotate(-3deg) scale(1.03);
+}
+
+.pt-logo__kicker {
+	position: relative;
+	z-index: 1;
+	padding: 5px 12px 2px;
+	margin: 0 0 -6px 6px;
+	font-family: var(--pt-display);
+	font-size: 15px;
+	line-height: 1;
+	color: #fff3e2;
+	text-transform: uppercase;
+	background: var(--pt-red);
+	box-shadow: 0 3px 0 rgba(0, 0, 0, 0.5);
+}
+
+.pt-logo__word {
+	font-family: var(--pt-display);
+	font-size: 88px;
+	line-height: 0.9;
+	color: var(--pt-cream);
+	-webkit-text-stroke: 12px #26170e;
+	text-transform: uppercase;
+	text-shadow:
+		0 3px 0 #26170e,
+		0 6px 0 #26170e,
+		0 9px 0 #26170e,
+		0 13px 0 rgba(0, 0, 0, 0.45);
+	paint-order: stroke fill;
+}
+
+.pt-logo__word b {
+	font-weight: 400;
+	color: var(--pt-orange);
+}
+
+.pt-mast__note {
+	font-family: var(--pt-label);
+	font-size: 17px;
+	color: var(--pt-muted);
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+/* ---------- The scene: one painted room, a different station per tool ---------- */
+
+.pt-scene {
+	--pt-scene-h: clamp(210px, 28vh, 290px);
+	--pt-target: 36vw;
+
+	position: relative;
+	height: var(--pt-scene-h);
+	overflow: hidden;
+	background: #241a15;
+}
+
+/* The painting. --pt-at is the station's place along it, in percent, and
+ * comes from tools.ts. The room slides until that station sits at the target,
+ * and stops at its own ends. */
+.pt-room {
+	--pt-at: 50;
+
+	position: absolute;
+	top: 50%;
+	left: 0;
+	width: max(140vw, calc(var(--pt-scene-h) * 5.8));
+	aspect-ratio: 4096 / 1016;
+	background: #241a15 url("/assets/art/rec-room-2048.webp") center / cover;
+	transform: translate(
+		clamp(100vw - 100%, var(--pt-target) - var(--pt-at) * 1%, 0px),
+		-56%
+	);
+}
+
+@media (min-width: 1700px), (min-resolution: 1.5dppx) {
+	.pt-room {
+		background-image: url("/assets/art/rec-room-4096.webp");
+	}
+}
+
+/* Lamplight: one station lit, the rest of the room in shade. A tool screen
+ * lights its own station. Home lights the one you point at (home.css). */
+.pt-room::after,
+.pt-spot::before {
+	position: absolute;
+	pointer-events: none;
+	content: "";
+	background: radial-gradient(
+		ellipse var(--pt-lamp-rx) 80% at var(--pt-lamp-x) 52%,
+		rgba(18, 12, 8, 0) 50%,
+		rgba(18, 12, 8, 0.62)
+	);
+}
+
+/* The shade gives now and then, the way an old bulb does. */
+.pt-room::after {
+	--pt-lamp-x: calc(var(--pt-at) * 1%);
+	--pt-lamp-rx: 17%;
+
+	inset: 0;
+	animation: pt-lamp 9s steps(1, end) infinite;
+}
+
+.pt-room[data-at="home"]::after {
+	content: none;
+}
+
+@keyframes pt-lamp {
+	0%,
+	100% {
+		opacity: 1;
+	}
+
+	61% {
+		opacity: 0.84;
+	}
+
+	62% {
+		opacity: 1;
+	}
+
+	64.5% {
+		opacity: 0.9;
+	}
+
+	65.5% {
+		opacity: 1;
+	}
+}
+
+/* Fades for the logo on the left, the title on the right, the tabs below. */
+.pt-scene::after {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	content: "";
+	background:
+		var(--pt-grain),
+		linear-gradient(90deg, rgba(20, 13, 9, 0.36), rgba(20, 13, 9, 0) 24%),
+		linear-gradient(270deg, rgba(20, 13, 9, 0.7), rgba(20, 13, 9, 0) 40%),
+		linear-gradient(0deg, rgba(20, 13, 9, 0.82), rgba(20, 13, 9, 0) 46%);
+}
+
+/* Sits above the tab row, so a long name like HUD builder never runs into it. */
+.pt-scene__title {
+	position: absolute;
+	right: var(--pt-gutter);
+	bottom: 62px;
+	z-index: 4;
+	text-align: right;
+}
+
+.pt-scene__title p {
+	margin: 0;
+	font-family: var(--pt-display);
+	font-size: 18px;
+	line-height: 1.1;
+	color: var(--pt-tool-hi);
+	text-transform: uppercase;
+	text-shadow: 2px 2px 0 #17100c;
+}
+
+.pt-scene__title h1 {
+	margin: 4px 0 0;
+	font-family: var(--pt-display);
+	font-size: clamp(44px, 5vw, 72px);
+	font-weight: 400;
+	line-height: 0.9;
+	color: var(--pt-cream);
+	text-transform: uppercase;
+	text-shadow: 3px 4px 0 #17100c;
+}
+
+/* Tabs grow out of the tan bar under the scene. */
+.pt-tabs {
+	position: absolute;
+	bottom: 0;
+	left: var(--pt-gutter);
+	z-index: 3;
+	display: flex;
+	gap: 4px;
+	max-width: calc(100% - var(--pt-gutter));
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+
+.pt-tabs a {
+	display: flex;
+	gap: 9px;
+	align-items: center;
+	padding: 12px 20px 8px;
+	font-family: var(--pt-display);
+	font-size: 22px;
+	line-height: 1;
+	color: var(--pt-cream);
+	text-transform: uppercase;
+	white-space: nowrap;
+	text-decoration: none;
+	background: linear-gradient(#4a4037, #2b2521);
+	border-radius: 10px 10px 0 0;
+	box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.08);
+}
+
+.pt-tabs a:hover {
+	background: linear-gradient(#5f5347, #3a322c);
+}
+
+.pt-tabs a[aria-current="page"] {
+	color: var(--pt-ink);
+	background: linear-gradient(#f1e8d0, var(--pt-tan));
+	box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* A pennant in the tool's colour. */
+.pt-flag {
+	flex: none;
+	width: 15px;
+	height: 17px;
+	margin-top: -3px;
+	background: linear-gradient(90deg, var(--flag) 50%, var(--flag-dark) 50%);
+	clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.pt-flag--red {
+	--flag: var(--pt-red);
+	--flag-dark: var(--pt-red-dark);
+}
+
+.pt-flag--ylw {
+	--flag: var(--pt-ylw);
+	--flag-dark: var(--pt-ylw-dark);
+}
+
+.pt-flag--blu {
+	--flag: var(--pt-blu);
+	--flag-dark: var(--pt-blu-dark);
+}
+
+.pt-flag--grn {
+	--flag: var(--pt-grn);
+	--flag-dark: var(--pt-grn-dark);
+}
+
+.pt-scene-bar {
+	height: 6px;
+	background: var(--pt-tan);
+	box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
+}

@@ -1,0 +1,289 @@
+/* Easy SFM: a call sheet on the left, the projector screen on the right,
+ * the reel under it, one Render button. */
+
+.pt-sfm {
+	display: grid;
+	grid-template-columns: minmax(330px, 0.78fr) minmax(0, 1.22fr);
+	gap: 22px;
+	align-items: start;
+}
+
+/* ---------- The call sheet: a typed page on a clipboard ---------- */
+
+.pt-sheet {
+	display: grid;
+	gap: 18px;
+	padding: 0 20px 22px;
+	border-top: 14px solid var(--pt-ink);
+	transform: rotate(-0.5deg);
+}
+
+/* The clipboard clip. */
+.pt-sheet::before {
+	position: absolute;
+	top: -24px;
+	left: 50%;
+	width: 96px;
+	height: 22px;
+	margin-left: -48px;
+	content: "";
+	background: linear-gradient(#a9a193, #6e675d);
+	border-radius: 4px 4px 0 0;
+	box-shadow: 0 3px 0 rgba(0, 0, 0, 0.4);
+}
+
+.pt-sheet header {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	padding: 16px 0 10px;
+	border-bottom: 2px solid var(--pt-ink);
+}
+
+.pt-sheet header b {
+	font-family: var(--pt-display);
+	font-size: 30px;
+	font-weight: 400;
+	line-height: 1;
+	text-transform: uppercase;
+}
+
+.pt-sheet header span {
+	font-family: var(--pt-label);
+	font-size: 16px;
+	color: var(--pt-ink-soft);
+	text-transform: uppercase;
+}
+
+.pt-sheet fieldset {
+	display: grid;
+	gap: 10px;
+	min-width: 0;
+	padding: 0;
+	margin: 0;
+	border: 0;
+}
+
+.pt-sheet legend {
+	display: flex;
+	gap: 9px;
+	align-items: center;
+	padding: 0;
+	margin-bottom: 10px;
+	font-family: var(--pt-display);
+	font-size: 21px;
+	line-height: 1;
+	text-transform: uppercase;
+}
+
+/* The step number: a yellow coin. */
+.pt-sheet legend i {
+	display: grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	padding-top: 2px;
+	font-style: normal;
+	color: var(--pt-ink);
+	background: var(--pt-tool);
+	border: 2px solid var(--pt-ink);
+	border-radius: 50%;
+}
+
+/* Every choice on the sheet shares one look: a tan plate that turns yellow. */
+.pt-sheet button {
+	cursor: pointer;
+	border: 0;
+	border-radius: 2px;
+}
+
+.pt-sheet__sets {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 8px;
+}
+
+.pt-sheet__sets button {
+	position: relative;
+	display: grid;
+	padding: 0;
+	overflow: hidden;
+	background: var(--pt-ink);
+	box-shadow: 0 3px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* A set's backdrop, as a swatch. */
+.pt-sheet__sets i {
+	width: 100%;
+	aspect-ratio: 16 / 10;
+	filter: saturate(0.8) brightness(0.85);
+	transition: filter 140ms;
+}
+
+.pt-sheet__sets span {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	padding: 5px 6px 3px;
+	font-family: var(--pt-display);
+	font-size: 15px;
+	line-height: 1;
+	color: #fff3e2;
+	text-align: left;
+	text-transform: uppercase;
+	background: rgba(25, 20, 18, 0.82);
+}
+
+.pt-sheet__sets button:hover i,
+.pt-sheet__sets button.is-on i {
+	filter: none;
+}
+
+.pt-sheet__sets button.is-on {
+	outline: 4px solid var(--pt-tool);
+	outline-offset: -4px;
+}
+
+.pt-sheet__sets button.is-on span {
+	color: var(--pt-ink);
+	background: var(--pt-tool);
+}
+
+.pt-sheet__cast {
+	display: grid;
+	grid-template-columns: repeat(9, minmax(0, 1fr));
+	gap: 5px;
+}
+
+.pt-sheet__cast button {
+	display: grid;
+	place-items: center;
+	aspect-ratio: 1;
+	padding: 4px;
+	background: linear-gradient(#f1e8d0, var(--pt-tan) 55%, var(--pt-tan-dark));
+	box-shadow:
+		var(--pt-bevel),
+		0 3px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* The emblem art has wide margins; crop in to the coin. */
+.pt-sheet__cast img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	transform: scale(1.5);
+}
+
+.pt-sheet__cast button.is-on {
+	background: linear-gradient(
+		var(--pt-tool-hi),
+		var(--pt-tool) 50%,
+		var(--pt-tool-dark)
+	);
+}
+
+.pt-sheet__wear {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	font-size: 13px;
+	color: var(--pt-ink-soft);
+	text-decoration: none;
+}
+
+.pt-app a.pt-sheet__wear {
+	color: var(--pt-ink-soft);
+}
+
+.pt-sheet__wear:hover {
+	text-decoration: underline;
+}
+
+.pt-sheet__moments,
+.pt-sheet__looks {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 6px;
+}
+
+/* A class has over a hundred clips: they sit in drawers by kind, and the
+ * open drawer scrolls. */
+.pt-sheet__drawers {
+	margin-bottom: 8px;
+}
+
+.pt-sheet__drawers button {
+	padding: 6px 10px 4px;
+	font-size: 15px;
+}
+
+.pt-sheet__moments {
+	max-height: 288px;
+	padding: 0 4px 5px 0;
+	overflow-y: auto;
+	scrollbar-color: var(--pt-tan-dark) transparent;
+	scrollbar-width: thin;
+}
+
+.pt-sheet__wait {
+	margin: 0;
+	font-size: 13px;
+	color: var(--pt-ink-soft);
+}
+
+.pt-sheet__moments button,
+.pt-sheet__looks button {
+	display: grid;
+	gap: 3px;
+	align-content: start;
+	padding: 8px 10px 7px;
+	font-family: var(--pt-display);
+	font-size: 18px;
+	line-height: 1;
+	color: var(--pt-ink);
+	text-align: left;
+	text-transform: uppercase;
+	background: linear-gradient(#f1e8d0, var(--pt-tan) 55%, var(--pt-tan-dark));
+	box-shadow:
+		var(--pt-bevel),
+		0 3px 0 rgba(0, 0, 0, 0.4);
+}
+
+.pt-sheet__moments small,
+.pt-sheet__looks small {
+	font-family: var(--pt-label);
+	font-size: 14px;
+	line-height: 1.05;
+	color: var(--pt-ink-soft);
+}
+
+.pt-sheet__moments small {
+	order: -1;
+}
+
+.pt-sheet__looks small {
+	font-family: var(--pt-text);
+	font-size: 11px;
+	text-transform: none;
+}
+
+.pt-sheet__moments button:hover,
+.pt-sheet__looks button:hover,
+.pt-sheet__cast button:hover {
+	filter: brightness(1.08);
+}
+
+.pt-sheet__moments button.is-on,
+.pt-sheet__looks button.is-on {
+	background: linear-gradient(
+		var(--pt-tool-hi),
+		var(--pt-tool) 50%,
+		var(--pt-tool-dark)
+	);
+}
+
+.pt-sheet__moments button.is-on small,
+.pt-sheet__looks button.is-on small {
+	color: var(--pt-ink);
+}

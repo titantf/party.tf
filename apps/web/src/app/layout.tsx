@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
 import "../index.css";
-import Header from "@/components/header";
 import Providers from "@/components/providers";
 import PwaRegistration from "@/components/pwa-registration";
 
@@ -17,7 +16,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-	description: "party.tf",
+	description:
+		"TF2 community tools in one room: Loadouts, Easy SFM, a HUD builder and a trading board.",
 	title: "party.tf",
 };
 
@@ -33,12 +33,7 @@ export default function RootLayout({
 			>
 				<PwaRegistration />
 
-				<Providers>
-					<div className="grid h-svh grid-rows-[auto_1fr]">
-						<Header />
-						{children}
-					</div>
-				</Providers>
+				<Providers>{children}</Providers>
 			</body>
 		</html>
 	);

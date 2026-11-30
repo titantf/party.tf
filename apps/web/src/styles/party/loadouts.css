@@ -1,0 +1,430 @@
+/* Loadouts: the stage, the kit and the backpack. Saved loadouts are cards (cards.css). */
+
+.pt-lo__classes button {
+	flex: 1 1 auto;
+	justify-content: center;
+}
+
+.pt-lo {
+	display: grid;
+	grid-template-columns: minmax(0, 1.2fr) minmax(340px, 0.8fr);
+	gap: 22px;
+}
+
+/* ---------- The stage: a photo backdrop in RED ---------- */
+
+.pt-lo__stage {
+	--wall-hi: #c9574a;
+	--wall: #a53a33;
+	--floor: #6f2823;
+	--floor-low: #541d1b;
+
+	position: relative;
+	min-height: 600px;
+	overflow: hidden;
+	background: var(--pt-panel-deep);
+	border: 2px solid #000;
+	border-radius: 2px;
+	box-shadow: var(--pt-drop);
+}
+
+/* Wall, floor line and a printed dot screen. The light preset dims or warms
+ * this layer only, never the merc. */
+.pt-lo__stage::before {
+	position: absolute;
+	inset: 0;
+	content: "";
+	background:
+		radial-gradient(circle, rgba(0, 0, 0, 0.13) 1.4px, transparent 1.7px) 0 0 /
+		9px 9px,
+		linear-gradient(
+			var(--wall-hi),
+			var(--wall) 66%,
+			var(--floor) 66%,
+			var(--floor-low)
+		);
+	transition: filter 400ms;
+}
+
+.pt-lo__stage[data-light="noon"]::before {
+	filter: brightness(1.14) saturate(1.06);
+}
+
+.pt-lo__stage[data-light="dusk"]::before {
+	filter: brightness(0.66) saturate(1.2) hue-rotate(-12deg);
+}
+
+.pt-lo__stage[data-light="spot"]::before {
+	filter: brightness(0.3);
+}
+
+.pt-merc {
+	position: absolute;
+	inset: 0 0 66px;
+	z-index: 1;
+}
+
+/* The spotlight's cone: a flat shape, as printed. */
+.pt-lo__stage[data-light="spot"] .pt-merc::before {
+	position: absolute;
+	inset: 0;
+	content: "";
+	background: rgba(255, 233, 168, 0.15);
+	clip-path: polygon(44% 0, 56% 0, 78% 100%, 22% 100%);
+}
+
+.pt-merc canvas {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	touch-action: pan-y;
+	cursor: grab;
+	opacity: 0;
+	transition: opacity 240ms;
+}
+
+.pt-merc canvas:active {
+	cursor: grabbing;
+}
+
+.pt-merc canvas[data-state="ready"] {
+	opacity: 1;
+}
+
+/* Until the model is in, the class emblem holds the spot. */
+.pt-merc__wait {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 180px;
+	height: 180px;
+	object-fit: contain;
+	opacity: 0.5;
+	transform: translate(-50%, -50%);
+}
+
+.pt-merc:has(canvas[data-state="ready"]) .pt-merc__wait {
+	display: none;
+}
+
+.pt-lo__hint {
+	position: absolute;
+	top: 14px;
+	right: 16px;
+	z-index: 2;
+	margin: 0;
+	font-family: var(--pt-label);
+	font-size: 17px;
+	color: #fff3e2;
+	text-transform: uppercase;
+	text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
+	pointer-events: none;
+}
+
+.pt-lo__lights {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 2;
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	height: 66px;
+	padding: 0 16px;
+	background: var(--pt-stripes), #1b1715;
+	border-top: 2px solid #000;
+}
+
+.pt-lo__lights > span {
+	font-family: var(--pt-label);
+	font-size: 17px;
+	color: var(--pt-muted);
+	text-transform: uppercase;
+}
+
+/* ---------- The kit: name, slots, effect, save ---------- */
+
+.pt-lo__kit {
+	display: grid;
+	grid-template-rows: auto 1fr auto auto;
+	gap: 16px;
+}
+
+.pt-lo__slots {
+	display: grid;
+	gap: 8px;
+	align-content: start;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.pt-lo__slot {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	width: 100%;
+	padding: 6px 12px 6px 6px;
+	color: var(--pt-cream);
+	text-align: left;
+	cursor: pointer;
+	background: var(--pt-panel-deep);
+	border: 0;
+	border-left: 6px solid transparent;
+	border-radius: 2px;
+	box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.3);
+}
+
+.pt-lo__slot:hover {
+	background: #2a2420;
+}
+
+.pt-lo__slot.is-on {
+	background: #2f2823;
+	border-left-color: var(--pt-tool);
+}
+
+.pt-lo__slot .pt-item {
+	--item: 56px;
+}
+
+.pt-lo__slot > span:last-child {
+	display: grid;
+	gap: 5px;
+	min-width: 0;
+}
+
+.pt-lo__slot small {
+	font-family: var(--pt-label);
+	font-size: 16px;
+	line-height: 1;
+	color: var(--pt-muted);
+	text-transform: uppercase;
+}
+
+/* Item names take the quality colour, lifted a little so the dark ones read. */
+.pt-lo__slot b,
+.pt-lo__pick > span {
+	color: color-mix(in srgb, var(--q, var(--pt-cream)) 78%, #fff);
+}
+
+.pt-lo__slot b {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	font-family: var(--pt-display);
+	font-size: 20px;
+	font-weight: 400;
+	line-height: 1.05;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.pt-lo__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.pt-lo__actions .pt-btn--tool {
+	flex: 1 1 100%;
+	padding: 13px 18px 11px;
+	font-size: 30px;
+}
+
+.pt-lo__actions .pt-btn--row {
+	flex: 1;
+}
+
+/* ---------- The backpack: everything that fits the open slot ---------- */
+
+.pt-lo__pack {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-column: 1 / -1;
+	align-content: start;
+}
+
+.pt-lo__find {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	margin-bottom: 18px;
+}
+
+.pt-lo__find .pt-input {
+	max-width: 440px;
+}
+
+/* Paint and style for the item worn in the open slot. */
+.pt-lo__options {
+	display: grid;
+	gap: 14px;
+	padding: 14px 16px;
+	margin-bottom: 20px;
+	background: var(--pt-panel-deep);
+	border-radius: 2px;
+	box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.3);
+}
+
+.pt-lo__option {
+	display: grid;
+	grid-template-columns: 190px minmax(0, 1fr);
+	gap: 16px;
+	align-items: center;
+}
+
+.pt-lo__option > span {
+	display: grid;
+	gap: 4px;
+	font-family: var(--pt-label);
+	font-size: 16px;
+	line-height: 1;
+	color: var(--pt-muted);
+	text-transform: uppercase;
+}
+
+.pt-lo__option small {
+	font-family: var(--pt-text);
+	font-size: 12px;
+	line-height: 1.3;
+	color: var(--pt-cream);
+	text-transform: none;
+}
+
+/* A paint can's colour, as a chip. */
+.pt-lo__paints {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 7px;
+}
+
+.pt-lo__paint {
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	cursor: pointer;
+	border: 2px solid #000;
+	border-radius: 2px;
+	box-shadow:
+		inset 0 2px 0 rgba(255, 255, 255, 0.28),
+		0 2px 0 rgba(0, 0, 0, 0.5);
+}
+
+.pt-lo__paint:hover {
+	transform: translateY(-2px);
+}
+
+.pt-lo__paint[aria-pressed="true"] {
+	outline: 3px solid var(--pt-cream);
+	outline-offset: 2px;
+}
+
+.pt-lo__paint--none {
+	background:
+		linear-gradient(
+			135deg,
+			transparent 45%,
+			var(--pt-red) 45% 55%,
+			transparent 55%
+		),
+		var(--pt-paper);
+}
+
+.pt-lo__more {
+	justify-self: center;
+	margin-top: 22px;
+}
+
+.pt-lo__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+	gap: 14px 10px;
+}
+
+.pt-lo__pick {
+	display: grid;
+	gap: 8px;
+	align-content: start;
+	justify-items: center;
+	padding: 0;
+	cursor: pointer;
+	background: none;
+	border: 0;
+}
+
+.pt-lo__pick > span {
+	font-family: var(--pt-label);
+	font-size: 16px;
+	line-height: 1.05;
+	text-align: center;
+	text-transform: uppercase;
+}
+
+.pt-lo__pick:hover .pt-item {
+	filter: brightness(1.15);
+	transform: translateY(-2px);
+}
+
+.pt-lo__pick.is-on .pt-item {
+	outline: 4px solid var(--pt-cream);
+	outline-offset: 2px;
+}
+
+@media (max-width: 1100px) {
+	.pt-lo {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.pt-lo__stage {
+		min-height: 520px;
+	}
+}
+
+@media (max-width: 760px) {
+	.pt-lo__classes {
+		flex-wrap: nowrap;
+		padding: 0 var(--pt-gutter) 6px;
+		margin: 0 calc(var(--pt-gutter) * -1);
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+
+	.pt-lo__stage {
+		min-height: 470px;
+	}
+
+	.pt-lo__lights {
+		flex-wrap: wrap;
+		gap: 8px;
+		height: auto;
+		padding: 10px 12px;
+	}
+
+	.pt-lo__lights > span {
+		display: none;
+	}
+
+	.pt-lo__lights .pt-picks button {
+		padding: 8px 10px 6px;
+		font-size: 16px;
+	}
+
+	.pt-merc {
+		bottom: 104px;
+	}
+
+	.pt-lo__grid {
+		grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+	}
+
+	.pt-lo__option {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 10px;
+	}
+
+	.pt-lo__find {
+		flex-wrap: wrap;
+	}
+}
