@@ -183,117 +183,118 @@ export function HudView() {
 					</div>
 				</div>
 
-				<aside className="pt-hud__inspect pt-panel pt-scroll">
-					<div className="pt-hud__now">
-						<b>{current.name}</b>
-						<span className="pt-cap">{current.file}</span>
-					</div>
+				<aside className="pt-panel pt-side pt-side--pinned">
+					<div className="pt-hud__inspect pt-scroll pt-side__body">
+						<div className="pt-hud__now">
+							<b>{current.name}</b>
+							<span className="pt-cap">{current.file}</span>
+						</div>
 
-					<div className="pt-hud__pos">
-						<dl>
-							<div>
-								<dt>xpos</dt>
-								<dd>{res.xpos}</dd>
-							</div>
-							<div>
-								<dt>ypos</dt>
-								<dd>{res.ypos}</dd>
-							</div>
-						</dl>
-						<fieldset aria-label="Nudge" className="pt-hud__nudge">
-							<button
-								aria-label="Up"
-								onClick={() => nudge(0, -0.5)}
-								type="button"
-							>
-								<Glyph name="arrow" />
-							</button>
-							<button
-								aria-label="Left"
-								onClick={() => nudge(-0.5, 0)}
-								type="button"
-							>
-								<Glyph name="arrow" />
-							</button>
-							<button
-								aria-label="Right"
-								onClick={() => nudge(0.5, 0)}
-								type="button"
-							>
-								<Glyph name="arrow" />
-							</button>
-							<button
-								aria-label="Down"
-								onClick={() => nudge(0, 0.5)}
-								type="button"
-							>
-								<Glyph name="arrow" />
-							</button>
-						</fieldset>
-					</div>
-
-					<div className="pt-field">
-						<div className="pt-hud__fonts">
-							{FONTS.map((entry) => (
-								<Pick
-									key={entry.id}
-									on={entry.id === fontId}
-									onClick={() => setFontId(entry.id)}
-									style={{ fontFamily: entry.family }}
+						<div className="pt-hud__pos">
+							<dl>
+								<div>
+									<dt>xpos</dt>
+									<dd>{res.xpos}</dd>
+								</div>
+								<div>
+									<dt>ypos</dt>
+									<dd>{res.ypos}</dd>
+								</div>
+							</dl>
+							<fieldset aria-label="Nudge" className="pt-hud__nudge">
+								<button
+									aria-label="Up"
+									onClick={() => nudge(0, -0.5)}
+									type="button"
 								>
-									<b>185</b>
+									<Glyph name="arrow" />
+								</button>
+								<button
+									aria-label="Left"
+									onClick={() => nudge(-0.5, 0)}
+									type="button"
+								>
+									<Glyph name="arrow" />
+								</button>
+								<button
+									aria-label="Right"
+									onClick={() => nudge(0.5, 0)}
+									type="button"
+								>
+									<Glyph name="arrow" />
+								</button>
+								<button
+									aria-label="Down"
+									onClick={() => nudge(0, 0.5)}
+									type="button"
+								>
+									<Glyph name="arrow" />
+								</button>
+							</fieldset>
+						</div>
+
+						<div className="pt-field">
+							<div className="pt-hud__fonts">
+								{FONTS.map((entry) => (
+									<Pick
+										key={entry.id}
+										on={entry.id === fontId}
+										onClick={() => setFontId(entry.id)}
+										style={{ fontFamily: entry.family }}
+									>
+										<b>185</b>
+										{entry.name}
+									</Pick>
+								))}
+								<button className="pt-hud__upload" type="button">
+									<Glyph name="plus" />
+									Your own .ttf
+								</button>
+							</div>
+						</div>
+
+						<div className="pt-field">
+							<span>Colour</span>
+							<div className="pt-hud__inks">
+								{SWATCHES.map((entry) => (
+									<Pick
+										aria-label={entry.name}
+										key={entry.hex}
+										on={entry.hex === ink}
+										onClick={() => setInk(entry.hex)}
+										style={{ background: entry.hex }}
+										title={entry.name}
+									/>
+								))}
+							</div>
+						</div>
+
+						<div className="pt-field">
+							<span>Health</span>
+							<Picks
+								at={health}
+								className="pt-hud__health"
+								onPick={setHealth}
+								options={HEALTH_STATES}
+							/>
+						</div>
+
+						<div className="pt-hud__toggles">
+							{TOGGLES.map((entry) => (
+								<label className="pt-switch" key={entry.id}>
+									<input
+										checked={toggles[entry.id]}
+										onChange={() =>
+											setToggles({ ...toggles, [entry.id]: !toggles[entry.id] })
+										}
+										type="checkbox"
+									/>
+									<i />
 									{entry.name}
-								</Pick>
-							))}
-							<button className="pt-hud__upload" type="button">
-								<Glyph name="plus" />
-								Your own .ttf
-							</button>
-						</div>
-					</div>
-
-					<div className="pt-field">
-						<span>Colour</span>
-						<div className="pt-hud__inks">
-							{SWATCHES.map((entry) => (
-								<Pick
-									aria-label={entry.name}
-									key={entry.hex}
-									on={entry.hex === ink}
-									onClick={() => setInk(entry.hex)}
-									style={{ background: entry.hex }}
-									title={entry.name}
-								/>
+								</label>
 							))}
 						</div>
 					</div>
-
-					<div className="pt-field">
-						<span>Health</span>
-						<Picks
-							at={health}
-							className="pt-hud__health"
-							onPick={setHealth}
-							options={HEALTH_STATES}
-						/>
-					</div>
-
-					<div className="pt-hud__toggles">
-						{TOGGLES.map((entry) => (
-							<label className="pt-switch" key={entry.id}>
-								<input
-									checked={toggles[entry.id]}
-									onChange={() =>
-										setToggles({ ...toggles, [entry.id]: !toggles[entry.id] })
-									}
-									type="checkbox"
-								/>
-								<i />
-								{entry.name}
-							</label>
-						))}
-					</div>
-
 					<button className="pt-btn pt-btn--tool pt-hud__export" type="button">
 						Download HUD
 					</button>

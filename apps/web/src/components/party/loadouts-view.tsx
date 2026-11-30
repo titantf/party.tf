@@ -169,66 +169,69 @@ export function LoadoutsView() {
 		<div className="pt-view">
 			<Subtabs at={tab} onPick={setTab} tabs={TABS} />
 			<section className="pt-lo">
-				<div className="pt-panel pt-scroll pt-side">
-					<input
-						aria-label="Loadout name"
-						className="pt-input"
-						maxLength={MAX_LOADOUT_NAME}
-						onChange={(event) => setName(event.target.value)}
-						placeholder={`Name this ${clsName}`}
-						value={name}
-					/>
-					<ul className="pt-lo__slots">
-						{SLOTS.map((entry) => {
-							const pick = slotPick(catalog.catalog, kit, entry.id);
-							const item = pick
-								? catalog.catalog?.items[String(pick.defindex)]
-								: undefined;
-							return (
-								<li key={entry.id}>
-									<Pick
-										className="pt-lo__slot"
-										on={entry.id === slot}
-										onClick={() => openSlot(entry.id)}
-									>
-										{item ? (
-											<ItemTile item={tileItem(item, pick)} size={46} />
-										) : (
-											<span className="pt-item pt-item--empty">
-												<Glyph name="plus" />
+				<div className="pt-panel pt-side pt-side--pinned">
+					<div className="pt-scroll pt-side__body">
+						<input
+							aria-label="Loadout name"
+							className="pt-input"
+							maxLength={MAX_LOADOUT_NAME}
+							onChange={(event) => setName(event.target.value)}
+							placeholder={`Name this ${clsName}`}
+							value={name}
+						/>
+						<ul className="pt-lo__slots">
+							{SLOTS.map((entry) => {
+								const pick = slotPick(catalog.catalog, kit, entry.id);
+								const item = pick
+									? catalog.catalog?.items[String(pick.defindex)]
+									: undefined;
+								return (
+									<li key={entry.id}>
+										<Pick
+											className="pt-lo__slot"
+											on={entry.id === slot}
+											onClick={() => openSlot(entry.id)}
+										>
+											{item ? (
+												<ItemTile item={tileItem(item, pick)} size={46} />
+											) : (
+												<span className="pt-item pt-item--empty">
+													<Glyph name="plus" />
+												</span>
+											)}
+											<span>
+												<small>
+													{entry.name}
+													{entry.id === held ? ", in hand" : ""}
+												</small>
+												<b className={item ? "pt-q-unique" : ""}>
+													{item?.n ?? "Empty"}
+												</b>
 											</span>
-										)}
-										<span>
-											<small>
-												{entry.name}
-												{entry.id === held ? ", in hand" : ""}
-											</small>
-											<b className={item ? "pt-q-unique" : ""}>
-												{item?.n ?? "Empty"}
-											</b>
-										</span>
-									</Pick>
-								</li>
-							);
-						})}
-					</ul>
-					<select
-						aria-label="Unusual effect"
-						className="pt-input"
-						onChange={(event) =>
-							setEffect(
-								UNUSUAL_EFFECT_IDS.find((id) => id === event.target.value) ?? ""
-							)
-						}
-						value={effect}
-					>
-						<option value="">No unusual effect</option>
-						{UNUSUAL_EFFECT_IDS.map((id) => (
-							<option key={id} value={id}>
-								{effectName(id)}
-							</option>
-						))}
-					</select>
+										</Pick>
+									</li>
+								);
+							})}
+						</ul>
+						<select
+							aria-label="Unusual effect"
+							className="pt-input"
+							onChange={(event) =>
+								setEffect(
+									UNUSUAL_EFFECT_IDS.find((id) => id === event.target.value) ??
+										""
+								)
+							}
+							value={effect}
+						>
+							<option value="">No unusual effect</option>
+							{UNUSUAL_EFFECT_IDS.map((id) => (
+								<option key={id} value={id}>
+									{effectName(id)}
+								</option>
+							))}
+						</select>
+					</div>
 					<div className="pt-lo__actions">
 						<button className="pt-btn pt-btn--tool" type="button">
 							Save loadout

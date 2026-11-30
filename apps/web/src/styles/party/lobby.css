@@ -251,6 +251,12 @@
 	.pt-lobby__merc {
 		left: 52%;
 	}
+
+	/* A narrower picture leaves the mode's name its room. */
+	.pt-mode {
+		grid-template-columns: 96px minmax(0, 1fr) auto;
+		gap: 12px;
+	}
 }
 
 /* ---------- Narrow screens: merc on top, start under it, then the feed ---------- */

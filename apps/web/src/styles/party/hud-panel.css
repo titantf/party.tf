@@ -238,24 +238,6 @@
 	font-size: 30px;
 }
 
-.pt-hud__inspect {
-	padding: 16px 18px;
-}
-
-/* The download stays in reach while the settings above it scroll. */
-.pt-hud__inspect .pt-hud__export {
-	position: sticky;
-	bottom: 0;
-	z-index: 1;
-}
-
-@media (max-width: 1100px) {
-	/* The panel is as tall as its settings here, so the download ends it. */
-	.pt-hud__inspect .pt-hud__export {
-		position: static;
-	}
-}
-
 @media (max-width: 760px) {
 	.pt-hud__layers .pt-picks {
 		flex: 1 1 100%;
