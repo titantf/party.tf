@@ -117,7 +117,7 @@
 	transform: none;
 }
 
-/* ---------- Tag, stamp, stub, count ---------- */
+/* ---------- Tag and stamp ---------- */
 
 .pt-tag {
 	display: inline-block;
@@ -137,18 +137,6 @@
 	background: var(--pt-tool);
 }
 
-.pt-tag--paper {
-	color: var(--pt-ink);
-	background: var(--pt-cream);
-}
-
-.pt-tag--line {
-	padding: 4px 8px 2px;
-	color: inherit;
-	background: none;
-	border: 2px solid currentColor;
-}
-
 .pt-stamp {
 	display: inline-block;
 	padding: 5px 12px 1px;
@@ -160,28 +148,6 @@
 	border: 3px solid var(--pt-red);
 	border-radius: 4px;
 	transform: rotate(-7deg);
-}
-
-.pt-stub {
-	display: inline-grid;
-	justify-items: center;
-	padding: 9px 14px 6px;
-	font-family: var(--pt-label);
-	font-size: 15px;
-	line-height: 1.1;
-	color: var(--pt-ink);
-	text-transform: uppercase;
-	white-space: nowrap;
-	background: #fbf4df;
-	border: 2px dashed rgba(42, 39, 37, 0.45);
-	box-shadow: var(--pt-drop);
-}
-
-.pt-stub b {
-	font-family: var(--pt-display);
-	font-size: 28px;
-	font-weight: 400;
-	color: var(--pt-ink);
 }
 
 /* ---------- Paper, panel, rows ---------- */

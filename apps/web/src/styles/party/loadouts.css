@@ -13,6 +13,7 @@
 
 .pt-lo__kit {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	gap: 12px;
 	align-content: start;
 	padding: 14px;
@@ -20,6 +21,7 @@
 
 .pt-lo__slots {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	gap: 6px;
 	align-content: start;
 	padding: 0;
@@ -113,9 +115,8 @@
 	min-height: 0;
 }
 
-/* Nine emblems in a row: a class is picked by its coin, as in TF2. */
+/* Nine emblems: a class is picked by its coin, as in TF2. */
 .pt-lo__classes {
-	flex-wrap: nowrap;
 	justify-content: center;
 }
 
@@ -328,6 +329,15 @@
 	margin: 6px 0 4px;
 }
 
+/* ---------- A smaller laptop: the side panels give the merc room ---------- */
+
+@media (max-width: 1300px) {
+	.pt-lo {
+		grid-template-columns: 290px minmax(0, 1fr) 322px;
+		gap: 12px;
+	}
+}
+
 /* ---------- Narrow screens: one column, the screen scrolls ---------- */
 
 @media (max-width: 1100px) {
@@ -338,10 +348,6 @@
 	.pt-lo__mid {
 		grid-template-rows: auto minmax(360px, 52svh) auto;
 		grid-row: 1;
-	}
-
-	.pt-lo__classes {
-		flex-wrap: wrap;
 	}
 
 	.pt-lo__pack {

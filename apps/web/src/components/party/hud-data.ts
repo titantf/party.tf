@@ -71,7 +71,7 @@ export const ELEMENTS: Readonly<Record<ScreenId, readonly HudElement[]>> = {
 	],
 };
 
-export interface HudFont {
+interface HudFont {
 	family: string;
 	id: string;
 	name: string;
@@ -111,7 +111,7 @@ export const HEALTH_STATES: readonly {
 	{ id: "low", name: "Low", value: 46 },
 ];
 
-export interface Swatch {
+interface Swatch {
 	hex: string;
 	name: string;
 }
@@ -125,7 +125,7 @@ export const SWATCHES: readonly Swatch[] = [
 	{ hex: "#d95c50", name: "RED" },
 ];
 
-export interface Toggle {
+interface Toggle {
 	id: string;
 	name: string;
 	on: boolean;

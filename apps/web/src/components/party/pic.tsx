@@ -10,7 +10,7 @@ const SIZES = {
 	map: [1280, 720],
 } as const;
 
-export type PicKind = keyof typeof SIZES;
+type PicKind = keyof typeof SIZES;
 
 export function Pic({
 	alt = "",

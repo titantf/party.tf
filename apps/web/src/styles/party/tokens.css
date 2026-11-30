@@ -166,16 +166,6 @@ a {
 	display: none !important;
 }
 
-/* For screen readers only. */
-.pt-sr {
-	position: absolute;
-	width: 1px;
-	height: 1px;
-	overflow: hidden;
-	white-space: nowrap;
-	clip-path: inset(50%);
-}
-
 /* ---------- The app: one bar, one screen as tall as the window ---------- */
 
 .pt-app {

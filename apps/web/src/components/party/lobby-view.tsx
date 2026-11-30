@@ -4,7 +4,7 @@
 // one button to start it. Left and right change the mode, Enter starts it.
 // The room turns to the mode's station as you pick.
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { CLASSES } from "./example-data";
 import { mercSpec } from "./loadout-kit";
@@ -13,6 +13,7 @@ import { LobbyFeed } from "./lobby-feed";
 import { MercBooth } from "./merc-booth";
 import { ModeSelect } from "./mode-select";
 import { Room, StationArt } from "./room";
+import { readStored, writeStored } from "./stored";
 import { isToolId, TOOLS, type ToolId, toolById } from "./tools";
 import { useCatalog } from "./use-catalog";
 
@@ -35,7 +36,7 @@ export function LobbyView() {
 	const [merc, setMerc] = useState<LoadoutLink | null>(null);
 
 	useEffect(() => {
-		const last = window.localStorage.getItem(LAST_MODE) ?? "";
+		const last = readStored(LAST_MODE) ?? "";
 		if (isToolId(last)) {
 			setMode(last);
 		}
@@ -58,12 +59,22 @@ export function LobbyView() {
 	const tool = toolById(mode);
 	const href = startHref(mode, merc);
 
+	const card = useRef<HTMLButtonElement>(null);
+
 	function pick(next: ToolId) {
 		setMode(next);
-		window.localStorage.setItem(LAST_MODE, next);
+		writeStored(LAST_MODE, next);
 	}
 
-	// The lobby's keys, while the mode select is shut and nobody is typing.
+	/** Shuts mode select and hands the focus back to the card that opened it. */
+	function shut() {
+		setPicking(false);
+		card.current?.focus();
+	}
+
+	// The lobby's keys, while mode select is shut and nobody is typing. Enter
+	// starts the mode only from the room itself: on a link or a button it
+	// stays that link's or button's own.
 	useEffect(() => {
 		if (picking) {
 			return;
@@ -78,8 +89,8 @@ export function LobbyView() {
 				const now = TOOLS.findIndex((entry) => entry.id === mode);
 				const next = TOOLS[(now + step + TOOLS.length) % TOOLS.length];
 				setMode(next.id);
-				window.localStorage.setItem(LAST_MODE, next.id);
-			} else if (event.key === "Enter" && target?.tagName !== "BUTTON") {
+				writeStored(LAST_MODE, next.id);
+			} else if (event.key === "Enter" && target === document.body) {
 				window.location.assign(href);
 			}
 		}
@@ -105,6 +116,7 @@ export function LobbyView() {
 					aria-haspopup="dialog"
 					className="pt-mode"
 					onClick={() => setPicking(true)}
+					ref={card}
 					type="button"
 				>
 					<StationArt tool={mode} />
@@ -127,10 +139,10 @@ export function LobbyView() {
 			{picking ? (
 				<ModeSelect
 					mode={mode}
-					onClose={() => setPicking(false)}
+					onClose={shut}
 					onPick={(next) => {
 						pick(next);
-						setPicking(false);
+						shut();
 					}}
 				/>
 			) : null}

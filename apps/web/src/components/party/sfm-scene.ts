@@ -73,7 +73,7 @@ export const SETS: readonly StageSet[] = [
 ];
 
 /** Where the camera stands, in the order the reel offers them. */
-export const SHOTS: readonly { id: CameraPreset; name: string }[] = [
+const SHOTS: readonly { id: CameraPreset; name: string }[] = [
 	{ id: "three-quarter", name: "Three-quarter" },
 	{ id: "close-up", name: "Close-up" },
 	{ id: "wide", name: "Wide" },
@@ -157,7 +157,7 @@ function sceneLoadout(
 	return items;
 }
 
-export interface CallSheet {
+interface CallSheet {
 	/** The clip the merc plays; the class model's idle while none is known. */
 	clip: ClipInfo | undefined;
 	cls: TfClass;

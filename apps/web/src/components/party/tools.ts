@@ -5,7 +5,7 @@
 export type ToolId = "loadouts" | "sfm" | "hud" | "outpost";
 export type Team = "red" | "ylw" | "blu" | "grn";
 
-export interface Tool {
+interface Tool {
 	/** Station centre in the room painting, percent of its width. */
 	at: number;
 	/** What the lobby's start button says. */

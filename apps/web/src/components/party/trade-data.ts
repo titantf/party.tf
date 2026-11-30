@@ -10,7 +10,7 @@ export interface Order {
 	when: string;
 }
 
-export interface Classified {
+interface Classified {
 	buy: readonly Order[];
 	item: Item;
 	sell: readonly Order[];

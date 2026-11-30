@@ -269,9 +269,9 @@
 	scrollbar-width: thin;
 }
 
-/* ---------- Narrow screens: the screen scrolls, the page still does not ---------- */
+/* ---------- A smaller laptop: the bar tightens so every mode still fits ---------- */
 
-@media (max-width: 1100px) {
+@media (max-width: 1300px) {
 	.pt-top {
 		gap: 14px;
 	}
@@ -282,14 +282,19 @@
 	}
 
 	.pt-tabs a {
-		padding: 11px 13px 8px;
+		gap: 7px;
+		padding: 11px 12px 8px;
 		font-size: 19px;
 	}
 
 	.pt-top__signin span {
 		display: none;
 	}
+}
 
+/* ---------- Narrow screens: the screen scrolls, the page still does not ---------- */
+
+@media (max-width: 1100px) {
 	/* The screen is as tall as what is in it, and scrolls. */
 	.pt-main {
 		display: block;

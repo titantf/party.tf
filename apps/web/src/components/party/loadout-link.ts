@@ -20,6 +20,7 @@ import {
 	SLOT_IDS,
 	type WeaponSlot,
 } from "./loadout-kit";
+import { readStored, writeStored } from "./stored";
 
 export interface LoadoutLink {
 	cls: TfClass;
@@ -117,19 +118,11 @@ export function readLoadout(search: string): LoadoutLink | null {
 
 /** Keeps a loadout's query string as this browser's own merc. */
 export function rememberLoadout(query: string): void {
-	try {
-		window.localStorage.setItem(LAST_LOADOUT, query);
-	} catch {
-		// Storage is off (private mode): the lobby shows the stock merc.
-	}
+	writeStored(LAST_LOADOUT, query);
 }
 
 /** The merc this browser last dressed, or null. */
 export function recallLoadout(): LoadoutLink | null {
-	try {
-		const query = window.localStorage.getItem(LAST_LOADOUT);
-		return query ? readLoadout(query) : null;
-	} catch {
-		return null;
-	}
+	const query = readStored(LAST_LOADOUT);
+	return query ? readLoadout(query) : null;
 }

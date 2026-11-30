@@ -11,6 +11,7 @@
 
 .pt-op__find {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	gap: 18px;
 	align-content: start;
 	padding: 18px;
@@ -41,6 +42,7 @@
 
 .pt-op__list {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	gap: 14px;
 	align-content: start;
 	padding: 0 6px 6px 0;
@@ -60,7 +62,8 @@
 
 .pt-trade header {
 	display: flex;
-	gap: 10px;
+	flex-wrap: wrap;
+	gap: 6px 10px;
 	align-items: center;
 	padding: 8px 10px 8px 12px;
 	color: var(--pt-ink);
@@ -213,6 +216,7 @@
 
 .pt-price__side ul {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	gap: 4px;
 	padding: 0;
 	margin: 0;
@@ -228,13 +232,18 @@
 	border-radius: 2px;
 }
 
+/* A long name gives way, so the price and the time always show. */
 .pt-price__side li .pt-who {
 	flex: 1;
+	min-width: 0;
 	font-size: 15px;
 }
 
 .pt-price__side li .pt-who > span {
 	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 }
 
 .pt-price__side li .pt-who i {
@@ -286,14 +295,19 @@
 	border-color: var(--pt-grn-dark);
 }
 
+/* ---------- A smaller laptop: the side panels give the list room ---------- */
+
+@media (max-width: 1300px) {
+	.pt-op {
+		grid-template-columns: 220px minmax(0, 1fr) 322px;
+		gap: 12px;
+	}
+}
+
 /* ---------- Narrow screens: one column, the screen scrolls ---------- */
 
 @media (max-width: 1100px) {
 	.pt-op {
 		grid-template-columns: minmax(0, 1fr);
-	}
-
-	.pt-trade header {
-		flex-wrap: wrap;
 	}
 }

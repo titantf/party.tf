@@ -2,6 +2,8 @@
 // is made up so the screens have something to show. The live screens read
 // loadouts, trades, HUDs and clips from the API.
 
+import type { TfClass } from "@party.tf/stage";
+
 import type { Item, Quality } from "./parts";
 
 function item(
@@ -166,18 +168,7 @@ export const ITEMS = {
 	wrench: item("backpack/weapons/w_models/w_wrench", "Wrench", "strange"),
 } as const;
 
-export type ClassId =
-	| "scout"
-	| "soldier"
-	| "pyro"
-	| "demoman"
-	| "heavy"
-	| "engineer"
-	| "medic"
-	| "sniper"
-	| "spy";
-
-export const CLASSES: readonly { id: ClassId; name: string }[] = [
+export const CLASSES: readonly { id: TfClass; name: string }[] = [
 	{ id: "scout", name: "Scout" },
 	{ id: "soldier", name: "Soldier" },
 	{ id: "pyro", name: "Pyro" },
@@ -191,7 +182,7 @@ export const CLASSES: readonly { id: ClassId; name: string }[] = [
 
 export interface SavedLoadout {
 	by: string;
-	classId: ClassId;
+	classId: TfClass;
 	hat: Item;
 	items: readonly Item[];
 	name: string;
@@ -315,7 +306,7 @@ export const TRADES: readonly Trade[] = [
 	},
 ];
 
-export interface HudEntry {
+interface HudEntry {
 	by: string;
 	name: string;
 	ratios: string;
@@ -338,9 +329,9 @@ export const HUDS: readonly HudEntry[] = [
 	{ by: "tavish.d", name: "Stove Pipe", ratios: "16:9", tags: "Vanilla plus" },
 ];
 
-export interface Clip {
+interface Clip {
 	by: string;
-	classId: ClassId;
+	classId: TfClass;
 	length: string;
 	/** A look of the stage: TF2's own shading or the anime cel. */
 	look: "team" | "cel";

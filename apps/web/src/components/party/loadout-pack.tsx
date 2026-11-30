@@ -102,14 +102,10 @@ function Styles({
 }
 
 /** What the backpack says while it has nothing to show. */
-const EMPTY: Readonly<Record<CatalogState["state"], { title: string }>> = {
-	failed: {
-		title: "The locker is stuck",
-	},
-	loading: { title: "Opening the locker" },
-	ready: {
-		title: "Nothing by that name",
-	},
+const EMPTY: Readonly<Record<CatalogState["state"], string>> = {
+	failed: "The locker is stuck",
+	loading: "Opening the locker",
+	ready: "Nothing by that name",
 };
 
 export function LoadoutPack({
@@ -216,7 +212,7 @@ export function LoadoutPack({
 				</div>
 			) : (
 				<p className="pt-empty">
-					<strong>{EMPTY[catalog.state].title}</strong>
+					<strong>{EMPTY[catalog.state]}</strong>
 				</p>
 			)}
 		</div>

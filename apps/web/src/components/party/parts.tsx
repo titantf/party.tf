@@ -25,7 +25,7 @@ export interface Item {
 	quality: Quality;
 }
 
-export const QUALITY_NAMES: Readonly<Record<Quality, string>> = {
+const QUALITY_NAMES: Readonly<Record<Quality, string>> = {
 	collectors: "Collector's",
 	genuine: "Genuine",
 	haunted: "Haunted",
@@ -48,7 +48,7 @@ export function Flag({ team }: { team: Team }) {
 	return <i aria-hidden="true" className={`pt-flag pt-flag--${team}`} />;
 }
 
-export type GlyphName =
+type GlyphName =
 	| "arrow"
 	| "bookmark"
 	| "check"
@@ -178,14 +178,13 @@ export function Subtabs<T extends string>({
 }) {
 	return (
 		<div className="pt-subtabs">
-			<div className="pt-picks" role="tablist">
+			<div className="pt-picks">
 				{tabs.map((tab) => (
 					<button
-						aria-selected={tab.id === at}
+						aria-pressed={tab.id === at}
 						className={tab.id === at ? "is-on" : ""}
 						key={tab.id}
 						onClick={() => onPick(tab.id)}
-						role="tab"
 						type="button"
 					>
 						{tab.name}

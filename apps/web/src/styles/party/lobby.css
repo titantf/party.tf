@@ -47,6 +47,7 @@
 	z-index: 3;
 	display: grid;
 	grid-template-rows: auto minmax(0, 1fr);
+	grid-template-columns: minmax(0, 1fr);
 	gap: 10px;
 	width: min(330px, 26vw);
 	max-height: calc(100% - 52px - 60px);
@@ -105,8 +106,9 @@
 	bottom: 26px;
 	z-index: 3;
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	gap: 12px;
-	width: min(420px, 34vw);
+	width: clamp(380px, 30vw, 520px);
 }
 
 .pt-mode {
@@ -172,7 +174,7 @@
 
 .pt-lobby__start .pt-btn--xl {
 	padding: 16px 18px 13px;
-	font-size: 40px;
+	font-size: clamp(26px, 2.5vw, 40px);
 	text-shadow: 2px 3px 0 rgba(0, 0, 0, 0.25);
 }
 
@@ -280,6 +282,14 @@
 	line-height: 1;
 	color: var(--pt-ink-soft);
 	text-transform: uppercase;
+}
+
+/* ---------- A smaller laptop: the merc steps clear of the feed ---------- */
+
+@media (max-width: 1300px) {
+	.pt-lobby__merc {
+		left: 52%;
+	}
 }
 
 /* ---------- Narrow screens: merc on top, start under it, then the feed ---------- */
