@@ -1,4 +1,5 @@
-// Parts every screen shares: the pennant, glyphs, the item tile, a person.
+// Parts every screen shares: the pennant, glyphs, the item tile, a person,
+// and the tabs of a tool's screen.
 
 import { DEFAULT_ASSET_BASE, iconUrl } from "@party.tf/stage";
 import type { CSSProperties, ReactNode } from "react";
@@ -163,42 +164,35 @@ export function Who({ name }: { name: string }) {
 	);
 }
 
-/** Section heading with a rule and an optional note or link on the right. */
-export function Rule({
-	children,
-	link,
+/** The tabs of one tool's screen, and a note on the right if it needs one. */
+export function Subtabs<T extends string>({
+	at,
 	note,
+	onPick,
+	tabs,
 }: {
-	children: ReactNode;
-	link?: { href: string; text: string };
-	note?: ReactNode;
+	at: T;
+	note?: string;
+	onPick: (tab: T) => void;
+	tabs: readonly { id: T; name: string }[];
 }) {
 	return (
-		<h2 className="pt-rule">
-			{children}
-			{note ? <small>{note}</small> : null}
-			{link ? <a href={link.href}>{link.text}</a> : null}
-		</h2>
-	);
-}
-
-/** The first line of a tool: what it is for, and one number. */
-export function Brief({
-	children,
-	label,
-	value,
-}: {
-	children: ReactNode;
-	label: string;
-	value: string;
-}) {
-	return (
-		<div className="pt-brief">
-			<p className="pt-lede">{children}</p>
-			<div className="pt-callout">
-				<span>{label}</span>
-				<strong>{value}</strong>
+		<div className="pt-subtabs">
+			<div className="pt-picks" role="tablist">
+				{tabs.map((tab) => (
+					<button
+						aria-selected={tab.id === at}
+						className={tab.id === at ? "is-on" : ""}
+						key={tab.id}
+						onClick={() => onPick(tab.id)}
+						role="tab"
+						type="button"
+					>
+						{tab.name}
+					</button>
+				))}
 			</div>
+			{note ? <small>{note}</small> : null}
 		</div>
 	);
 }

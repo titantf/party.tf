@@ -8,7 +8,10 @@ import {
 	catalogItem,
 	HELD_ORDER,
 	type ItemPick,
+	type MercSpec,
+	outfitFor,
 	type TfClass,
+	type UnusualEffectId,
 } from "@party.tf/stage";
 
 import type { Item } from "./parts";
@@ -119,6 +122,24 @@ export function slotPick(
 /** The picks of a kit, for the stage's outfitFor. */
 export function kitPicks(kit: Kit): ItemPick[] {
 	return SLOT_IDS.flatMap((slot) => kit[slot] ?? []);
+}
+
+/** The merc the stage draws for a kit: what it wears, and the weapon in its
+ * hands. A class with no kit yet wears what it walked in with. */
+export function mercSpec(
+	catalog: ClassCatalog | null,
+	cls: TfClass,
+	kit: Kit | null,
+	held: WeaponSlot,
+	effect: UnusualEffectId | ""
+): MercSpec {
+	const unusual = effect || undefined;
+	if (!catalog) {
+		return { cls, pose: held, unusual };
+	}
+	const picks = kitPicks(kit ?? starterKit(catalog, cls));
+	const outfit = outfitFor(catalog, picks, held);
+	return { cls, items: outfit.items, pose: outfit.held ?? held, unusual };
 }
 
 /** A catalog item as the backpack tile draws it. */

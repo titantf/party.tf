@@ -10,8 +10,6 @@ import {
 	LIGHT_IDS,
 	LIGHTS,
 	type LightId,
-	type MercSpec,
-	outfitFor,
 	type TfClass,
 	UNUSUAL_EFFECT_IDS,
 	type UnusualEffectId,
@@ -23,7 +21,7 @@ import { LoadoutCard } from "./loadout-card";
 import {
 	isWeaponSlot,
 	type Kit,
-	kitPicks,
+	mercSpec,
 	poolFor,
 	SLOTS,
 	type SlotId,
@@ -32,14 +30,24 @@ import {
 	tileItem,
 	type WeaponSlot,
 } from "./loadout-kit";
-import { MAX_LOADOUT_NAME, readLoadout, writeLoadout } from "./loadout-link";
+import {
+	MAX_LOADOUT_NAME,
+	readLoadout,
+	rememberLoadout,
+	writeLoadout,
+} from "./loadout-link";
 import { LoadoutPack } from "./loadout-pack";
 import { MercBooth } from "./merc-booth";
-import { Brief, Flag, Glyph, ItemTile, Rule } from "./parts";
+import { Flag, Glyph, ItemTile, Subtabs } from "./parts";
 import { Pic } from "./pic";
 import { useCatalog } from "./use-catalog";
 
 const COPIED_MS = 2000;
+
+const TABS = [
+	{ id: "build", name: "Build" },
+	{ id: "browse", name: "Browse" },
+] as const;
 
 /** "burning-flames" as "Burning Flames". */
 function effectName(id: UnusualEffectId): string {
@@ -50,6 +58,7 @@ function effectName(id: UnusualEffectId): string {
 }
 
 export function LoadoutsView() {
+	const [tab, setTab] = useState<(typeof TABS)[number]["id"]>("build");
 	const [cls, setCls] = useState<TfClass>("soldier");
 	// Null while the class still wears what it walked in with.
 	const [edited, setEdited] = useState<Kit | null>(null);
@@ -70,14 +79,10 @@ export function LoadoutsView() {
 		() => (catalog.catalog ? poolFor(catalog.catalog, slot) : []),
 		[catalog.catalog, slot]
 	);
-	const spec = useMemo((): MercSpec => {
-		const unusual = effect || undefined;
-		if (!catalog.catalog) {
-			return { cls, pose: held, unusual };
-		}
-		const outfit = outfitFor(catalog.catalog, kitPicks(kit), held);
-		return { cls, items: outfit.items, pose: outfit.held ?? held, unusual };
-	}, [catalog.catalog, cls, effect, held, kit]);
+	const spec = useMemo(
+		() => mercSpec(catalog.catalog, cls, kit, held, effect),
+		[catalog.catalog, cls, effect, held, kit]
+	);
 
 	// A link that names a loadout opens it.
 	useEffect(() => {
@@ -94,11 +99,13 @@ export function LoadoutsView() {
 		setLinked(true);
 	}, []);
 
-	// From then on the address follows every change.
+	// From then on the address follows every change, and the lobby's merc
+	// with it.
 	const link = writeLoadout({ cls, effect, held, kit: edited, light, name });
 	useEffect(() => {
 		if (linked) {
 			window.history.replaceState(null, "", `?${link}`);
+			rememberLoadout(link);
 		}
 	}, [link, linked]);
 
@@ -143,59 +150,24 @@ export function LoadoutsView() {
 		setCopied(true);
 	}
 
-	return (
-		<>
-			<Brief label="Public loadouts" value="18,204">
-				Pick a class, fill the slots and choose the light. Copy the link and
-				anyone can open the same merc, change it and pass it on.
-			</Brief>
-
-			<fieldset aria-label="Class" className="pt-lo__classes pt-picks">
-				{CLASSES.map((entry) => (
-					<button
-						aria-pressed={entry.id === cls}
-						className={entry.id === cls ? "is-on" : ""}
-						key={entry.id}
-						onClick={() => pickClass(entry.id)}
-						type="button"
-					>
-						<Pic
-							alt=""
-							kind="class"
-							src={`/assets/tf2/class-${entry.id}.png`}
-						/>
-						{entry.name}
-					</button>
-				))}
-			</fieldset>
-
-			<section className="pt-lo">
-				<div className="pt-lo__stage" data-light={light}>
-					<MercBooth
-						label={`${clsName} in this loadout`}
-						light={light}
-						spec={spec}
-					/>
-					<p className="pt-lo__hint">Drag to turn</p>
-					<div className="pt-lo__lights">
-						<span>Light</span>
-						<div className="pt-picks">
-							{LIGHT_IDS.map((id) => (
-								<button
-									aria-pressed={id === light}
-									className={id === light ? "is-on" : ""}
-									key={id}
-									onClick={() => setLight(id)}
-									type="button"
-								>
-									{LIGHTS[id].name}
-								</button>
-							))}
-						</div>
-					</div>
+	if (tab === "browse") {
+		return (
+			<div className="pt-view">
+				<Subtabs at={tab} note="Example data" onPick={setTab} tabs={TABS} />
+				<div className="pt-cards pt-scroll">
+					{LOADOUTS.map((loadout) => (
+						<LoadoutCard key={loadout.name} loadout={loadout} />
+					))}
 				</div>
+			</div>
+		);
+	}
 
-				<div className="pt-lo__kit pt-panel">
+	return (
+		<div className="pt-view">
+			<Subtabs at={tab} onPick={setTab} tabs={TABS} />
+			<section className="pt-lo">
+				<div className="pt-lo__kit pt-panel pt-scroll">
 					<label className="pt-field">
 						<span>Loadout name</span>
 						<input
@@ -223,7 +195,7 @@ export function LoadoutsView() {
 										type="button"
 									>
 										{item ? (
-											<ItemTile item={tileItem(item, pick)} size={56} />
+											<ItemTile item={tileItem(item, pick)} size={46} />
 										) : (
 											<span className="pt-item pt-item--empty">
 												<Glyph name="plus" />
@@ -282,6 +254,48 @@ export function LoadoutsView() {
 					</div>
 				</div>
 
+				<div className="pt-lo__mid">
+					<fieldset aria-label="Class" className="pt-lo__classes pt-picks">
+						{CLASSES.map((entry) => (
+							<button
+								aria-label={entry.name}
+								aria-pressed={entry.id === cls}
+								className={entry.id === cls ? "is-on" : ""}
+								key={entry.id}
+								onClick={() => pickClass(entry.id)}
+								title={entry.name}
+								type="button"
+							>
+								<Pic
+									alt=""
+									kind="class"
+									src={`/assets/tf2/class-${entry.id}.png`}
+								/>
+							</button>
+						))}
+					</fieldset>
+					<div className="pt-lo__stage">
+						<MercBooth
+							label={`${clsName} in this loadout`}
+							light={light}
+							spec={spec}
+						/>
+					</div>
+					<div className="pt-lo__lights pt-picks">
+						{LIGHT_IDS.map((id) => (
+							<button
+								aria-pressed={id === light}
+								className={id === light ? "is-on" : ""}
+								key={id}
+								onClick={() => setLight(id)}
+								type="button"
+							>
+								{LIGHTS[id].name}
+							</button>
+						))}
+					</div>
+				</div>
+
 				<LoadoutPack
 					catalog={catalog}
 					className={clsName}
@@ -293,15 +307,6 @@ export function LoadoutsView() {
 					slotName={slotName}
 				/>
 			</section>
-
-			<section>
-				<Rule note="Example data">From the lockers</Rule>
-				<div className="pt-cards">
-					{LOADOUTS.slice(0, 5).map((loadout) => (
-						<LoadoutCard key={loadout.name} loadout={loadout} />
-					))}
-				</div>
-			</section>
-		</>
+		</div>
 	);
 }

@@ -226,9 +226,8 @@ export function HudCanvas({
 	const style = {
 		"--hud-font": look.font,
 		"--hud-ink": look.ink,
+		"--hud-ratio": ratio,
 		aspectRatio: String(ratio),
-		// Never taller than most of the window, whatever the ratio.
-		width: `min(100%, ${Math.round(72 * ratio)}vh)`,
 	} as CSSProperties;
 
 	return (

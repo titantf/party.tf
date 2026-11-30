@@ -14,7 +14,7 @@ const OUTPUTS = [
 		height: 1080,
 		id: "poster",
 		name: "Poster",
-		note: "the frame on screen, 1920 by 1080",
+		note: "PNG, 1920 by 1080",
 		width: 1920,
 	},
 	{
@@ -22,7 +22,7 @@ const OUTPUTS = [
 		height: 270,
 		id: "gif",
 		name: "GIF loop",
-		note: "the whole film, 480 by 270",
+		note: "GIF, 480 by 270",
 		width: 480,
 	},
 	{
@@ -30,7 +30,7 @@ const OUTPUTS = [
 		height: 720,
 		id: "clip",
 		name: "Video clip",
-		note: "the whole film, 1280 by 720",
+		note: "WebM, 1280 by 720",
 		width: 1280,
 	},
 ] as const;
@@ -99,9 +99,7 @@ export function SfmRender({
 				url: URL.createObjectURL(blob),
 			});
 		} catch {
-			setProblem(
-				"The render did not finish. Try the poster, or a newer browser for video."
-			);
+			setProblem("The render did not finish.");
 		} finally {
 			setProgress(null);
 			if (wasPlaying) {
@@ -134,9 +132,7 @@ export function SfmRender({
 				{progress === null
 					? "Render"
 					: `Rendering ${Math.round(progress * 100)}%`}
-				<small>
-					{output.name}, {output.note}
-				</small>
+				<small>{output.note}</small>
 			</button>
 			{written ? (
 				<a

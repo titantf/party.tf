@@ -20,7 +20,7 @@ import {
 	SWATCHES,
 	TOGGLES,
 } from "./hud-data";
-import { Brief, Glyph, Rule, Who } from "./parts";
+import { Glyph, Subtabs, Who } from "./parts";
 import { Pic } from "./pic";
 
 type Layout = Record<ScreenId, HudElement[]>;
@@ -36,7 +36,13 @@ function startLayout(): Layout {
 
 const GALLERY_SETS = ["upward", "coaltown", "decoy"];
 
+const TABS = [
+	{ id: "builder", name: "Builder" },
+	{ id: "huds", name: "HUDs" },
+] as const;
+
 export function HudView() {
+	const [tab, setTab] = useState<(typeof TABS)[number]["id"]>("builder");
 	const [screenId, setScreenId] = useState<ScreenId>("game");
 	const [layout, setLayout] = useState<Layout>(startLayout);
 	const [selected, setSelected] = useState("health");
@@ -85,59 +91,94 @@ export function HudView() {
 		move(current.id, current.x + dx, current.y + dy);
 	}
 
-	return (
-		<>
-			<Brief label="HUDs drafted" value="6,480">
-				Pick a screen, drag every element where you want it, and set your own
-				font and colours. Download the folder, drop it in tf/custom, done. It
-				works with mastercomfig and on every aspect ratio.
-			</Brief>
-
-			<div className="pt-hud-bar">
-				<fieldset aria-label="Screen" className="pt-picks">
-					{SCREENS.map((entry) => (
-						<button
-							aria-pressed={entry.id === screenId}
-							className={entry.id === screenId ? "is-on" : ""}
-							key={entry.id}
-							onClick={() => pickScreen(entry.id)}
-							type="button"
-						>
-							{entry.name}
-						</button>
+	if (tab === "huds") {
+		return (
+			<div className="pt-view">
+				<Subtabs at={tab} note="Example data" onPick={setTab} tabs={TABS} />
+				<div className="pt-huds pt-scroll">
+					{HUDS.map((hud, index) => (
+						<article className="pt-hud-card pt-paper" key={hud.name}>
+							<div className="pt-hud-card__shot">
+								<Pic
+									alt=""
+									kind="map"
+									src={`/assets/maps/${GALLERY_SETS[index % 3]}.webp`}
+								/>
+								<span className="pt-hud-card__hp">
+									{[175, 300, 125][index % 3]}
+								</span>
+								<span className="pt-hud-card__ammo">
+									{[6, 40, 4][index % 3]}
+								</span>
+							</div>
+							<h3>{hud.name}</h3>
+							<p>
+								<span className="pt-tag pt-tag--tool">{hud.tags}</span>
+								<span>{hud.ratios}</span>
+							</p>
+							<div className="pt-card__foot">
+								<Who name={hud.by} />
+								<button className="pt-btn pt-btn--sm" type="button">
+									Remix
+								</button>
+							</div>
+						</article>
 					))}
-				</fieldset>
-				<fieldset
-					aria-label="Aspect ratio"
-					className="pt-hud-bar__ratios pt-picks"
-				>
-					{RATIOS.map((entry) => (
-						<button
-							aria-pressed={entry.id === ratioId}
-							className={entry.id === ratioId ? "is-on" : ""}
-							key={entry.id}
-							onClick={() => setRatioId(entry.id)}
-							type="button"
-						>
-							{entry.name}
-						</button>
-					))}
-				</fieldset>
+				</div>
 			</div>
+		);
+	}
 
+	return (
+		<div className="pt-view">
+			<Subtabs at={tab} onPick={setTab} tabs={TABS} />
 			<section className="pt-hud">
 				<div className="pt-hud__table">
-					<div className="pt-hud__frame">
-						<HudCanvas
-							elements={elements}
-							grid={grid}
-							look={look}
-							onMove={move}
-							onSelect={setSelected}
-							ratio={ratio.value}
-							selected={current.id}
-							set={screen.set}
-						/>
+					<div className="pt-hud-bar">
+						<fieldset aria-label="Screen" className="pt-picks">
+							{SCREENS.map((entry) => (
+								<button
+									aria-pressed={entry.id === screenId}
+									className={entry.id === screenId ? "is-on" : ""}
+									key={entry.id}
+									onClick={() => pickScreen(entry.id)}
+									type="button"
+								>
+									{entry.name}
+								</button>
+							))}
+						</fieldset>
+						<fieldset
+							aria-label="Aspect ratio"
+							className="pt-hud-bar__ratios pt-picks"
+						>
+							{RATIOS.map((entry) => (
+								<button
+									aria-pressed={entry.id === ratioId}
+									className={entry.id === ratioId ? "is-on" : ""}
+									key={entry.id}
+									onClick={() => setRatioId(entry.id)}
+									type="button"
+								>
+									{entry.name}
+								</button>
+							))}
+						</fieldset>
+					</div>
+
+					<div className="pt-hud__fit">
+						<div className="pt-hud__frame">
+							<HudCanvas
+								elements={elements}
+								grid={grid}
+								look={look}
+								onMove={move}
+								onSelect={setSelected}
+								ratio={ratio.value}
+								selected={current.id}
+								set={screen.set}
+							/>
+						</div>
 					</div>
 					<div className="pt-hud__layers">
 						<span>Elements</span>
@@ -166,7 +207,7 @@ export function HudView() {
 					</div>
 				</div>
 
-				<aside className="pt-hud__inspect pt-panel">
+				<aside className="pt-hud__inspect pt-panel pt-scroll">
 					<div className="pt-hud__now">
 						<small>Selected</small>
 						<b>{current.name}</b>
@@ -292,46 +333,9 @@ export function HudView() {
 
 					<button className="pt-btn pt-btn--tool pt-hud__export" type="button">
 						Download HUD
-						<small>Folder for tf/custom, all ratios</small>
 					</button>
 				</aside>
 			</section>
-
-			<section>
-				<Rule link={{ href: "/hud", text: "All HUDs" }} note="Example data">
-					From the drafting table
-				</Rule>
-				<div className="pt-huds">
-					{HUDS.map((hud, index) => (
-						<article className="pt-hud-card pt-paper" key={hud.name}>
-							<div className="pt-hud-card__shot">
-								<Pic
-									alt=""
-									kind="map"
-									src={`/assets/maps/${GALLERY_SETS[index % 3]}.webp`}
-								/>
-								<span className="pt-hud-card__hp">
-									{[175, 300, 125][index % 3]}
-								</span>
-								<span className="pt-hud-card__ammo">
-									{[6, 40, 4][index % 3]}
-								</span>
-							</div>
-							<h3>{hud.name}</h3>
-							<p>
-								<span className="pt-tag pt-tag--tool">{hud.tags}</span>
-								<span>{hud.ratios}</span>
-							</p>
-							<div className="pt-card__foot">
-								<Who name={hud.by} />
-								<button className="pt-btn pt-btn--sm" type="button">
-									Remix
-								</button>
-							</div>
-						</article>
-					))}
-				</div>
-			</section>
-		</>
+		</div>
 	);
 }

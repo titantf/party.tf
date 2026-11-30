@@ -120,7 +120,7 @@ export function SfmSheet({
 	wearing: string;
 }) {
 	return (
-		<div className="pt-paper pt-sheet">
+		<div className="pt-paper pt-scroll pt-sheet">
 			<header>
 				<b>Call sheet</b>
 				<span>

@@ -1,35 +1,22 @@
 /* Easy SFM: a call sheet on the left, the projector screen on the right,
- * the reel under it, one Render button. */
+ * the reel under it, one Render button. Two columns as tall as the screen;
+ * the call sheet scrolls inside itself. */
 
 .pt-sfm {
 	display: grid;
-	grid-template-columns: minmax(330px, 0.78fr) minmax(0, 1.22fr);
-	gap: 22px;
-	align-items: start;
+	grid-template-columns: minmax(330px, 400px) minmax(0, 1fr);
+	gap: 18px;
+	min-height: 0;
 }
 
-/* ---------- The call sheet: a typed page on a clipboard ---------- */
+/* ---------- The call sheet: a typed page ---------- */
 
 .pt-sheet {
 	display: grid;
-	gap: 18px;
-	padding: 0 20px 22px;
-	border-top: 14px solid var(--pt-ink);
-	transform: rotate(-0.5deg);
-}
-
-/* The clipboard clip. */
-.pt-sheet::before {
-	position: absolute;
-	top: -24px;
-	left: 50%;
-	width: 96px;
-	height: 22px;
-	margin-left: -48px;
-	content: "";
-	background: linear-gradient(#a9a193, #6e675d);
-	border-radius: 4px 4px 0 0;
-	box-shadow: 0 3px 0 rgba(0, 0, 0, 0.4);
+	gap: 16px;
+	align-content: start;
+	padding: 0 18px 18px;
+	border-top: 12px solid var(--pt-ink);
 }
 
 .pt-sheet header {

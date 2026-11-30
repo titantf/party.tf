@@ -73,7 +73,7 @@
 
 [data-tool="loadouts"] .pt-btn--tool,
 [data-tool="hud"] .pt-btn--tool,
-[data-tool="trading"] .pt-btn--tool {
+[data-tool="outpost"] .pt-btn--tool {
 	text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
 }
 

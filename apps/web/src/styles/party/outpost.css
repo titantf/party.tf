@@ -1,0 +1,299 @@
+/* The Outpost: the search, one list of trades laid out the way TF2 Outpost
+ * did it, and the price check. Three columns as tall as the screen; the
+ * list scrolls inside its own. */
+
+.pt-op {
+	display: grid;
+	grid-template-columns: 270px minmax(0, 1fr) 340px;
+	gap: 16px;
+	min-height: 0;
+}
+
+.pt-op__find {
+	display: grid;
+	gap: 18px;
+	align-content: start;
+	padding: 18px;
+}
+
+.pt-op__find legend {
+	padding: 0;
+	margin-bottom: 6px;
+	font-family: var(--pt-label);
+	font-size: 16px;
+	line-height: 1;
+	color: var(--pt-muted);
+	text-transform: uppercase;
+}
+
+.pt-op__filters button {
+	flex: 1 1 40%;
+	justify-content: center;
+}
+
+.pt-op__rule {
+	margin: 0;
+	font-family: var(--pt-label);
+	font-size: 16px;
+	color: var(--pt-muted);
+	text-transform: uppercase;
+}
+
+.pt-op__list {
+	display: grid;
+	gap: 14px;
+	align-content: start;
+	padding: 0 6px 6px 0;
+	margin: 0;
+}
+
+/* ---------- A trade: a bar, a Has row, a Wants row, notes ---------- */
+
+.pt-trade {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	background: var(--pt-stripes), var(--pt-panel);
+	border: 2px solid var(--pt-panel-deep);
+	border-radius: 2px;
+	box-shadow: var(--pt-drop);
+}
+
+.pt-trade header {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	padding: 8px 10px 8px 12px;
+	color: var(--pt-ink);
+	background: linear-gradient(#f1e8d0, var(--pt-tan));
+}
+
+.pt-trade header small {
+	margin-right: auto;
+	font-family: var(--pt-label);
+	font-size: 15px;
+	color: var(--pt-ink-soft);
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.pt-trade__rep {
+	padding: 4px 7px 2px;
+	font-family: var(--pt-display);
+	font-size: 14px;
+	line-height: 1;
+	color: #fff9e6;
+	background: var(--pt-grn-dark);
+	border-radius: 2px;
+}
+
+.pt-trade__rep.is-new {
+	color: var(--pt-ink);
+	background: var(--pt-ylw);
+}
+
+.pt-trade header .pt-btn {
+	padding: 7px 12px 5px;
+	font-size: 16px;
+	box-shadow:
+		var(--pt-bevel),
+		0 2px 0 rgba(0, 0, 0, 0.45);
+}
+
+.pt-trade header .pt-btn svg {
+	width: 14px;
+	height: 14px;
+}
+
+.pt-trade__side {
+	display: grid;
+	grid-template-columns: 74px minmax(0, 1fr);
+	gap: 12px;
+	align-items: center;
+	padding: 10px 12px;
+	background: var(--pt-panel-deep);
+}
+
+.pt-trade__side + .pt-trade__side {
+	border-top: 2px dashed var(--pt-line);
+}
+
+.pt-trade__side > b {
+	font-family: var(--pt-display);
+	font-size: 20px;
+	font-weight: 400;
+	line-height: 1;
+	color: var(--pt-cream);
+	text-transform: uppercase;
+}
+
+.pt-trade__side + .pt-trade__side > b {
+	color: var(--pt-grn-hi);
+}
+
+.pt-trade__items {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	align-items: center;
+}
+
+.pt-trade__or {
+	padding-left: 6px;
+	font-family: var(--pt-label);
+	font-size: 17px;
+	color: var(--pt-cream);
+	text-transform: uppercase;
+}
+
+.pt-trade p {
+	padding: 10px 14px 12px;
+	margin: 0;
+	font-size: 14px;
+	line-height: 1.5;
+	color: #e3d9c2;
+}
+
+/* ---------- Price check ---------- */
+
+.pt-price {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 18px;
+	align-content: start;
+	padding: 18px;
+}
+
+.pt-price .pt-panel__head {
+	margin: 0;
+}
+
+.pt-price__item {
+	display: flex;
+	gap: 14px;
+	align-items: center;
+}
+
+.pt-price__item > div {
+	display: grid;
+	gap: 6px;
+	min-width: 0;
+}
+
+.pt-price__item b {
+	font-family: var(--pt-display);
+	font-size: 24px;
+	font-weight: 400;
+	line-height: 1;
+	color: color-mix(in srgb, var(--q, var(--pt-cream)) 78%, #fff);
+	text-transform: uppercase;
+}
+
+.pt-price__item span {
+	font-size: 13px;
+	color: var(--pt-muted);
+}
+
+.pt-price__side h3 {
+	display: flex;
+	gap: 8px;
+	align-items: baseline;
+	margin: 0 0 8px;
+	font-family: var(--pt-display);
+	font-size: 19px;
+	font-weight: 400;
+	line-height: 1;
+	text-transform: uppercase;
+}
+
+.pt-price__side h3 small {
+	font-family: var(--pt-label);
+	font-size: 15px;
+	color: var(--pt-muted);
+}
+
+.pt-price__side ul {
+	display: grid;
+	gap: 4px;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.pt-price__side li {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	padding: 6px 10px 6px 6px;
+	background: var(--pt-panel-deep);
+	border-radius: 2px;
+}
+
+.pt-price__side li .pt-who {
+	flex: 1;
+	font-size: 15px;
+}
+
+.pt-price__side li .pt-who > span {
+	min-width: 0;
+}
+
+.pt-price__side li .pt-who i {
+	width: 24px;
+	height: 24px;
+	font-size: 14px;
+}
+
+.pt-price__side li b {
+	font-family: var(--pt-display);
+	font-size: 18px;
+	font-weight: 400;
+	line-height: 1;
+	color: var(--pt-grn-hi);
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.pt-price__side li small {
+	width: 46px;
+	font-family: var(--pt-label);
+	font-size: 14px;
+	color: var(--pt-muted);
+	text-align: right;
+	white-space: nowrap;
+}
+
+.pt-price__none {
+	margin: 0;
+	font-size: 13px;
+	color: var(--pt-muted);
+}
+
+.pt-price__actions {
+	display: flex;
+	gap: 8px;
+}
+
+.pt-price__actions .pt-btn {
+	flex: 1;
+}
+
+/* ---------- Recently done ---------- */
+
+.pt-op__list .pt-stamp {
+	flex: none;
+	font-size: 18px;
+	color: var(--pt-grn-dark);
+	border-color: var(--pt-grn-dark);
+}
+
+/* ---------- Narrow screens: one column, the screen scrolls ---------- */
+
+@media (max-width: 1100px) {
+	.pt-op {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.pt-trade header {
+		flex-wrap: wrap;
+	}
+}

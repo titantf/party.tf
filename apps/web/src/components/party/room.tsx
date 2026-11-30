@@ -1,19 +1,24 @@
-// The rec room: one painting that every screen shares. Home shows the whole
-// room. Each tool shows the same room moved to its own station, with that
-// station in the lamplight and the rest in shade. The barn door on the right
-// is where the screen title sits. The painting and the light are in frame.css.
+// The rec room: one painting behind every screen. A tool shows the room
+// turned to its own station, with that station in the lamplight and the
+// rest in shade. The painting and the light are in frame.css.
 
 import type { CSSProperties } from "react";
 
 import { type ToolId, toolById } from "./tools";
 
-export function Room({ at }: { at?: ToolId }) {
+function at(tool: ToolId): CSSProperties {
+	return { "--pt-at": toolById(tool).at } as CSSProperties;
+}
+
+export function Room({ at: tool }: { at: ToolId }) {
+	return <div aria-hidden="true" className="pt-room" style={at(tool)} />;
+}
+
+/** A crop of the painting at one tool's station, for a mode's card. */
+export function StationArt({ tool }: { tool: ToolId }) {
 	return (
-		<div
-			aria-hidden="true"
-			className="pt-room"
-			data-at={at ?? "home"}
-			style={at ? ({ "--pt-at": toolById(at).at } as CSSProperties) : undefined}
-		/>
+		<span aria-hidden="true" className="pt-art">
+			<i style={at(tool)} />
+		</span>
 	);
 }

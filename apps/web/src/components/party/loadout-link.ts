@@ -33,6 +33,8 @@ export interface LoadoutLink {
 }
 
 export const MAX_LOADOUT_NAME = 60;
+/** Where this browser keeps the last loadout it showed, for the lobby. */
+const LAST_LOADOUT = "party.tf:loadout";
 const PICK = /^(\d{1,7})(?:-p([0-9a-f]{6}))?(?:-s(\d{1,2}))?$/;
 
 function writePick(pick: ItemPick): string {
@@ -111,4 +113,23 @@ export function readLoadout(search: string): LoadoutLink | null {
 		light: isLightId(light) ? light : "studio",
 		name: (query.get("name") ?? "").slice(0, MAX_LOADOUT_NAME),
 	};
+}
+
+/** Keeps a loadout's query string as this browser's own merc. */
+export function rememberLoadout(query: string): void {
+	try {
+		window.localStorage.setItem(LAST_LOADOUT, query);
+	} catch {
+		// Storage is off (private mode): the lobby shows the stock merc.
+	}
+}
+
+/** The merc this browser last dressed, or null. */
+export function recallLoadout(): LoadoutLink | null {
+	try {
+		const query = window.localStorage.getItem(LAST_LOADOUT);
+		return query ? readLoadout(query) : null;
+	} catch {
+		return null;
+	}
 }

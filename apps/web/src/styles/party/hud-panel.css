@@ -249,10 +249,23 @@
 
 /* ---------- From the drafting table ---------- */
 
+.pt-hud__inspect {
+	padding: 16px 18px;
+}
+
+/* The download stays in reach while the settings above it scroll. */
+.pt-hud__inspect .pt-hud__export {
+	position: sticky;
+	bottom: 0;
+	z-index: 1;
+}
+
 .pt-huds {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
 	gap: 24px 20px;
+	align-content: start;
+	padding: 4px 6px 10px 0;
 }
 
 .pt-hud-card {
@@ -318,9 +331,22 @@
 	}
 }
 
+@media (max-width: 1100px) {
+	/* No fixed height here: the frame is as wide as the screen allows. */
+	.pt-hud__fit {
+		--pt-fit-h: 62svh;
+
+		container-type: inline-size;
+	}
+}
+
 @media (max-width: 760px) {
 	.pt-hud__frame {
 		padding: 12px;
+	}
+
+	.pt-hud__fit .pt-hud-board {
+		width: min(100cqw - 24px, (var(--pt-fit-h) - 24px) * var(--hud-ratio));
 	}
 
 	.pt-hud__frame::before,

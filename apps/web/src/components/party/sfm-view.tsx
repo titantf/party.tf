@@ -20,7 +20,7 @@ import { SfmStageView } from "@/components/stage/sfm-stage-view";
 import { CLASSES, CLIPS } from "./example-data";
 import { starterKit } from "./loadout-kit";
 import { type LoadoutLink, readLoadout, writeLoadout } from "./loadout-link";
-import { Brief, Rule } from "./parts";
+import { Subtabs } from "./parts";
 import { Pic } from "./pic";
 import { SfmReel } from "./sfm-reel";
 import { SfmRender } from "./sfm-render";
@@ -35,12 +35,18 @@ import { SfmSheet } from "./sfm-sheet";
 import { SfmTransport, type TimeListener } from "./sfm-transport";
 import { useCatalog } from "./use-catalog";
 
+const TABS = [
+	{ id: "studio", name: "Studio" },
+	{ id: "clips", name: "Clips" },
+] as const;
+
 /** The clip a class opens on, when it has it. */
 const OPENING_CLIP = "proud";
 
 export function SfmView() {
 	// The loadout "Film it" brought over from the lockers, if any.
 	const [link, setLink] = useState<LoadoutLink | null>(null);
+	const [tab, setTab] = useState<(typeof TABS)[number]["id"]>("studio");
 	const [cls, setCls] = useState<TfClass>("heavy");
 	const [setId, setSetId] = useState("noon");
 	const [clipName, setClipName] = useState(OPENING_CLIP);
@@ -163,73 +169,11 @@ export function SfmView() {
 		setShot(0);
 	}
 
-	return (
-		<>
-			<Brief label="Rendered today" value="1,912">
-				Four choices and one button. Pick a set, a cast, a moment and a look.
-				The poses, taunts and lighting are built in, so the first frame already
-				looks right and nobody has to animate by hand.
-			</Brief>
-
-			<section className="pt-sfm">
-				<SfmSheet
-					clip={clip}
-					clips={clips}
-					cls={cls}
-					lockers={`/loadouts?${worn ? writeLoadout(worn) : `c=${cls}`}`}
-					look={look}
-					onClass={pickClass}
-					onClip={setClipName}
-					onLook={setLook}
-					onSet={setSetId}
-					set={set}
-					shots={reel.length}
-					wearing={
-						worn
-							? "Wearing the loadout from the lockers. Change it there."
-							: "Wearing stock and the class hat. Dress it at the lockers."
-					}
-				/>
-
-				<div className="pt-sfm__right">
-					<div className="pt-screen">
-						<SfmStageView
-							label={`${clsName}, ${clip?.title ?? "idle"}, ${set.name}`}
-							onStage={setStage}
-							onTime={onTime}
-						/>
-						<p className="pt-screen__slate">
-							{set.name} · {LOOKS[look].name} · {clip?.title ?? "Idle"}
-						</p>
-					</div>
-					<SfmTransport listener={clock} seconds={seconds} stage={stage} />
-					{problem ? (
-						<p className="pt-sfm__problem" role="status">
-							{problem}
-						</p>
-					) : null}
-
-					<SfmReel
-						at={Math.min(shot, reel.length - 1)}
-						cls={cls}
-						onAdd={() => setReel([...reel, nextShot(reel)])}
-						onPick={pickShot}
-						onRemove={removeShot}
-						reel={reel}
-						seconds={seconds}
-						set={set}
-					/>
-
-					<SfmRender
-						name={`party-tf-${cls}-${clip?.name ?? "idle"}`}
-						stage={stage}
-					/>
-				</div>
-			</section>
-
-			<section>
-				<Rule note="Example data">On the projector tonight</Rule>
-				<div className="pt-clips">
+	if (tab === "clips") {
+		return (
+			<div className="pt-view">
+				<Subtabs at={tab} note="Example data" onPick={setTab} tabs={TABS} />
+				<div className="pt-clips pt-scroll">
 					{CLIPS.map((entry) => (
 						<a
 							className="pt-clip"
@@ -249,16 +193,71 @@ export function SfmView() {
 							</span>
 							<b>{entry.title}</b>
 							<small>
-								{LOOKS[entry.look].name} look, by {entry.by}
+								{LOOKS[entry.look].name}, by {entry.by}
 							</small>
 						</a>
 					))}
 				</div>
-				<p className="pt-clips__note pt-lede">
-					Every clip keeps its call sheet. Open one and the four choices are
-					already filled in, ready to change.
-				</p>
+			</div>
+		);
+	}
+
+	return (
+		<div className="pt-view">
+			<Subtabs at={tab} onPick={setTab} tabs={TABS} />
+			<section className="pt-sfm">
+				<SfmSheet
+					clip={clip}
+					clips={clips}
+					cls={cls}
+					lockers={`/loadouts?${worn ? writeLoadout(worn) : `c=${cls}`}`}
+					look={look}
+					onClass={pickClass}
+					onClip={setClipName}
+					onLook={setLook}
+					onSet={setSetId}
+					set={set}
+					shots={reel.length}
+					wearing={worn ? "Your loadout" : "Stock"}
+				/>
+
+				<div className="pt-sfm__right">
+					<div className="pt-screen-fit">
+						<div className="pt-screen">
+							<SfmStageView
+								label={`${clsName}, ${clip?.title ?? "idle"}, ${set.name}`}
+								onStage={setStage}
+								onTime={onTime}
+							/>
+							<p className="pt-screen__slate">
+								{set.name} · {LOOKS[look].name} · {clip?.title ?? "Idle"}
+							</p>
+						</div>
+					</div>
+					<SfmTransport listener={clock} seconds={seconds} stage={stage} />
+					{problem ? (
+						<p className="pt-sfm__problem" role="status">
+							{problem}
+						</p>
+					) : null}
+					<div className="pt-sfm__deck">
+						<SfmReel
+							at={Math.min(shot, reel.length - 1)}
+							cls={cls}
+							onAdd={() => setReel([...reel, nextShot(reel)])}
+							onPick={pickShot}
+							onRemove={removeShot}
+							reel={reel}
+							seconds={seconds}
+							set={set}
+						/>
+						<SfmRender
+							name={`party-tf-${cls}-${clip?.name ?? "idle"}`}
+							stage={stage}
+						/>
+					</div>
+				</div>
 			</section>
-		</>
+		</div>
 	);
 }

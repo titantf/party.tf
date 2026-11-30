@@ -1,0 +1,359 @@
+/* The lobby: the rec room at full light, your merc in it, the mode card and
+ * the start button. Then mode select, which lies over it. */
+
+/* The lobby fills the screen edge to edge and brings its own room. */
+.pt-app[data-tool="lobby"] .pt-main {
+	padding: 0;
+}
+
+.pt-lobby {
+	--pt-target: 60vw;
+
+	position: relative;
+	min-height: 0;
+	overflow: hidden;
+}
+
+/* Shade where the panels sit: the left edge and the floor. */
+.pt-lobby::after {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	content: "";
+	background:
+		linear-gradient(90deg, rgba(20, 13, 9, 0.62), rgba(20, 13, 9, 0) 30%),
+		linear-gradient(0deg, rgba(20, 13, 9, 0.6), rgba(20, 13, 9, 0) 26%);
+}
+
+/* The merc stands on the room's floor, left of the middle. */
+.pt-lobby__merc {
+	position: absolute;
+	bottom: 3%;
+	left: 47%;
+	z-index: 2;
+	width: min(46vw, 74svh);
+	height: 76%;
+	transform: translateX(-50%);
+}
+
+.pt-lobby__merc .pt-merc {
+	inset: 0;
+}
+
+.pt-lobby__feed {
+	position: absolute;
+	top: 52px;
+	left: var(--pt-gutter);
+	z-index: 3;
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr);
+	gap: 10px;
+	width: min(330px, 26vw);
+	max-height: calc(100% - 52px - 60px);
+}
+
+.pt-lobby__feed h2 {
+	display: flex;
+	gap: 10px;
+	align-items: baseline;
+	justify-content: space-between;
+	margin: 0;
+	font-family: var(--pt-display);
+	font-size: 24px;
+	font-weight: 400;
+	line-height: 1;
+	text-transform: uppercase;
+	text-shadow: 2px 2px 0 #17100c;
+}
+
+.pt-lobby__feed h2 small {
+	font-family: var(--pt-label);
+	font-size: 15px;
+	color: var(--pt-muted);
+}
+
+.pt-lobby__feed .pt-row {
+	gap: 10px;
+	padding: 7px 12px 6px 8px;
+	border-left: 6px solid var(--pt-tool);
+}
+
+.pt-lobby__feed .pt-row__name {
+	font-size: 18px;
+}
+
+.pt-lobby__feed .pt-row__name small,
+.pt-lobby__feed .pt-row__value small {
+	font-size: 14px;
+}
+
+/* A row with no item wears its mode's colour instead. */
+.pt-lobby__dot {
+	flex: none;
+	width: 44px;
+	height: 44px;
+	background: linear-gradient(var(--pt-tool-hi), var(--pt-tool-dark));
+	border: 2px solid #000;
+	border-radius: 2px;
+}
+
+/* ---------- Mode card and start button ---------- */
+
+.pt-lobby__start {
+	position: absolute;
+	right: var(--pt-gutter);
+	bottom: 26px;
+	z-index: 3;
+	display: grid;
+	gap: 12px;
+	width: min(420px, 34vw);
+}
+
+.pt-mode {
+	display: grid;
+	grid-template-columns: 128px minmax(0, 1fr) auto;
+	gap: 14px;
+	align-items: center;
+	padding: 8px 14px 8px 8px;
+	font: inherit;
+	color: var(--pt-ink);
+	text-align: left;
+	cursor: pointer;
+	background: linear-gradient(var(--pt-paper), var(--pt-paper-low));
+	border: 0;
+	border-radius: 2px;
+	box-shadow: var(--pt-bevel), var(--pt-drop);
+	transition: transform 120ms;
+}
+
+.pt-mode:hover {
+	transform: translateY(-3px);
+}
+
+.pt-mode .pt-art {
+	aspect-ratio: 4 / 3;
+}
+
+.pt-mode > span {
+	display: grid;
+	gap: 4px;
+	min-width: 0;
+}
+
+.pt-mode small,
+.pt-mode em {
+	font-family: var(--pt-label);
+	font-size: 16px;
+	font-style: normal;
+	line-height: 1;
+	color: var(--pt-ink-soft);
+	text-transform: uppercase;
+}
+
+.pt-mode b {
+	font-family: var(--pt-display);
+	font-size: 30px;
+	font-weight: 400;
+	line-height: 0.95;
+	text-transform: uppercase;
+}
+
+.pt-mode > i {
+	padding: 6px 10px 4px;
+	font-family: var(--pt-display);
+	font-size: 15px;
+	font-style: normal;
+	line-height: 1;
+	color: var(--pt-on-tool);
+	text-transform: uppercase;
+	background: var(--pt-tool);
+	border-radius: 2px;
+}
+
+.pt-lobby__start .pt-btn--xl {
+	padding: 16px 18px 13px;
+	font-size: 40px;
+	text-shadow: 2px 3px 0 rgba(0, 0, 0, 0.25);
+}
+
+.pt-lobby__legal {
+	position: absolute;
+	bottom: 10px;
+	left: var(--pt-gutter);
+	z-index: 3;
+	margin: 0;
+	font-size: 11px;
+	color: #a89d8a;
+}
+
+/* ---------- Mode select: four tiles over the lobby ---------- */
+
+.pt-modes {
+	position: fixed;
+	inset: 0;
+	z-index: 20;
+	display: grid;
+	place-items: center;
+	animation: pt-view-in 160ms backwards;
+}
+
+.pt-modes__veil {
+	position: absolute;
+	inset: 0;
+	cursor: default;
+	background: rgba(12, 9, 7, 0.86);
+	border: 0;
+}
+
+.pt-modes__sheet {
+	position: relative;
+	display: grid;
+	gap: 22px;
+	width: min(1180px, calc(100% - var(--pt-gutter) * 2));
+	max-height: 100%;
+	overflow-y: auto;
+}
+
+.pt-modes__sheet h2 {
+	margin: 0;
+	font-family: var(--pt-display);
+	font-size: clamp(34px, 4.2vw, 56px);
+	font-weight: 400;
+	line-height: 0.9;
+	text-transform: uppercase;
+	text-shadow: 3px 4px 0 #17100c;
+}
+
+.pt-modes__row {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 18px;
+	padding: 12px 6px 16px;
+}
+
+.pt-modes__tile {
+	display: grid;
+	gap: 8px;
+	align-content: start;
+	padding: 10px 10px 14px;
+	font: inherit;
+	color: var(--pt-ink);
+	text-align: left;
+	cursor: pointer;
+	background: linear-gradient(var(--pt-paper), var(--pt-paper-low));
+	border: 0;
+	border-top: 10px solid var(--pt-tool);
+	border-radius: 2px;
+	box-shadow: 0 7px 0 rgba(0, 0, 0, 0.55);
+	transition: transform 140ms;
+}
+
+.pt-modes__tile:hover,
+.pt-modes__tile:focus-visible {
+	transform: translateY(-10px);
+}
+
+.pt-modes__tile[aria-pressed="true"] {
+	outline: 5px solid var(--pt-tool-hi);
+	outline-offset: 4px;
+}
+
+.pt-modes__tile .pt-art {
+	aspect-ratio: 5 / 6;
+}
+
+.pt-modes__tile b {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	margin-top: 4px;
+	font-family: var(--pt-display);
+	font-size: clamp(22px, 2.3vw, 32px);
+	font-weight: 400;
+	line-height: 1;
+	text-transform: uppercase;
+}
+
+.pt-modes__tile small {
+	font-family: var(--pt-label);
+	font-size: 18px;
+	line-height: 1;
+	color: var(--pt-ink-soft);
+	text-transform: uppercase;
+}
+
+/* ---------- Narrow screens: merc on top, start under it, then the feed ---------- */
+
+@media (max-width: 1100px) {
+	.pt-lobby {
+		--pt-target: 50vw;
+
+		display: grid;
+		grid-template-rows: minmax(300px, 52svh) auto auto auto;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 16px;
+		min-height: 100%;
+		padding: 0 var(--pt-gutter) 14px;
+	}
+
+	.pt-lobby__feed {
+		order: 1;
+	}
+
+	.pt-lobby__legal {
+		order: 2;
+	}
+
+	.pt-lobby > .pt-room {
+		height: 62svh;
+	}
+
+	.pt-lobby::after {
+		background: linear-gradient(
+			rgba(20, 13, 9, 0) 34svh,
+			var(--pt-wall-deep) 62svh
+		);
+	}
+
+	.pt-lobby__merc,
+	.pt-lobby__feed,
+	.pt-lobby__start,
+	.pt-lobby__legal {
+		position: relative;
+		inset: auto;
+		width: auto;
+		max-height: none;
+		transform: none;
+	}
+
+	.pt-lobby__merc {
+		height: auto;
+	}
+
+	.pt-lobby__feed .pt-rows {
+		overflow: visible;
+	}
+
+	.pt-modes__row {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 12px;
+	}
+
+	.pt-modes__tile .pt-art {
+		aspect-ratio: 16 / 9;
+	}
+}
+
+@media (max-width: 760px) {
+	.pt-mode {
+		grid-template-columns: 96px minmax(0, 1fr) auto;
+	}
+
+	.pt-mode b {
+		font-size: 24px;
+	}
+
+	.pt-lobby__start .pt-btn--xl {
+		font-size: 30px;
+	}
+}

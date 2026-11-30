@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
 	description:
-		"TF2 community tools in one room: Loadouts, Easy SFM, a HUD builder and a trading board.",
+		"TF2 community tools in one room: Loadouts, Easy SFM, a HUD builder and The Outpost for trades.",
 	title: "party.tf",
 };
 

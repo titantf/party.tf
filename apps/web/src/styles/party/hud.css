@@ -13,14 +13,33 @@
 .pt-hud {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) 340px;
-	gap: 22px;
-	align-items: start;
+	gap: 16px;
+	min-height: 0;
 }
 
+/* Screens and ratios, the frame as large as fits, the elements under it. */
 .pt-hud__table {
 	display: grid;
-	gap: 14px;
+	grid-template-rows: auto minmax(0, 1fr) auto;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 12px;
 	min-width: 0;
+	min-height: 0;
+}
+
+/* The space the frame may take. The frame is as wide as fits both ways,
+ * whatever its ratio. */
+.pt-hud__fit {
+	--pt-fit-h: 100cqh;
+
+	display: grid;
+	place-items: center;
+	min-height: 0;
+	container-type: size;
+}
+
+.pt-hud__fit .pt-hud-board {
+	width: min(100cqw - 44px, (var(--pt-fit-h) - 44px) * var(--hud-ratio));
 }
 
 /* The blueprint the frame is taped to. */

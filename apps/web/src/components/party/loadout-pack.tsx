@@ -102,16 +102,12 @@ function Styles({
 }
 
 /** What the backpack says while it has nothing to show. */
-const EMPTY: Readonly<
-	Record<CatalogState["state"], { note: string; title: string }>
-> = {
+const EMPTY: Readonly<Record<CatalogState["state"], { title: string }>> = {
 	failed: {
-		note: "The item list did not load. Reload the page to try again.",
 		title: "The locker is stuck",
 	},
-	loading: { note: "", title: "Opening the locker" },
+	loading: { title: "Opening the locker" },
 	ready: {
-		note: "Try fewer words. The search looks at item names only.",
 		title: "Nothing by that name",
 	},
 };
@@ -141,6 +137,7 @@ export function LoadoutPack({
 	const found = searchPool(pool, search);
 	const worn = pick ? catalog.catalog?.items[String(pick.defindex)] : undefined;
 	const cosmetic = !isWeaponSlot(slot);
+	const styled = Object.keys(worn?.st ?? {}).length > 0;
 
 	return (
 		<div className="pt-lo__pack pt-panel">
@@ -159,7 +156,7 @@ export function LoadoutPack({
 						setSearch(event.target.value);
 						setShown(PAGE);
 					}}
-					placeholder="Search by name, like Team Captain"
+					placeholder="Search"
 					type="search"
 					value={search}
 				/>
@@ -174,7 +171,7 @@ export function LoadoutPack({
 				) : null}
 			</div>
 
-			{pick && worn ? (
+			{pick && worn && (cosmetic || styled) ? (
 				<div className="pt-lo__options">
 					{cosmetic ? (
 						<Paints
@@ -191,7 +188,7 @@ export function LoadoutPack({
 			) : null}
 
 			{catalog.state === "ready" && found.length > 0 ? (
-				<div className="pt-lo__grid">
+				<div className="pt-lo__grid pt-scroll">
 					{found.slice(0, shown).map(({ defindex, entry }) => {
 						const on = pick?.defindex === defindex;
 						return (
@@ -207,22 +204,21 @@ export function LoadoutPack({
 							</button>
 						);
 					})}
+					{found.length > shown ? (
+						<button
+							className="pt-btn pt-btn--row pt-lo__more"
+							onClick={() => setShown(shown + PAGE)}
+							type="button"
+						>
+							Show {Math.min(PAGE, found.length - shown)} more
+						</button>
+					) : null}
 				</div>
 			) : (
 				<p className="pt-empty">
 					<strong>{EMPTY[catalog.state].title}</strong>
-					<small>{EMPTY[catalog.state].note}</small>
 				</p>
 			)}
-			{found.length > shown ? (
-				<button
-					className="pt-btn pt-btn--row pt-lo__more"
-					onClick={() => setShown(shown + PAGE)}
-					type="button"
-				>
-					Show {Math.min(PAGE, found.length - shown)} more
-				</button>
-			) : null}
 		</div>
 	);
 }

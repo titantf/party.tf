@@ -3,13 +3,15 @@
  *
  * The world is TF2's, the same one renown.tf uses: its fonts, tan plates,
  * hard shadows, team colours and painted scenes. party.tf's own
- * layer is the rec room behind respawn: daylight, a string of bunting, and
- * four stations in one room. Each tool is a station and owns one team colour.
+ * layer is the rec room behind respawn: a string of bunting and four
+ * stations in one room. It is built like a game's menu: a lobby where you
+ * pick a mode, and screens as tall as the window that never scroll. Each
+ * tool is a mode, a station of the room, and owns one team colour.
  *
  *   Loadouts      the lockers          RED
  *   Easy SFM      the film set         YLW
  *   HUD builder   the drafting table   BLU
- *   Trading       the notice board     GRN
+ *   The Outpost   the notice board     GRN
  *
  * Rules:
  *   - Shadows are hard offsets. No blur glows, no glass, no backdrop blur.
@@ -18,11 +20,14 @@
  *     button of the screen. It is never decoration, and never a colour per card.
  *   - TF2 Build never below 14px. Sentences are Verdana, sentence case.
  *   - No monospace anywhere.
+ *   - The page never scrolls. A panel that holds more than fits scrolls
+ *     inside itself.
+ *   - No text that only explains the screen. A label, a name, a number.
  *
- * Files: tokens.css (this), frame.css and page.css (bar, scene, tabs, wire,
- * page), parts.css, items.css and cards.css (shared parts), then the screens: home,
- * loadouts, sfm and sfm-screen, hud and hud-panel, trading. Each stays under
- * 500 lines.
+ * Files: tokens.css (this), frame.css (bar, backdrop, screen), parts.css,
+ * items.css and cards.css (shared parts), then the screens: lobby, loadouts,
+ * sfm, sfm-screen and sfm-clips, hud and hud-panel, outpost. Each stays
+ * under 500 lines.
  * ========================================================================== */
 
 @font-face {
@@ -104,6 +109,8 @@
 		rgba(255, 255, 255, 0.035) 0 3px,
 		transparent 3px 9px
 	);
+	/* The rec room painting, shared by the backdrop and every crop of it. */
+	--pt-painting: url("/assets/art/rec-room-4096.webp");
 	--pt-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 -.16'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -128,7 +135,7 @@
 	--pt-on-tool: #f2f6f8;
 }
 
-[data-tool="trading"] {
+[data-tool="outpost"] {
 	--pt-tool: var(--pt-grn);
 	--pt-tool-hi: var(--pt-grn-hi);
 	--pt-tool-dark: var(--pt-grn-dark);
@@ -169,11 +176,15 @@ a {
 	clip-path: inset(50%);
 }
 
-/* ---------- The app: a dark timber wall, lamp-lit from the top. No ruled lines. ---------- */
+/* ---------- The app: one bar, one screen as tall as the window ---------- */
 
 .pt-app {
-	min-height: 100svh;
-	overflow-x: clip;
+	position: relative;
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr);
+	grid-template-columns: minmax(0, 1fr);
+	height: 100svh;
+	overflow: hidden;
 	font-family: var(--pt-text);
 	font-size: 15px;
 	line-height: 1.55;
@@ -214,113 +225,6 @@ a {
 	border: 0;
 }
 
-/* ---------- Type ---------- */
-
-.pt-eyebrow {
-	margin: 0;
-	font-family: var(--pt-display);
-	font-size: 16px;
-	line-height: 1.1;
-	color: var(--pt-orange);
-	text-transform: uppercase;
-}
-
-.pt-h2 {
-	margin: 0;
-	font-family: var(--pt-display);
-	font-size: 30px;
-	font-weight: 400;
-	line-height: 0.95;
-	text-transform: uppercase;
-}
-
-.pt-lede {
-	max-width: 680px;
-	margin: 0;
-	font-size: 15px;
-	line-height: 1.55;
-	color: #e3d9c2;
-}
-
-/* Section heading with a rule, as on TF2's own news and store pages. */
-.pt-rule {
-	display: flex;
-	gap: 14px;
-	align-items: center;
-	margin: 0 0 16px;
-	font-family: var(--pt-display);
-	font-size: 26px;
-	font-weight: 400;
-	line-height: 1;
-	color: var(--pt-cream);
-	text-transform: uppercase;
-}
-
-.pt-rule::after {
-	flex: 1;
-	height: 2px;
-	content: "";
-	background: var(--pt-line);
-}
-
-.pt-rule small {
-	order: 2;
-	font-family: var(--pt-label);
-	font-size: 17px;
-	color: var(--pt-muted);
-	white-space: nowrap;
-}
-
-.pt-rule a {
-	order: 3;
-	font-family: var(--pt-label);
-	font-size: 17px;
-	color: var(--pt-cream);
-	white-space: nowrap;
-	text-decoration: none;
-}
-
-.pt-rule a:hover {
-	color: var(--pt-tool-hi);
-}
-
-/* The line under the scene on every tool: what it is for, and one number. */
-.pt-brief {
-	display: flex;
-	gap: 24px 40px;
-	align-items: center;
-	justify-content: space-between;
-}
-
-.pt-callout {
-	display: grid;
-	flex: none;
-	gap: 3px;
-	min-width: 220px;
-	padding: 12px 18px 10px;
-	color: var(--pt-ink);
-	background: linear-gradient(var(--pt-paper), var(--pt-paper-low));
-	border-radius: 2px;
-	box-shadow: var(--pt-drop);
-	transform: rotate(1.2deg);
-}
-
-.pt-callout span {
-	font-family: var(--pt-label);
-	font-size: 16px;
-	line-height: 1;
-	color: var(--pt-ink-soft);
-	text-transform: uppercase;
-}
-
-.pt-callout strong {
-	font-family: var(--pt-display);
-	font-size: 28px;
-	font-weight: 400;
-	line-height: 1;
-	text-transform: uppercase;
-}
-
 /* ---------- Motion off ---------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -336,23 +240,5 @@ a {
 @media (max-width: 760px) {
 	.pt-app {
 		font-size: 14px;
-	}
-
-	.pt-brief {
-		flex-direction: column;
-		align-items: flex-start;
-	}
-
-	.pt-callout {
-		min-width: 0;
-	}
-
-	.pt-rule {
-		gap: 10px;
-		font-size: 22px;
-	}
-
-	.pt-rule small {
-		font-size: 15px;
 	}
 }
