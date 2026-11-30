@@ -1,7 +1,7 @@
 "use client";
 
-// The lobby: your merc standing in the rec room, the mode you picked, and
-// one button to start it. Left and right change the mode, Enter starts it.
+// The lobby: your merc standing in the rec room, what it is wearing, the
+// mode you picked, and one button to start it. Left and right change the mode, Enter starts it.
 // The room behind (the frame's) turns to the mode's station as you pick.
 
 import type { Route } from "next";
@@ -13,6 +13,7 @@ import { classTitle } from "./classes";
 import { mercSpec } from "./loadout-kit";
 import { type LoadoutLink, recallLoadout, writeLoadout } from "./loadout-link";
 import { LobbyFeed } from "./lobby-feed";
+import { LobbyLocker } from "./lobby-locker";
 import { useMenu } from "./menu";
 import { MercBooth } from "./merc-booth";
 import { ModeSelect } from "./mode-select";
@@ -117,6 +118,14 @@ export function LobbyView() {
 					{tool.go}
 				</Link>
 			</div>
+
+			<LobbyLocker
+				catalog={catalog.catalog}
+				cls={cls}
+				href={startHref("loadouts", merc)}
+				kit={merc?.kit ?? null}
+				name={merc?.name ?? ""}
+			/>
 
 			<p className="pt-lobby__legal">
 				A fan project, not affiliated with Valve. Nothing here is sold.

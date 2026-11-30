@@ -50,7 +50,7 @@
 	grid-template-columns: minmax(0, 1fr);
 	gap: 10px;
 	width: min(330px, 26vw);
-	max-height: calc(100% - 52px - 60px);
+	max-height: calc(100% - 52px - 150px);
 }
 
 .pt-lobby__feed h2 {
@@ -82,6 +82,69 @@
 	background: linear-gradient(var(--pt-tool-hi), var(--pt-tool-dark));
 	border: 2px solid #000;
 	border-radius: 2px;
+}
+
+/* ---------- The locker: what your merc is wearing ---------- */
+
+.pt-locker,
+.pt-app a.pt-locker {
+	position: absolute;
+	bottom: 38px;
+	left: var(--pt-gutter);
+	z-index: 3;
+	display: flex;
+	gap: 12px;
+	align-items: center;
+	max-width: calc(100% - var(--pt-gutter) * 2);
+	padding: 8px 10px 8px 8px;
+	color: var(--pt-cream);
+	text-decoration: none;
+	background: rgba(20, 13, 9, 0.74);
+	border-radius: 2px;
+	box-shadow: var(--pt-drop);
+	transition:
+		transform 120ms,
+		background 120ms;
+}
+
+.pt-locker:hover,
+.pt-locker:focus-visible {
+	background: rgba(20, 13, 9, 0.9);
+	transform: translateY(-3px);
+}
+
+.pt-locker > img {
+	flex: none;
+	width: 50px;
+	height: 50px;
+	object-fit: contain;
+}
+
+.pt-locker__who {
+	display: grid;
+	gap: 5px;
+	min-width: 0;
+	padding-right: 6px;
+}
+
+.pt-locker__who b {
+	font-family: var(--pt-display);
+	font-size: 24px;
+	font-weight: 400;
+	line-height: 0.95;
+	text-transform: uppercase;
+}
+
+.pt-locker__who small {
+	max-width: 180px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.pt-locker__items {
+	display: flex;
+	gap: 5px;
 }
 
 /* ---------- Mode card and start button ---------- */
@@ -302,7 +365,9 @@
 	.pt-lobby__merc,
 	.pt-lobby__feed,
 	.pt-lobby__start,
-	.pt-lobby__legal {
+	.pt-lobby__legal,
+	.pt-locker,
+	.pt-app a.pt-locker {
 		position: relative;
 		inset: auto;
 		width: auto;
@@ -325,6 +390,12 @@
 
 	.pt-modes__tile .pt-art {
 		aspect-ratio: 16 / 9;
+	}
+
+	.pt-locker,
+	.pt-app a.pt-locker {
+		flex-wrap: wrap;
+		max-width: none;
 	}
 }
 
