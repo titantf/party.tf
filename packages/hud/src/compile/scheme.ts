@@ -3,6 +3,7 @@
 // Panels name scheme fonts, so a font change on a panel becomes a new scheme
 // font plus a "font" key; identical styles share one scheme font.
 
+import { ui } from "../catalogue/define";
 import { FONT_ROLES, type FontRole } from "../fonts/builtin";
 import type { FontStyle } from "../schema/layout";
 import { findBlock, findValue, isBlock, sameKey } from "../vdf/model";
@@ -14,6 +15,13 @@ import type { Overrides } from "./overrides";
 export const CLIENT_SCHEME = "resource/clientscheme.res";
 export const CHAT_SCHEME = "resource/chatscheme.res";
 export type SchemeFile = typeof CLIENT_SCHEME | typeof CHAT_SCHEME;
+
+const CHAT_FILE = ui("basechat");
+
+/** The scheme a panel file reads its fonts and colours from: chat has its own. */
+export function schemeFor(file: string): SchemeFile {
+	return file === CHAT_FILE ? CHAT_SCHEME : CLIENT_SCHEME;
+}
 
 /** Key numbers for our font files, above the ones TF2 registers itself. */
 const FIRST_FONT_FILE_KEY = 90;

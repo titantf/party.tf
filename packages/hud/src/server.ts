@@ -27,5 +27,6 @@ export {
 } from "./compile/defaults";
 export { HudCompileError } from "./compile/errors";
 export { packHud } from "./compile/package";
+export type { SchemeFontDefaults } from "./compile/scheme-defaults";
 export { openVpk, type VpkArchive } from "./vpk/vpk";
 export { readZip, writeZip, type ZipEntry } from "./zip/zip";

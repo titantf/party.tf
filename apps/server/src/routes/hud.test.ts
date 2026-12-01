@@ -58,7 +58,11 @@ describe.skipIf(!hasBase)(
 			expect(body.screens.map((screen) => screen.id)).toEqual(
 				HUD_SCREENS.map((screen) => screen.id)
 			);
-			expect(body.defaults).toMatchObject({ game: { health: { xpos: "0" } } });
+			expect(body.defaults).toMatchObject({
+				game: {
+					health: { parts: { value: { face: { family: "TF2" } } }, xpos: "0" },
+				},
+			});
 		});
 
 		test("POST /compile with JSON returns the zip of the HUD", async () => {

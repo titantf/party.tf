@@ -3,11 +3,11 @@
 // minimal and streamer switches reach elements the layout does not list).
 
 import { findScreen, HUD_SCREENS, partFile } from "../catalogue";
-import { ui } from "../catalogue/define";
 import type {
 	ElementDef,
 	PanelDef,
 	PanelRef,
+	ScreenId,
 	SettingDef,
 } from "../catalogue/types";
 import { toVdfColour } from "../schema/colour";
@@ -17,20 +17,14 @@ import type {
 	PanelStyle,
 	SettingValue,
 } from "../schema/layout";
+import { forcedBySwitch, panelShown } from "../schema/visibility";
 import { sameKey } from "../vdf/model";
 import type { PanelWriter } from "./panel-writer";
-import {
-	CHAT_SCHEME,
-	CLIENT_SCHEME,
-	type GlyphFont,
-	type SchemeBuilder,
-	type SchemeFile,
-} from "./scheme";
+import { type GlyphFont, type SchemeBuilder, schemeFor } from "./scheme";
 
 /** The font of the crosshair and hitmarker when the layout picks none. */
 const DEFAULT_GLYPH_FONT: GlyphFont = { family: "TF2 Build", size: 24 };
 const FALLBACK_TEXT_COLOUR = "TanLight";
-const CHAT_FILE = ui("basechat");
 
 export interface ElementContext {
 	layout: HudLayout;
@@ -38,10 +32,6 @@ export interface ElementContext {
 	numbers?: string;
 	scheme: SchemeBuilder;
 	writer: PanelWriter;
-}
-
-function schemeFor(file: string): SchemeFile {
-	return file === CHAT_FILE ? CHAT_SCHEME : CLIENT_SCHEME;
 }
 
 function settingText(
@@ -64,20 +54,11 @@ function settingText(
 
 class ElementApplier {
 	readonly #ctx: ElementContext;
-	readonly #minmode: boolean;
+	readonly #screen: ScreenId;
 
-	/** Minimal mode is an in-game switch, like TF2's own cl_hud_minmode. */
-	constructor(ctx: ElementContext, inGame: boolean) {
+	constructor(ctx: ElementContext, screen: ScreenId) {
 		this.#ctx = ctx;
-		this.#minmode = inGame && ctx.layout.toggles.minmode;
-	}
-
-	#hiddenBySwitch(def: PanelDef, style: PanelStyle | undefined): boolean {
-		if (style?.visible === true) {
-			return false;
-		}
-		const { streamer } = this.#ctx.layout.toggles;
-		return Boolean((this.#minmode && def.decor) || (streamer && def.personal));
+		this.#screen = screen;
 	}
 
 	/** Writes one panel (and the panels that mirror it); false when it is hidden. */
@@ -88,19 +69,20 @@ class ElementApplier {
 		forced = false
 	): boolean {
 		const [ref] = refs;
-		if (
-			!ref ||
-			(def.create && (!(style || forced) || style?.visible === false))
-		) {
+		if (!ref) {
 			return false;
 		}
 		const shadow = def.shadow
 			? { file: ref.file, panel: def.shadow }
 			: undefined;
 		const all = shadow ? [...refs, shadow] : refs;
-		if (style?.visible === false || this.#hiddenBySwitch(def, style)) {
-			for (const target of all) {
-				this.#ctx.writer.hide(target);
+		const { toggles } = this.#ctx.layout;
+		if (!panelShown(def, style, toggles, this.#screen, forced)) {
+			// A panel TF2 does not have is simply not made.
+			if (!def.create) {
+				for (const target of all) {
+					this.#ctx.writer.hide(target);
+				}
 			}
 			return false;
 		}
@@ -164,7 +146,7 @@ class ElementApplier {
 	}
 
 	element(def: ElementDef, style: ElementStyle | undefined): void {
-		const forced = def.id === "hitmarker" && this.#ctx.layout.toggles.hitmarker;
+		const forced = forcedBySwitch(this.#ctx.layout, this.#screen, def.id);
 		const refs = [{ file: def.file, panel: def.panel }, ...(def.also ?? [])];
 		if (!this.#panel(def, refs, style, forced)) {
 			return;
@@ -191,7 +173,7 @@ class ElementApplier {
 
 export function applyElements(ctx: ElementContext): void {
 	for (const screen of HUD_SCREENS) {
-		const applier = new ElementApplier(ctx, screen.id === "game");
+		const applier = new ElementApplier(ctx, screen.id);
 		const styles = ctx.layout.screens[screen.id]?.elements ?? {};
 		for (const def of screen.elements) {
 			applier.element(def, styles[def.id]);
@@ -222,13 +204,4 @@ export function restingColour(ctx: ElementContext, panel: string): string {
 		return ctx.writer.defaultValue(ref, "fgcolor") ?? FALLBACK_TEXT_COLOUR;
 	}
 	return FALLBACK_TEXT_COLOUR;
-}
-
-/** Whether the hitmarker panel is made: the switch is on or the layout styles it. */
-export function hitmarkerEnabled(layout: HudLayout): boolean {
-	const style = layout.screens.game?.elements.hitmarker;
-	if (style?.visible === false) {
-		return false;
-	}
-	return layout.toggles.hitmarker || style !== undefined;
 }

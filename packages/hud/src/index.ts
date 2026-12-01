@@ -79,3 +79,8 @@ export {
 	THEME_COLOURS,
 	type ThemeColour,
 } from "./schema/layout";
+export {
+	forcedBySwitch,
+	hitmarkerEnabled,
+	panelShown,
+} from "./schema/visibility";
