@@ -15,6 +15,7 @@
     "@openrouter/ai-sdk-provider": "^3.1.0",
     "@party.tf/auth": "workspace:*",
     "@party.tf/db": "workspace:*",
+    "@party.tf/hud": "workspace:*",
     "ai": "catalog:",
     "better-auth": "catalog:",
     "evlog": "catalog:",

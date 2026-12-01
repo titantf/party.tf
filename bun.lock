@@ -122,6 +122,7 @@
         "@openrouter/ai-sdk-provider": "^3.1.0",
         "@party.tf/auth": "workspace:*",
         "@party.tf/db": "workspace:*",
+        "@party.tf/hud": "workspace:*",
         "ai": "catalog:",
         "better-auth": "catalog:",
         "evlog": "catalog:",
@@ -213,6 +214,18 @@
         "@party.tf/config": "workspace:*",
         "typescript": "^6.0.3",
         "varlock": "catalog:",
+      },
+    },
+    "packages/hud": {
+      "name": "@party.tf/hud",
+      "version": "0.0.0",
+      "dependencies": {
+        "zod": "catalog:",
+      },
+      "devDependencies": {
+        "@party.tf/config": "workspace:*",
+        "@types/bun": "catalog:",
+        "typescript": "^6.0.3",
       },
     },
     "packages/stage": {
@@ -847,6 +860,8 @@
     "@party.tf/config": ["@party.tf/config@workspace:packages/config"],
 
     "@party.tf/db": ["@party.tf/db@workspace:packages/db"],
+
+    "@party.tf/hud": ["@party.tf/hud@workspace:packages/hud"],
 
     "@party.tf/stage": ["@party.tf/stage@workspace:packages/stage"],
 
