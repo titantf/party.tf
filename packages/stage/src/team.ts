@@ -1,9 +1,11 @@
 // TF2's two teams, RED and BLU: which skin a merc and his items wear, and
 // the colours the editor marks a merc with.
 
-export const TEAM_IDS = ["red", "blu"] as const;
+import { TF_TEAMS, type TfTeam } from "@party.tf/tf-equipped";
 
-export type TeamId = (typeof TEAM_IDS)[number];
+export const TEAM_IDS = TF_TEAMS;
+
+export type TeamId = TfTeam;
 
 /** Each team's colour as TF2's HUD paints it, "#rrggbb". */
 export const TEAM_COLORS: Readonly<Record<TeamId, string>> = {

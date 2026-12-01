@@ -8,7 +8,7 @@ import { withPwa } from "./pwa.config";
 
 const nextConfig: NextConfig = {
 	reactCompiler: true,
-	transpilePackages: ["shiki", "@party.tf/stage"],
+	transpilePackages: ["@party.tf/stage", "@party.tf/tf-equipped", "shiki"],
 	typedRoutes: true,
 };
 

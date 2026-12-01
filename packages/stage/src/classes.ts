@@ -1,18 +1,7 @@
-// The nine TF2 classes and how the stage stands each one.
+// The nine TF2 classes and how the stage stands each one. The class list
+// itself is @party.tf/tf-equipped's, shared with the Steam backpack reader.
 
-export const TF_CLASSES = [
-	"scout",
-	"soldier",
-	"pyro",
-	"demoman",
-	"heavy",
-	"engineer",
-	"medic",
-	"sniper",
-	"spy",
-] as const;
-
-export type TfClass = (typeof TF_CLASSES)[number];
+import { TF_CLASSES, type TfClass } from "@party.tf/tf-equipped";
 
 export function isTfClass(value: string): value is TfClass {
 	return (TF_CLASSES as readonly string[]).includes(value);

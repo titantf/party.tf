@@ -11,6 +11,7 @@
     "test": "bun test"
   },
   "dependencies": {
+    "@party.tf/tf-equipped": "workspace:*",
     "three": "0.181",
     "zod": "catalog:"
   },

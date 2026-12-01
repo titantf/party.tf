@@ -7,7 +7,9 @@
 //   await stage.setMerc({ cls: "soldier", items: ["player/items/soldier/soldier_hat"] });
 //   stage.dispose();
 
-import { CLASS_HEIGHTS, CLASS_YAW, STAGE_YAW, type TfClass } from "./classes";
+import type { TfClass } from "@party.tf/tf-equipped";
+
+import { CLASS_HEIGHTS, CLASS_YAW, STAGE_YAW } from "./classes";
 import type { StageItem } from "./dress";
 import type { LightId } from "./lighting";
 import { type BuiltMerc, buildMerc, type MercPose } from "./merc-build";

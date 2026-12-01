@@ -6,10 +6,11 @@
 // The loadouts service stores these documents and validates them with
 // sceneSchema.
 
+import { TF_CLASSES } from "@party.tf/tf-equipped";
 import { z } from "zod";
-
 import { CAMERA_PRESETS } from "./camera";
-import { HELD_ORDER, TF_CLASSES } from "./classes";
+
+import { HELD_ORDER } from "./classes";
 import { LIGHT_IDS } from "./lighting";
 import { LOOK_IDS } from "./look";
 import { TEAM_IDS } from "./team";

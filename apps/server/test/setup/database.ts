@@ -1,17 +1,25 @@
-// Test preload: a real MongoDB for the route tests. Reuses a mongod already
-// listening on the test port, otherwise starts the local one on its own data
-// folder, and stops it again when the run ends. Each run gets a fresh
-// database that is dropped at the end; every test starts with empty
-// collections and no test user.
+// Test preload: a real MongoDB for every route test (creations and trading).
+// Reuses a mongod already listening on the test port, otherwise starts the
+// local one on its own data folder, and stops it again when the run ends.
+// Each run gets a fresh database that is dropped at the end; every test
+// starts with empty collections, no test user and no test moderators. The
+// trading board's listings and classifieds are cleared per file instead
+// (test/trading/setup/database.ts).
 
 import { afterAll, afterEach, beforeAll, beforeEach } from "bun:test";
 import { mkdir } from "node:fs/promises";
 import { closeDb, createDb, type Database } from "@party.tf/db";
 import { User } from "@party.tf/db/models/auth.model";
 import { Creation, CreationSave } from "@party.tf/db/models/creation.model";
+import { Classified } from "@party.tf/db/models/trading/classified.model";
+import { InventorySnapshot } from "@party.tf/db/models/trading/inventory.model";
+import { Listing } from "@party.tf/db/models/trading/listing.model";
+import { Post } from "@party.tf/db/models/trading/post.model";
+import { Report } from "@party.tf/db/models/trading/report.model";
 import { type Subprocess, spawn } from "bun";
 
 import { clearTestUser } from "../../src/security/guards";
+import { setTestModerators } from "../../src/security/moderator";
 
 const PORT = Number(process.env.MONGO_TEST_PORT ?? 27_991);
 const DATA_DIR =
@@ -73,8 +81,20 @@ async function connectOrStart(): Promise<Database> {
 
 beforeAll(async () => {
 	database = await connectOrStart();
-	// Unique indexes (slug, one save per user) must exist before the tests rely on them.
-	await Promise.all([User.init(), Creation.init(), CreationSave.init()]);
+	// Unique and TTL indexes (slug, one save per user, snapshot expiry) must
+	// exist before the tests rely on them.
+	await Promise.all(
+		[
+			User,
+			Creation,
+			CreationSave,
+			Post,
+			Listing,
+			Classified,
+			Report,
+			InventorySnapshot,
+		].map((model) => model.createIndexes())
+	);
 }, STARTUP_TIMEOUT_MS + 10_000);
 
 beforeEach(async () => {
@@ -82,11 +102,15 @@ beforeEach(async () => {
 		User.deleteMany({}),
 		Creation.deleteMany({}),
 		CreationSave.deleteMany({}),
+		Post.deleteMany({}),
+		Report.deleteMany({}),
+		InventorySnapshot.deleteMany({}),
 	]);
 });
 
 afterEach(() => {
 	clearTestUser();
+	setTestModerators(null);
 });
 
 afterAll(async () => {

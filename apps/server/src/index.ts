@@ -1,5 +1,6 @@
 import { devToolsMiddleware } from "@ai-sdk/devtools";
 import { createOpenRouter } from "@openrouter/ai-sdk-provider";
+import { EQUIPPED_API_PATH } from "@party.tf/tf-equipped";
 import {
 	convertToModelMessages,
 	createUIMessageStreamResponse,
@@ -23,6 +24,7 @@ import { createFileCatalog } from "./catalog/item-catalog";
 import { ENV } from "./env.server";
 import { createHudRoutes } from "./routes/hud";
 import { auth } from "./services";
+import { createEquippedApi } from "./tf-equipped";
 import { createTradingDeps } from "./trading/context";
 import { tradingRoutes } from "./trading/routes";
 
@@ -68,6 +70,7 @@ app.route(
 	"/api/trading",
 	tradingRoutes(await createTradingDeps(ENV.TF_ASSETS_DIR))
 );
+app.route(EQUIPPED_API_PATH, createEquippedApi({ key: ENV.STEAM_API_KEY }));
 
 const nativeAppUrl = "party.tf://";
 const allowedNativeProtocols = new Set([

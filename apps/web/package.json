@@ -13,6 +13,7 @@
     "@ai-sdk/react": "catalog:",
     "@party.tf/api-client": "workspace:*",
     "@party.tf/stage": "workspace:*",
+    "@party.tf/tf-equipped": "workspace:*",
     "@party.tf/ui": "workspace:*",
     "@polar-sh/better-auth": "catalog:",
     "@polar-sh/sdk": "catalog:",

@@ -3,6 +3,12 @@
 // it on demand (kit.ts), so it stays out of a page's main bundle.
 // biome-ignore-all lint/performance/noBarrelFile: the package's one public entry (package.json "exports"), so pages import the stage's API from "@party.tf/stage" and never its internal files
 
+// The class list and the item pick are the Steam reader's, one shape for both.
+export {
+	type ItemPick,
+	TF_CLASSES,
+	type TfClass,
+} from "@party.tf/tf-equipped";
 export {
 	assetBase,
 	catalogUrl,
@@ -31,7 +37,6 @@ export {
 	catalogItem,
 	entryFor,
 	fetchCatalog,
-	type ItemPick,
 	type Outfit,
 	outfitFor,
 } from "./catalog";
@@ -42,8 +47,6 @@ export {
 	type HeldSlot,
 	isTfClass,
 	STAGE_YAW,
-	TF_CLASSES,
-	type TfClass,
 } from "./classes";
 export {
 	CLIP_CATEGORIES,

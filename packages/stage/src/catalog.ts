@@ -2,6 +2,8 @@
 // the step from picked items, by definition index, to what the stage puts
 // on. Optional: the stage itself only needs model paths.
 
+import type { ItemPick } from "@party.tf/tf-equipped";
+
 import { catalogUrl, fetchJsonOnce } from "./assets";
 import { HELD_ORDER } from "./classes";
 import type { StageItem } from "./dress";
@@ -36,13 +38,6 @@ export interface ClassCatalog {
 
 export function fetchCatalog(base: string, cls: string): Promise<ClassCatalog> {
 	return fetchJsonOnce<ClassCatalog>(catalogUrl(base, cls));
-}
-
-/** One picked item: what a loadout stores. */
-export interface ItemPick {
-	defindex: number;
-	paint?: number;
-	style?: number;
 }
 
 /** The catalog entry of a definition index. */

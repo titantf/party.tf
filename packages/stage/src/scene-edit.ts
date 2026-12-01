@@ -5,7 +5,9 @@
 // own state and hand it to the stage. Each answers a new, valid document
 // (every default filled in); the one given is left as it was.
 
-import type { HeldSlot, TfClass } from "./classes";
+import type { TfClass } from "@party.tf/tf-equipped";
+
+import type { HeldSlot } from "./classes";
 import {
 	type LoadoutItem,
 	MAX_SCENE_MERCS,

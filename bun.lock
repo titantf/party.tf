@@ -124,6 +124,7 @@
         "@party.tf/auth": "workspace:*",
         "@party.tf/db": "workspace:*",
         "@party.tf/hud": "workspace:*",
+        "@party.tf/tf-equipped": "workspace:*",
         "ai": "catalog:",
         "better-auth": "catalog:",
         "evlog": "catalog:",
@@ -157,6 +158,7 @@
         "@ai-sdk/react": "catalog:",
         "@party.tf/api-client": "workspace:*",
         "@party.tf/stage": "workspace:*",
+        "@party.tf/tf-equipped": "workspace:*",
         "@party.tf/ui": "workspace:*",
         "@polar-sh/better-auth": "catalog:",
         "@polar-sh/sdk": "catalog:",
@@ -246,12 +248,25 @@
       "name": "@party.tf/stage",
       "version": "0.0.0",
       "dependencies": {
+        "@party.tf/tf-equipped": "workspace:*",
         "three": "0.181",
         "zod": "catalog:",
       },
       "devDependencies": {
         "@party.tf/config": "workspace:*",
         "@types/three": "0.181",
+        "typescript": "^6.0.3",
+      },
+    },
+    "packages/tf-equipped": {
+      "name": "@party.tf/tf-equipped",
+      "version": "0.0.0",
+      "dependencies": {
+        "zod": "catalog:",
+      },
+      "devDependencies": {
+        "@party.tf/config": "workspace:*",
+        "@types/bun": "catalog:",
         "typescript": "^6.0.3",
       },
     },
@@ -880,6 +895,8 @@
     "@party.tf/hud": ["@party.tf/hud@workspace:packages/hud"],
 
     "@party.tf/stage": ["@party.tf/stage@workspace:packages/stage"],
+
+    "@party.tf/tf-equipped": ["@party.tf/tf-equipped@workspace:packages/tf-equipped"],
 
     "@party.tf/ui": ["@party.tf/ui@workspace:packages/ui"],
 

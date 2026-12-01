@@ -18,6 +18,7 @@
     "@party.tf/auth": "workspace:*",
     "@party.tf/db": "workspace:*",
     "@party.tf/hud": "workspace:*",
+    "@party.tf/tf-equipped": "workspace:*",
     "ai": "catalog:",
     "better-auth": "catalog:",
     "evlog": "catalog:",
