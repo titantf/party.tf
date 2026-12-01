@@ -50,7 +50,7 @@ import {
 } from "react";
 import { Streamdown } from "streamdown";
 
-import { ENV } from "../../env";
+import { ENV } from "@/env";
 
 export default function AIPage() {
 	const [input, setInput] = useState("");

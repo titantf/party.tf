@@ -1,0 +1,250 @@
+/* HUD builder, part two: the element list, the inspector, the gallery, and narrow-screen rules. */
+
+/* ---------- Under the frame: the element list ---------- */
+
+.pt-hud__layers {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 14px;
+	align-items: center;
+}
+
+.pt-hud__layers .pt-picks {
+	flex: 1;
+}
+
+.pt-hud__layers .pt-picks button {
+	padding: 7px 11px 5px;
+	font-size: 15px;
+}
+
+/* ---------- The inspector ---------- */
+
+.pt-hud__inspect {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 20px;
+}
+
+.pt-hud__now {
+	display: grid;
+	gap: 5px;
+	padding-bottom: 14px;
+	border-bottom: 2px solid var(--pt-line);
+}
+
+.pt-hud__now b {
+	font-family: var(--pt-display);
+	font-size: 30px;
+	font-weight: 400;
+	line-height: 1;
+	color: var(--pt-blu-hi);
+	text-transform: uppercase;
+}
+
+.pt-hud__pos {
+	display: flex;
+	gap: 16px;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.pt-hud__pos dl {
+	display: flex;
+	gap: 22px;
+	margin: 0;
+}
+
+.pt-hud__pos dt {
+	font-family: var(--pt-label);
+	font-size: 16px;
+	line-height: 1;
+	color: var(--pt-muted);
+}
+
+.pt-hud__pos dd {
+	margin: 4px 0 0;
+	font-family: var(--pt-display);
+	font-size: 30px;
+	line-height: 1;
+}
+
+.pt-hud__nudge {
+	display: grid;
+	grid-template-areas:
+		". u ."
+		"l . r"
+		". d .";
+	grid-template-columns: repeat(3, 30px);
+	gap: 2px;
+}
+
+.pt-hud__nudge button {
+	display: grid;
+	place-items: center;
+	width: 30px;
+	height: 30px;
+	padding: 0;
+	color: var(--pt-ink);
+	cursor: pointer;
+	background: var(--pt-fill-plate);
+	border: 0;
+	border-radius: 2px;
+	box-shadow:
+		var(--pt-bevel),
+		0 2px 0 rgba(0, 0, 0, 0.5);
+}
+
+.pt-hud__nudge button:active {
+	transform: translateY(2px);
+}
+
+.pt-hud__nudge svg {
+	width: 16px;
+	height: 16px;
+	fill: currentColor;
+}
+
+.pt-hud__nudge button:nth-child(1) {
+	grid-area: u;
+}
+
+.pt-hud__nudge button:nth-child(1) svg {
+	transform: rotate(-90deg);
+}
+
+.pt-hud__nudge button:nth-child(2) {
+	grid-area: l;
+}
+
+.pt-hud__nudge button:nth-child(2) svg {
+	transform: rotate(180deg);
+}
+
+.pt-hud__nudge button:nth-child(3) {
+	grid-area: r;
+}
+
+.pt-hud__nudge button:nth-child(4) {
+	grid-area: d;
+}
+
+.pt-hud__nudge button:nth-child(4) svg {
+	transform: rotate(90deg);
+}
+
+.pt-hud__fonts {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 6px;
+}
+
+.pt-hud__fonts button {
+	display: grid;
+	gap: 4px;
+	justify-items: start;
+	padding: 8px 10px 7px;
+	font-size: 13px;
+	line-height: 1;
+	color: var(--pt-ink);
+	text-align: left;
+	cursor: pointer;
+	background: var(--pt-fill-plate);
+	border: 0;
+	border-radius: 2px;
+	box-shadow:
+		var(--pt-bevel),
+		0 3px 0 rgba(0, 0, 0, 0.5);
+}
+
+.pt-hud__fonts button b {
+	font-size: 26px;
+	font-weight: 400;
+}
+
+.pt-hud__fonts button.is-on {
+	color: var(--pt-on-tool);
+	background: var(--pt-fill-tool);
+}
+
+.pt-app .pt-hud__fonts .pt-hud__upload {
+	display: flex;
+	grid-column: 1 / -1;
+	gap: 8px;
+	align-items: center;
+	justify-content: center;
+	padding: 10px;
+	font-family: var(--pt-display);
+	font-size: 16px;
+	color: var(--pt-cream);
+	text-transform: uppercase;
+	background: none;
+	border: 2px dashed rgba(235, 226, 202, 0.35);
+	box-shadow: none;
+}
+
+.pt-hud__upload:hover {
+	border-color: var(--pt-blu-hi);
+}
+
+.pt-hud__upload svg {
+	width: 16px;
+	height: 16px;
+	fill: currentColor;
+}
+
+.pt-hud__inks {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.pt-hud__inks button {
+	width: 34px;
+	height: 34px;
+	padding: 0;
+	cursor: pointer;
+	border: 2px solid var(--pt-panel-deep);
+	border-radius: 2px;
+	box-shadow: 0 3px 0 rgba(0, 0, 0, 0.5);
+}
+
+.pt-hud__inks button.is-on {
+	outline: 3px solid var(--pt-cream);
+	outline-offset: 2px;
+}
+
+/* Three health states on one row in the narrow panel. */
+.pt-hud__health {
+	display: grid;
+	grid-template-columns: repeat(3, auto);
+}
+
+.pt-picks.pt-hud__health button {
+	justify-content: center;
+	padding-inline: 10px;
+}
+
+.pt-hud__toggles {
+	display: grid;
+	gap: 11px;
+	padding-top: 16px;
+	border-top: 2px solid var(--pt-line);
+}
+
+.pt-hud__export {
+	width: 100%;
+	padding: 13px 18px 11px;
+	font-size: 30px;
+}
+
+@media (max-width: 760px) {
+	.pt-hud__layers .pt-picks {
+		flex: 1 1 100%;
+		order: 2;
+	}
+
+	.pt-hud__layers .pt-switch {
+		margin-left: auto;
+	}
+}

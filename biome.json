@@ -104,6 +104,26 @@
       "javascript": {
         "globals": ["Bun"]
       }
+    },
+    {
+      "includes": ["apps/web/src/components/party/**"],
+      "linter": {
+        "rules": {
+          "performance": {
+            "noJsxPropsBind": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["apps/web/src/styles/party/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noDescendingSpecificity": "off"
+          }
+        }
+      }
     }
   ]
 }
