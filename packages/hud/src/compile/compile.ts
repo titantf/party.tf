@@ -8,6 +8,7 @@ import { HUDLAYOUT } from "../catalogue/define";
 import { relativeTo } from "../paths";
 import { toVdfColour } from "../schema/colour";
 import type { HudLayout, ThemeColour } from "../schema/layout";
+import { hitmarkerEnabled } from "../schema/visibility";
 import { block } from "../vdf/model";
 import { writeVdf } from "../vdf/write";
 import {
@@ -18,12 +19,7 @@ import {
 	PARTY_ANIMATIONS,
 } from "./animations";
 import { BaseView } from "./base-view";
-import {
-	applyElements,
-	type ElementContext,
-	hitmarkerEnabled,
-	restingColour,
-} from "./elements";
+import { applyElements, type ElementContext, restingColour } from "./elements";
 import { loadFonts } from "./fonts";
 import { infoFile, readmeFile } from "./info";
 import { Overrides } from "./overrides";

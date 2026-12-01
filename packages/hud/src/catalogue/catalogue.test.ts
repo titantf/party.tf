@@ -97,9 +97,17 @@ describe.skipIf(!hasHudBase)(
 				ypos: "r120",
 			});
 			expect(defaults.game.health?.parts.value).toMatchObject({
+				colour: "117 107 94 255",
+				face: { family: "TF2", tall: 16, weight: 500 },
 				font: "HudClassHealth",
 				xpos: "76",
 			});
+			// Chat panels read their fonts from chatscheme.res, not clientscheme.res.
+			expect(defaults.game.chat?.parts.history?.face).toMatchObject({
+				family: "Verdana",
+				tall: 12,
+			});
+			expect(defaults.game.crosshair?.colour).toBe("242 242 242 255");
 			expect(defaults.game.crosshair).toMatchObject({
 				xpos: "c-25",
 				ypos: "c-25",
