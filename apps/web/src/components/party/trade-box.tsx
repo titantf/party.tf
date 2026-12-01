@@ -1,10 +1,12 @@
 // One trade, laid out the way TF2 Outpost did it: who and when on a bar,
-// what they have on the left, an arrow, what they want on the right, and
-// their notes under it. It reads left to right, as a trade does.
+// then one row that reads left to right: the items they have, the arrow,
+// the items they want. Their notes sit under it. When the row is too long,
+// the arrow and the wanted items move to the next line together.
 
 import type { Trade } from "./example-data";
 import { Glyph, type Item, ItemTile, Pick, Who } from "./parts";
 
+/** One side of the trade: its items in a row, named for screen readers. */
 function Side({
 	items,
 	name,
@@ -18,14 +20,12 @@ function Side({
 	or?: string;
 }) {
 	return (
-		<div className="pt-trade__side">
-			<b>{name}</b>
-			<div className="pt-trade__items">
-				{items.map((item) => (
-					<ItemTile item={item} key={item.icon} onPick={onItem} size={64} />
-				))}
-				{or ? <span className="pt-trade__or">{or}</span> : null}
-			</div>
+		// biome-ignore lint/a11y/useSemanticElements: a fieldset is for form fields
+		<div aria-label={name} className="pt-trade__items" role="group">
+			{items.map((item) => (
+				<ItemTile item={item} key={item.icon} onPick={onItem} size={64} />
+			))}
+			{or ? <span className="pt-trade__or">{or}</span> : null}
 		</div>
 	);
 }
@@ -51,17 +51,16 @@ export function TradeBox({
 				>
 					{trade.rep > 0 ? `+${trade.rep}` : "New"}
 				</span>
-				<small>
-					{trade.bumped} · #{trade.id.slice(2)}
-				</small>
+				<small>{trade.bumped}</small>
 				<span className="pt-trade__do">
 					<Pick
+						aria-label="Bookmark"
 						className="pt-btn pt-btn--row pt-btn--sm"
 						on={bookmarked}
 						onClick={onBookmark}
+						title="Bookmark"
 					>
 						<Glyph name="bookmark" />
-						Bookmark
 					</Pick>
 					<button className="pt-btn pt-btn--sm pt-btn--tool" type="button">
 						Send offer
@@ -70,15 +69,17 @@ export function TradeBox({
 			</header>
 			<div className="pt-trade__swap">
 				<Side items={trade.has} name="Has" onItem={onItem} />
-				<span aria-hidden="true" className="pt-trade__arrow">
-					<Glyph name="arrow" />
-				</span>
-				<Side
-					items={trade.wants}
-					name="Wants"
-					onItem={onItem}
-					or={trade.wantsText}
-				/>
+				<div className="pt-trade__for">
+					<span aria-hidden="true" className="pt-trade__arrow">
+						<Glyph name="arrow" />
+					</span>
+					<Side
+						items={trade.wants}
+						name="Wants"
+						onItem={onItem}
+						or={trade.wantsText}
+					/>
+				</div>
 			</div>
 			<p>{trade.notes}</p>
 		</article>
