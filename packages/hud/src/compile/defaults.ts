@@ -17,6 +17,7 @@ const KEYS = [
 	"visible",
 	"font",
 	"fgcolor",
+	"textAlignment",
 ] as const;
 
 export type PanelDefaults = Partial<Record<(typeof KEYS)[number], string>> & {
