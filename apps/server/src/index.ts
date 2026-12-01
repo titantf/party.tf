@@ -18,6 +18,8 @@ import { type EvlogVariables, evlog } from "evlog/hono";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 
+import { createApi } from "./api";
+import { createFileCatalog } from "./catalog/item-catalog";
 import { ENV } from "./env.server";
 import { createHudRoutes } from "./routes/hud";
 import { auth } from "./services";
@@ -59,6 +61,7 @@ app.use(
 app.on(["POST", "GET"], "/api/auth/*", async (c) => auth.handler(c.req.raw));
 
 app.route("/api/hud", createHudRoutes(ENV.HUD_BASE_DIR));
+app.route("/api", createApi({ catalog: createFileCatalog(ENV.TF_ASSETS_DIR) }));
 
 const nativeAppUrl = "party.tf://";
 const allowedNativeProtocols = new Set([
