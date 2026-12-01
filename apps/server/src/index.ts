@@ -23,6 +23,8 @@ import { createFileCatalog } from "./catalog/item-catalog";
 import { ENV } from "./env.server";
 import { createHudRoutes } from "./routes/hud";
 import { auth } from "./services";
+import { createTradingDeps } from "./trading/context";
+import { tradingRoutes } from "./trading/routes";
 
 initLogger({
 	env: { service: "party.tf-server" },
@@ -62,6 +64,10 @@ app.on(["POST", "GET"], "/api/auth/*", async (c) => auth.handler(c.req.raw));
 
 app.route("/api/hud", createHudRoutes(ENV.HUD_BASE_DIR));
 app.route("/api", createApi({ catalog: createFileCatalog(ENV.TF_ASSETS_DIR) }));
+app.route(
+	"/api/trading",
+	tradingRoutes(await createTradingDeps(ENV.TF_ASSETS_DIR))
+);
 
 const nativeAppUrl = "party.tf://";
 const allowedNativeProtocols = new Set([

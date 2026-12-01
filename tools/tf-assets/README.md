@@ -38,15 +38,32 @@ that pose. Writes `anims/<class>.glb` (the clips) and `anims/<class>.json`
 what failed and what a class does not have. A class already written for the
 same picks is skipped.
 
-Shared by both tools: `vpk.py` (reading the VPKs), `mdl.py` (an MDL's
+Shared by the tools: `vpk.py` (reading the VPKs), `vdf.py` (Valve's KeyValues text), `mdl.py` (an MDL's
 materials, included models and sequences), `toolkit.py` (options, Blender,
 gltf-transform) and, inside Blender, `blender_sourceio.py`.
+
+## Trade goods
+
+The trading catalog also needs keys, metal, crates and tools, which no class
+equips. `trade_goods.py` reads them from the game's own item schema
+(`scripts/items/items_game.txt`, names from `resource/tf_english.txt`) and
+writes `trade-goods.json` next to the other output, plus `lists/icons-goods.txt`
+for their icons. It is light (a few seconds, no Blender); rerun it after a TF2
+item update, then run the pipeline with the new icon list:
+
+```sh
+python -I tools/tf-assets/trade_goods.py --out E:\party-tf\assets
+python -I tools/tf-assets/pipeline.py --models tools/tf-assets/lists/models-all.txt --icons tools/tf-assets/lists/icons-all.txt --icons tools/tf-assets/lists/icons-goods.txt --out E:\party-tf\assets
+python -m unittest discover -s tools/tf-assets/tests -t tools/tf-assets
+```
+
+The tests run on the small schema in `fixtures/`.
 
 ## Lists
 
 `lists/` holds every item model and icon path from `items_game.txt`, made by
 Renown's `tools/tf-items.ts`. Smaller sets (starter, weapons, common) are there
-for quick runs.
+for quick runs. `icons-goods.txt` is written by `trade_goods.py`.
 
 ## Rule
 

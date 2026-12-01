@@ -3,7 +3,8 @@
   "compilerOptions": {
     "noEmit": true,
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@party.tf/api-client/*": ["../../packages/api-client/src/*"]
     },
     "jsx": "react-jsx",
     "jsxImportSource": "hono/jsx"

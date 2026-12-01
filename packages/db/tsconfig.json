@@ -1,6 +1,9 @@
 {
   "extends": "@party.tf/config/tsconfig.base.json",
   "compilerOptions": {
-    "noEmit": true
+    "noEmit": true,
+    "paths": {
+      "@party.tf/api-client/*": ["../api-client/src/*"]
+    }
   }
 }

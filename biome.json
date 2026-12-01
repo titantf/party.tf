@@ -100,7 +100,7 @@
       }
     },
     {
-      "includes": ["tools/**/*.ts"],
+      "includes": ["tools/**/*.ts", "apps/server/**/*.ts"],
       "javascript": {
         "globals": ["Bun"]
       }

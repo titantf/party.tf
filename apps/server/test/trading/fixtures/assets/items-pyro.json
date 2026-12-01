@@ -1,0 +1,23 @@
+{
+  "class": "pyro",
+  "items": {
+    "21": {
+      "n": "Flame Thrower",
+      "s": "primary",
+      "m": "models/weapons/c_models/c_flamethrower",
+      "i": "backpack/weapons/c_models/c_flamethrower"
+    },
+    "378": {
+      "n": "The Team Captain",
+      "s": "cosmetic",
+      "m": "models/player/items/all_class/all_captain",
+      "i": "backpack/player/items/all_class/all_captain"
+    },
+    "126": {
+      "n": "Bill's Hat",
+      "s": "cosmetic",
+      "m": "models/player/items/all_class/bills_hat",
+      "i": "backpack/player/items/all_class/bills_hat"
+    }
+  }
+}

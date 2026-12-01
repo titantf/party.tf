@@ -1,0 +1,35 @@
+{
+  "class": "soldier",
+  "items": {
+    "18": {
+      "n": "Rocket Launcher",
+      "s": "primary",
+      "m": "models/weapons/c_models/c_rocketlauncher",
+      "i": "backpack/weapons/c_models/c_rocketlauncher"
+    },
+    "205": {
+      "n": "Rocket Launcher",
+      "s": "primary",
+      "m": "models/weapons/c_models/c_rocketlauncher",
+      "i": "backpack/weapons/c_models/c_rocketlauncher"
+    },
+    "228": {
+      "n": "The Black Box",
+      "s": "primary",
+      "m": "models/weapons/c_models/c_blackbox",
+      "i": "backpack/weapons/c_models/c_blackbox"
+    },
+    "378": {
+      "n": "The Team Captain",
+      "s": "cosmetic",
+      "m": "models/player/items/all_class/all_captain",
+      "i": "backpack/player/items/all_class/all_captain"
+    },
+    "126": {
+      "n": "Bill's Hat",
+      "s": "cosmetic",
+      "m": "models/player/items/all_class/bills_hat",
+      "i": "backpack/player/items/all_class/bills_hat"
+    }
+  }
+}
