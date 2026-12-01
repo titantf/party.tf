@@ -120,6 +120,7 @@
       "dependencies": {
         "@ai-sdk/devtools": "^1.0.73",
         "@openrouter/ai-sdk-provider": "^3.1.0",
+        "@party.tf/api-client": "workspace:*",
         "@party.tf/auth": "workspace:*",
         "@party.tf/db": "workspace:*",
         "ai": "catalog:",
@@ -153,6 +154,7 @@
       "version": "0.1.0",
       "dependencies": {
         "@ai-sdk/react": "catalog:",
+        "@party.tf/api-client": "workspace:*",
         "@party.tf/ui": "workspace:*",
         "@polar-sh/better-auth": "catalog:",
         "@polar-sh/sdk": "catalog:",
@@ -183,6 +185,17 @@
         "typescript": "^6.0.3",
       },
     },
+    "packages/api-client": {
+      "name": "@party.tf/api-client",
+      "dependencies": {
+        "zod": "catalog:",
+      },
+      "devDependencies": {
+        "@party.tf/config": "workspace:*",
+        "@types/bun": "catalog:",
+        "typescript": "^6.0.3",
+      },
+    },
     "packages/auth": {
       "name": "@party.tf/auth",
       "dependencies": {
@@ -205,6 +218,7 @@
     "packages/db": {
       "name": "@party.tf/db",
       "dependencies": {
+        "@party.tf/api-client": "workspace:*",
         "mongoose": "^9.12.1",
         "zod": "catalog:",
       },
@@ -825,6 +839,8 @@
     "@opentui/react": ["@opentui/react@0.9.7", "", { "dependencies": { "@opentui/core": "0.9.7", "react-reconciler": "^0.33.0" }, "peerDependencies": { "react": ">=19.2.0", "react-devtools-core": "^7.0.1", "ws": "^8.18.0" } }, "sha512-Wo06PlIB2zNzAWyew5+FEsjcC4/iJUS9Ez62P9SzjJcSoWJEzAlKJwcUa5EZ9ozG4zoCWwSRPpyfkJtF7WNz+g=="],
 
     "@oxc-project/types": ["@oxc-project/types@0.159.0", "", {}, "sha512-QWjWhxheluOJ82kDHNyps00UvRpQCtI34B5A/SzpgQycUD/79FuvT4I0aQIfE/bdPwKmX4QPftnywFBH6FxJhQ=="],
+
+    "@party.tf/api-client": ["@party.tf/api-client@workspace:packages/api-client"],
 
     "@party.tf/auth": ["@party.tf/auth@workspace:packages/auth"],
 

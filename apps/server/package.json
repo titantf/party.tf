@@ -8,11 +8,13 @@
     "compile": "bun build --compile --no-compile-autoload-dotenv --minify --sourcemap --bytecode ./src/index.ts --outfile server",
     "dev": "bun run --hot src/index.ts",
     "env:generate": "varlock codegen",
-    "start": "bun run dist/index.mjs"
+    "start": "bun run dist/index.mjs",
+    "test": "bun test"
   },
   "dependencies": {
     "@ai-sdk/devtools": "^1.0.73",
     "@openrouter/ai-sdk-provider": "^3.1.0",
+    "@party.tf/api-client": "workspace:*",
     "@party.tf/auth": "workspace:*",
     "@party.tf/db": "workspace:*",
     "ai": "catalog:",
