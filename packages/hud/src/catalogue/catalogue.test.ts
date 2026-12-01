@@ -109,6 +109,13 @@ describe.skipIf(!hasHudBase)(
 				tall: 12,
 			});
 			expect(defaults.game.crosshair?.colour).toBe("242 242 242 255");
+			expect(defaults.game.killfeed?.settings).toMatchObject({
+				lineHeight: { value: "16" },
+				lines: { value: "4" },
+				rightAligned: { value: "1" },
+			});
+			// A panel the HUD creates takes its setting from the catalogue's keys.
+			expect(defaults.game.crosshair?.settings.glyph?.value).toBe("+");
 			expect(defaults.game.crosshair).toMatchObject({
 				xpos: "c-25",
 				ypos: "c-25",
