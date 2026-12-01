@@ -10,6 +10,7 @@ import {
 	parseAnimations,
 	writeAnimations,
 } from "../animations/script";
+import { STATE_PANELS } from "../schema/state-panels";
 import { block, leaf, rootBlock, sameKey } from "../vdf/model";
 import { parseVdf } from "../vdf/parse";
 import { writeVdf } from "../vdf/write";
@@ -19,9 +20,7 @@ export const ANIMATION_MANIFEST = "scripts/hudanimations_manifest.txt";
 export const PARTY_ANIMATIONS = "scripts/hudanimations_party.txt";
 export const HITMARKER_PANEL = "PartyHitmarker";
 
-const HEALTH_VALUE = "PlayerStatusHealthValue";
-const AMMO_VALUES = ["AmmoInClip", "AmmoInReserve", "AmmoNoClip"] as const;
-const CHARGE_PANELS = ["ChargeLabel", "ChargeMeter"] as const;
+const CHARGE_PANELS = STATE_PANELS.uberCharged;
 
 /** Colour names or "R G B A" values for each state the layout sets. */
 export interface AnimationColours {
@@ -116,16 +115,21 @@ export function buildAnimations(
 	builder.state(
 		"HudHealthBonusPulse",
 		colours.healthBuffed,
-		[HEALTH_VALUE],
+		STATE_PANELS.healthBuffed,
 		resting
 	);
 	builder.state(
 		"HudHealthDyingPulse",
 		colours.healthLow,
-		[HEALTH_VALUE],
+		STATE_PANELS.healthLow,
 		resting
 	);
-	builder.state("HudLowAmmoPulse", colours.ammoLow, AMMO_VALUES, resting);
+	builder.state(
+		"HudLowAmmoPulse",
+		colours.ammoLow,
+		STATE_PANELS.ammoLow,
+		resting
+	);
 	if (colours.uberCharged) {
 		builder.extend(
 			"HudMedicCharged",

@@ -79,6 +79,7 @@ export {
 	THEME_COLOURS,
 	type ThemeColour,
 } from "./schema/layout";
+export { STATE_PANELS, type StateColour } from "./schema/state-panels";
 export {
 	forcedBySwitch,
 	hitmarkerEnabled,
