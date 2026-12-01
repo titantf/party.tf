@@ -289,9 +289,20 @@ export const LOADOUTS: readonly SavedLoadout[] = [
 	),
 ];
 
+/** A comment on a trade. `when` is its time, already worded. */
+export interface TradeComment {
+	body: string;
+	by: string;
+	/** The trade's own poster answering, marked as on TF2 Outpost. */
+	byOwner: boolean;
+	id: string;
+	when: string;
+}
+
 export interface Trade {
 	bumped: string;
 	by: string;
+	comments?: readonly TradeComment[];
 	has: readonly Item[];
 	id: string;
 	notes: string;
@@ -304,6 +315,29 @@ export const TRADES: readonly Trade[] = [
 	{
 		bumped: "2 min ago",
 		by: "hatsimulator2007",
+		comments: [
+			{
+				body: "Would you take a Green Confetti Kabuto with sweets on top?",
+				by: "burning.cap",
+				byOwner: false,
+				id: "c-1",
+				when: "1 min ago",
+			},
+			{
+				body: "Depends on the sweets. Send the offer and I will look tonight.",
+				by: "hatsimulator2007",
+				byOwner: true,
+				id: "c-2",
+				when: "1 min ago",
+			},
+			{
+				body: "Fair ask for Burning Flames. Good luck with the sale.",
+				by: "hat_bank",
+				byOwner: false,
+				id: "c-3",
+				when: "just now",
+			},
+		],
 		has: [ITEMS.teamCaptain, ITEMS.stovePipe],
 		id: "t-1042",
 		notes:
@@ -315,6 +349,15 @@ export const TRADES: readonly Trade[] = [
 	{
 		bumped: "9 min ago",
 		by: "scrap.banker",
+		comments: [
+			{
+				body: "Is the Eyelander still there?",
+				by: "tavish.d",
+				byOwner: false,
+				id: "c-4",
+				when: "6 min ago",
+			},
+		],
 		has: [
 			ITEMS.scattergun,
 			ITEMS.rocketLauncher,

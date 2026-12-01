@@ -21,6 +21,7 @@ import "@/styles/party/hud.css";
 import "@/styles/party/hud-kit.css";
 import "@/styles/party/hud-panel.css";
 import "@/styles/party/outpost.css";
+import "@/styles/party/outpost-thread.css";
 
 export default function PartyLayout({
 	children,

@@ -1,0 +1,90 @@
+/* The Outpost: the comments under a trade. The count under a trade's notes
+ * opens the thread; the thread sits sunk into the foot of the trade. */
+
+.pt-trade__talk {
+	display: flex;
+	padding: 0 8px 8px;
+}
+
+.pt-trade__count {
+	display: inline-flex;
+	gap: 8px;
+	align-items: center;
+	padding: 6px 9px 4px;
+	font-family: var(--pt-label);
+	font-size: 16px;
+	line-height: 1;
+	color: var(--pt-muted);
+	text-transform: uppercase;
+	cursor: pointer;
+	background: none;
+	border: 0;
+	border-radius: var(--pt-r, 2px);
+}
+
+.pt-trade__count:hover,
+.pt-trade__count[aria-expanded="true"] {
+	color: var(--pt-cream);
+	background: rgba(235, 226, 202, 0.1);
+}
+
+.pt-trade__count svg {
+	width: 16px;
+	height: 16px;
+	fill: currentColor;
+}
+
+.pt-thread {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 14px;
+	justify-items: start;
+	padding: 14px 14px 16px;
+	background: var(--pt-panel-deep);
+}
+
+.pt-thread ol {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 12px;
+	width: 100%;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.pt-thread li {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 5px;
+}
+
+.pt-thread__who {
+	display: flex;
+	gap: 9px;
+	align-items: center;
+	min-width: 0;
+}
+
+.pt-thread__who .pt-who {
+	font-size: 15px;
+}
+
+.pt-thread__who small {
+	font-family: var(--pt-label);
+	font-size: 14px;
+	line-height: 1;
+	color: var(--pt-muted);
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+/* The words line up under the name, clear of the avatar. */
+.pt-thread li p {
+	padding: 0 0 0 39px;
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.5;
+	color: #e3d9c2;
+	overflow-wrap: anywhere;
+}

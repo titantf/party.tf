@@ -55,6 +55,7 @@ type GlyphName =
 	| "copy"
 	| "heart"
 	| "close"
+	| "comment"
 	| "lock"
 	| "pause"
 	| "play"
@@ -68,6 +69,7 @@ const GLYPHS: Readonly<Record<GlyphName, ReactNode>> = {
 	close: (
 		<path d="M5.6 3 12 9.4 18.4 3 21 5.6 14.6 12 21 18.4 18.4 21 12 14.6 5.6 21 3 18.4 9.4 12 3 5.6z" />
 	),
+	comment: <path d="M2.5 3h19v13H12l-5.5 5.500V16h-4z" />,
 	copy: <path d="M8 2.5h12.5V17H17V6H8zM3.5 7H16v14.5H3.5z" />,
 	heart: <path d="M12 21.5 3 12.4a5.6 5.6 0 0 1 9-6.3 5.6 5.6 0 0 1 9 6.3z" />,
 	lock: (
