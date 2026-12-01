@@ -24,6 +24,7 @@ export {
 	type HudDefaults,
 	missingPanels,
 	type PanelDefaults,
+	type SettingDefaults,
 } from "./compile/defaults";
 export { HudCompileError } from "./compile/errors";
 export { packHud } from "./compile/package";
