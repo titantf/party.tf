@@ -204,7 +204,7 @@ export function LoadoutsView() {
 								return (
 									<li key={entry.id}>
 										<Pick
-											className="pt-lo__slot"
+											className="pt-lo__slot pt-row"
 											on={entry.id === slot}
 											onClick={() => openSlot(entry.id)}
 										>
@@ -268,11 +268,7 @@ export function LoadoutsView() {
 				</div>
 
 				<div className="pt-lo__mid">
-					<ClassPicker
-						at={cls}
-						className="pt-lo__classes pt-picks"
-						onPick={pickClass}
-					/>
+					<ClassPicker at={cls} className="pt-lo__classes" onPick={pickClass} />
 					<div className="pt-lo__stage">
 						<MercBooth
 							label={`${clsName} in this loadout`}

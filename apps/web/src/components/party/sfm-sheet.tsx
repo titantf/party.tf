@@ -109,7 +109,7 @@ export function SfmSheet({
 	wearing: string;
 }) {
 	return (
-		<div className="pt-paper pt-scroll pt-sheet">
+		<div className="pt-scroll pt-sheet">
 			<fieldset>
 				<legend>
 					<i>1</i>Set

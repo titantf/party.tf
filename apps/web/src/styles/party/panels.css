@@ -1,33 +1,73 @@
-/* Surfaces and what sits on them: paper, panels, rows, form fields, the
- * small label, and the empty state. */
+/* Surfaces and what sits on them: paper, the shade a screen's columns sit
+ * on, rows, form fields, the small label, and the empty state. */
 
-/* ---------- Paper, panel, rows ---------- */
+/* ---------- Paper, shade, rows ---------- */
 
 .pt-paper {
 	position: relative;
 	color: var(--pt-ink);
 	background: var(--pt-fill-paper);
-	border-radius: 2px;
+	border-radius: var(--pt-r);
 	box-shadow: 0 6px 0 rgba(0, 0, 0, 0.5);
 }
 
-.pt-panel {
-	padding: 22px 24px;
-	background: var(--pt-stripes), var(--pt-panel);
-	border: 2px solid var(--pt-panel-deep);
-	border-radius: 2px;
-	box-shadow:
-		inset 0 2px 0 rgba(255, 255, 255, 0.06),
-		var(--pt-drop);
+/* A screen has no boxes. Its side columns sit on shade that runs off the
+ * window's edges, and the room shows between them. --pt-shade-l and
+ * --pt-shade-r are the widths of the two columns; a screen sets them, and a
+ * negative width leaves that side clear. */
+.pt-lo,
+.pt-op,
+.pt-sfm,
+.pt-hud {
+	--pt-shade-l: -400px;
+	--pt-shade-r: -400px;
+	--pt-shade-fade: 120px;
+
+	position: relative;
+	isolation: isolate;
 }
 
-/* A side panel: one column of controls beside a tool's main thing. */
+/* The HUD builder's inspector, until that screen sets its own width. */
+.pt-hud {
+	--pt-shade-r: 340px;
+}
+
+.pt-lo::before,
+.pt-op::before,
+.pt-sfm::before,
+.pt-hud::before {
+	position: absolute;
+	inset: -240px calc(var(--pt-gutter) * -1) -80px;
+	z-index: -1;
+	pointer-events: none;
+	content: "";
+	background:
+		linear-gradient(
+			90deg,
+			var(--pt-shade) calc(var(--pt-gutter) + var(--pt-shade-l)),
+			transparent
+				calc(var(--pt-gutter) + var(--pt-shade-l) + var(--pt-shade-fade))
+		),
+		linear-gradient(
+			270deg,
+			var(--pt-shade) calc(var(--pt-gutter) + var(--pt-shade-r)),
+			transparent
+				calc(var(--pt-gutter) + var(--pt-shade-r) + var(--pt-shade-fade))
+		);
+}
+
+/* A column of a screen: no frame, no fill. The little room it keeps is for
+ * the focus ring of what is in it. */
+.pt-panel {
+	padding: 6px;
+}
+
+/* A side column: controls beside a tool's main thing. */
 .pt-side {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	gap: 16px;
 	align-content: start;
-	padding: 16px;
 }
 
 /* A side panel whose main action stays put: the controls scroll in the body
@@ -75,23 +115,27 @@
 	list-style: none;
 }
 
+/* A row is a picture and words, not a plate. The band behind it is the
+ * leaning plate of parts.css: none at rest, faint under the pointer, the
+ * tool's colour when the row is the one picked. */
 .pt-row {
+	--plate: none;
+	--lift: none;
+	--plate-inset: 5px;
+
 	display: flex;
-	gap: 14px;
+	gap: 12px;
 	align-items: center;
 	width: 100%;
-	padding: 10px 16px 9px;
-	color: var(--pt-ink);
+	padding: 7px 16px 6px 14px;
+	color: var(--pt-cream);
 	text-align: left;
 	text-decoration: none;
-	background: linear-gradient(#f1e8d0, var(--pt-tan) 60%, #b3a892);
 	border: 0;
-	border-radius: 2px;
-	box-shadow: var(--pt-bevel-drop);
 }
 
 .pt-app a.pt-row {
-	color: var(--pt-ink);
+	color: var(--pt-cream);
 }
 
 button.pt-row,
@@ -101,7 +145,7 @@ a.pt-row {
 
 button.pt-row:hover,
 a.pt-row:hover {
-	filter: brightness(1.06);
+	--plate: rgba(235, 226, 202, 0.13);
 }
 
 .pt-row__name {
@@ -124,7 +168,7 @@ a.pt-row:hover {
 	font-family: var(--pt-label);
 	font-size: 16px;
 	line-height: 1;
-	color: var(--pt-ink-soft);
+	color: var(--pt-muted);
 	white-space: nowrap;
 }
 
@@ -142,12 +186,13 @@ a.pt-row:hover {
 	margin-top: 4px;
 	font-family: var(--pt-label);
 	font-size: 15px;
-	color: var(--pt-ink-soft);
+	color: var(--pt-muted);
 }
 
 .pt-app .pt-row.is-on {
+	--plate: var(--pt-fill-tool);
+
 	color: var(--pt-on-tool);
-	background: var(--pt-fill-tool);
 }
 
 .pt-row.is-on small {
@@ -162,9 +207,11 @@ a.pt-row:hover {
 	font-size: 15px;
 	color: var(--pt-ink);
 	background: var(--pt-paper);
-	border: 2px solid var(--pt-panel-deep);
-	border-radius: 2px;
-	box-shadow: inset 0 3px 0 rgba(42, 39, 37, 0.14);
+	border: 0;
+	border-radius: var(--pt-r);
+	box-shadow:
+		inset 0 3px 0 rgba(42, 39, 37, 0.16),
+		0 3px 0 rgba(0, 0, 0, 0.45);
 }
 
 .pt-input::placeholder {
@@ -192,7 +239,7 @@ a.pt-row:hover {
 	justify-items: center;
 	padding: 34px 20px;
 	text-align: center;
-	border: 2px dashed var(--pt-line);
+	text-shadow: 2px 3px 0 #17100c;
 }
 
 .pt-empty strong {
@@ -214,12 +261,19 @@ a.pt-row:hover {
 	.pt-side--pinned {
 		grid-template-rows: auto;
 	}
+
+	/* One column: the shade lies under all of it. */
+	.pt-lo::before,
+	.pt-op::before,
+	.pt-sfm::before,
+	.pt-hud::before {
+		background: var(--pt-shade);
+	}
 }
 
 @media (max-width: 760px) {
 	.pt-row {
 		gap: 10px;
-		padding: 9px 12px 8px;
 	}
 
 	.pt-row__name {
@@ -228,9 +282,5 @@ a.pt-row:hover {
 
 	.pt-row__value {
 		font-size: 17px;
-	}
-
-	.pt-panel {
-		padding: 18px 16px;
 	}
 }

@@ -1,11 +1,15 @@
 /* What you press or read at a glance: buttons, picks, switches, tags and
  * the pennant. Surfaces are in panels.css. */
 
-/* ---------- Buttons: one shape, three jobs ---------- */
+/* ---------- Buttons: a rounded plate; the main one leans ---------- */
 
-/* The plate every button and pick is cut from. */
+/* The plate every button and pick is cut from. --plate is its fill and
+ * --lift its bevel and drop, so a variant changes those and nothing else. */
 .pt-btn,
 .pt-picks button {
+	--plate: var(--pt-fill-plate);
+	--lift: var(--pt-bevel-drop);
+
 	align-items: center;
 	font-family: var(--pt-display);
 	line-height: 1;
@@ -13,9 +17,10 @@
 	text-transform: uppercase;
 	white-space: nowrap;
 	cursor: pointer;
-	background: var(--pt-fill-plate);
+	background: var(--plate);
 	border: 0;
-	border-radius: 2px;
+	border-radius: var(--pt-r);
+	box-shadow: var(--lift);
 }
 
 .pt-btn {
@@ -27,10 +32,8 @@
 	font-size: 20px;
 	text-align: center;
 	text-decoration: none;
-	box-shadow: var(--pt-bevel-drop);
 	transition:
 		transform 90ms,
-		box-shadow 90ms,
 		filter 90ms;
 }
 
@@ -43,9 +46,8 @@
 }
 
 .pt-btn:active {
-	box-shadow:
-		var(--pt-bevel),
-		0 1px 0 rgba(0, 0, 0, 0.5);
+	--lift: var(--pt-bevel), 0 1px 0 rgba(0, 0, 0, 0.5);
+
 	transform: translateY(3px);
 }
 
@@ -69,8 +71,35 @@
 /* The one main button of a screen, in the tool's colour. */
 .pt-btn--tool,
 .pt-app a.pt-btn--tool {
+	--plate: var(--pt-fill-tool);
+
 	color: var(--pt-on-tool);
-	background: var(--pt-fill-tool);
+}
+
+/* The leaning plate. The main button, Steam sign-in and the band behind a
+ * row (panels.css) lean forward. The plate is drawn behind the words, so the
+ * words stay upright. --plate is its fill and --lift its shadow, as on any
+ * button; --plate-inset keeps its corners inside the thing's own box. */
+.pt-btn--tool,
+.pt-btn--blu,
+.pt-row {
+	position: relative;
+	background: none;
+	box-shadow: none;
+	isolation: isolate;
+}
+
+.pt-btn--tool::before,
+.pt-btn--blu::before,
+.pt-row::before {
+	position: absolute;
+	inset: 0 var(--plate-inset, 0.2em);
+	z-index: -1;
+	content: "";
+	background: var(--plate);
+	border-radius: var(--pt-r);
+	box-shadow: var(--lift);
+	transform: skewX(var(--pt-lean));
 }
 
 [data-tool="loadouts"] .pt-btn--tool,
@@ -82,13 +111,14 @@
 /* Steam sign-in is BLU on every screen. */
 .pt-btn--blu,
 .pt-app a.pt-btn--blu {
-	color: #f2f6f8;
-	text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
-	background: linear-gradient(
+	--plate: linear-gradient(
 		var(--pt-blu-hi),
 		var(--pt-blu) 50%,
 		var(--pt-blu-dark)
 	);
+
+	color: #f2f6f8;
+	text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
 }
 
 .pt-btn--sm {
@@ -97,12 +127,11 @@
 }
 
 .pt-btn--xl {
+	--lift: var(--pt-bevel), 0 7px 0 rgba(0, 0, 0, 0.55);
+
 	width: 100%;
 	padding: 13px 18px 11px;
 	font-size: 46px;
-	box-shadow:
-		var(--pt-bevel),
-		0 7px 0 rgba(0, 0, 0, 0.55);
 }
 
 .pt-btn--xl small {
@@ -110,11 +139,12 @@
 }
 
 .pt-btn:disabled {
+	--plate: #57504a;
+	--lift: var(--pt-drop);
+
 	color: #8a8274;
 	text-shadow: none;
 	cursor: default;
-	background: #57504a;
-	box-shadow: var(--pt-drop);
 	filter: none;
 	transform: none;
 }
@@ -131,7 +161,7 @@
 	text-transform: uppercase;
 	white-space: nowrap;
 	background: var(--pt-ink);
-	border-radius: 2px;
+	border-radius: 5px;
 }
 
 .pt-tag--tool {
@@ -161,13 +191,12 @@
 }
 
 .pt-picks button {
+	--lift: var(--pt-bevel), 0 3px 0 rgba(0, 0, 0, 0.5);
+
 	display: flex;
 	gap: 8px;
 	padding: 8px 14px 6px;
 	font-size: 17px;
-	box-shadow:
-		var(--pt-bevel),
-		0 3px 0 rgba(0, 0, 0, 0.5);
 }
 
 .pt-picks button:hover {
@@ -175,8 +204,9 @@
 }
 
 .pt-picks button.is-on {
+	--plate: var(--pt-fill-tool);
+
 	color: var(--pt-on-tool);
-	background: var(--pt-fill-tool);
 }
 
 .pt-picks img {
@@ -184,6 +214,56 @@
 	height: 24px;
 	margin: -4px 0 -2px;
 	object-fit: contain;
+}
+
+/* Nine class coins: the coin is the button, with no plate under it. The
+ * emblem art has wide margins, so it is drawn larger than its button. The
+ * class you are on steps forward and wears a ring in the tool's colour. */
+.pt-coins {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px clamp(4px, 0.6vw, 9px);
+	justify-content: center;
+}
+
+.pt-coins button {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: var(--coin, clamp(33px, 3.1vw, 44px));
+	aspect-ratio: 1;
+	padding: 0;
+	cursor: pointer;
+	background: none;
+	border: 0;
+	border-radius: 50%;
+	box-shadow: none;
+	opacity: 0.72;
+	transition:
+		scale 120ms,
+		opacity 120ms;
+}
+
+.pt-coins img {
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	object-fit: contain;
+	filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.5));
+	scale: 1.5;
+}
+
+.pt-coins button:hover {
+	opacity: 1;
+	scale: 1.1;
+}
+
+.pt-coins button.is-on {
+	box-shadow:
+		0 0 0 4px var(--pt-tool-hi),
+		0 4px 0 4px rgba(0, 0, 0, 0.5);
+	opacity: 1;
+	scale: 1.22;
 }
 
 /* An on/off switch: a lever in a slot, lit in the tool's colour. */
@@ -210,7 +290,7 @@
 	width: 40px;
 	height: 22px;
 	background: var(--pt-panel-deep);
-	border-radius: 2px;
+	border-radius: 11px;
 	box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.45);
 }
 
@@ -222,7 +302,7 @@
 	height: 16px;
 	content: "";
 	background: linear-gradient(#f1e8d0, var(--pt-tan-dark));
-	border-radius: 2px;
+	border-radius: 50%;
 	box-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
 	transition: transform 120ms;
 }
@@ -268,6 +348,13 @@
 .pt-flag--grn {
 	--flag: var(--pt-grn);
 	--flag-dark: var(--pt-grn-dark);
+}
+
+/* One column: the coins have the whole width, so they are full size. */
+@media (max-width: 1100px) {
+	.pt-coins button {
+		width: 44px;
+	}
 }
 
 @media (max-width: 760px) {

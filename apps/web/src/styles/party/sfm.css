@@ -1,22 +1,23 @@
 /* Easy SFM: a call sheet on the left, the projector screen on the right,
  * the reel under it, one Render button. Two columns as tall as the screen;
- * the call sheet scrolls inside itself. */
+ * the call sheet scrolls inside itself, on the side shade. */
 
 .pt-sfm {
+	--pt-shade-l: clamp(330px, 28vw, 400px);
+
 	display: grid;
-	grid-template-columns: minmax(330px, 400px) minmax(0, 1fr);
-	gap: 18px;
+	grid-template-columns: var(--pt-shade-l) minmax(0, 1fr);
+	gap: 26px;
 	min-height: 0;
 }
 
-/* ---------- The call sheet: a typed page ---------- */
+/* ---------- The call sheet: four numbered steps ---------- */
 
 .pt-sheet {
 	display: grid;
-	gap: 16px;
+	gap: 18px;
 	align-content: start;
-	padding: 16px 18px 18px;
-	border-top: 12px solid var(--pt-ink);
+	padding: 6px 10px 12px 6px;
 }
 
 .pt-sheet > fieldset {
@@ -55,10 +56,12 @@
 }
 
 /* Every choice on the sheet shares one look: a tan plate that turns yellow. */
-.pt-sheet button {
+.pt-sheet__sets button,
+.pt-sheet__moments button,
+.pt-sheet__looks button {
 	cursor: pointer;
 	border: 0;
-	border-radius: 2px;
+	border-radius: var(--pt-r);
 }
 
 .pt-sheet__sets {
@@ -119,32 +122,11 @@
 }
 
 .pt-sheet__cast {
-	display: grid;
-	grid-template-columns: repeat(9, minmax(0, 1fr));
-	gap: 5px;
-}
+	--coin: 31px;
 
-.pt-sheet__cast button {
-	display: grid;
-	place-items: center;
-	aspect-ratio: 1;
-	padding: 4px;
-	background: var(--pt-fill-plate);
-	box-shadow:
-		var(--pt-bevel),
-		0 3px 0 rgba(0, 0, 0, 0.4);
-}
-
-/* The emblem art has wide margins; crop in to the coin. */
-.pt-sheet__cast img {
-	width: 100%;
-	height: 100%;
-	object-fit: contain;
-	transform: scale(1.5);
-}
-
-.pt-sheet__cast button.is-on {
-	background: var(--pt-fill-tool);
+	gap: 6px 4px;
+	justify-content: space-between;
+	padding: 6px 5px;
 }
 
 .pt-sheet__wear {
@@ -152,12 +134,12 @@
 	gap: 8px;
 	align-items: center;
 	font-size: 13px;
-	color: var(--pt-ink-soft);
+	color: var(--pt-muted);
 	text-decoration: none;
 }
 
 .pt-app a.pt-sheet__wear {
-	color: var(--pt-ink-soft);
+	color: var(--pt-muted);
 }
 
 .pt-sheet__wear:hover {
@@ -193,7 +175,7 @@
 .pt-sheet__wait {
 	margin: 0;
 	font-size: 13px;
-	color: var(--pt-ink-soft);
+	color: var(--pt-muted);
 }
 
 .pt-sheet__moments button,
@@ -226,8 +208,7 @@
 }
 
 .pt-sheet__moments button:hover,
-.pt-sheet__looks button:hover,
-.pt-sheet__cast button:hover {
+.pt-sheet__looks button:hover {
 	filter: brightness(1.08);
 }
 
@@ -247,20 +228,15 @@
 
 	.pt-sheet {
 		margin-top: 18px;
-		transform: none;
+	}
+
+	.pt-sheet__cast {
+		justify-content: center;
 	}
 }
 
 @media (max-width: 760px) {
-	.pt-sheet {
-		padding: 14px 14px 18px;
-	}
-
 	.pt-sheet__sets {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-
-	.pt-sheet__cast {
-		grid-template-columns: repeat(5, minmax(0, 1fr));
 	}
 }

@@ -15,7 +15,11 @@
  *
  * Rules:
  *   - Shadows are hard offsets. No blur glows, no glass, no backdrop blur.
- *   - Corners are 2px on plates, 10px on tab tops, round on coins only.
+ *   - Nothing is a box in a box. A screen's columns sit on shade that runs
+ *     off the window's edges; no panel has a frame.
+ *   - Shapes say what a thing is. What you choose among is a rounded plate.
+ *     The one main button leans forward. Where you are is a word with a
+ *     stroke under it, or a leaning band behind a row. Classes are coins.
  *   - A tool's colour marks where you are, what is selected and the one main
  *     button of the screen. It is never decoration, and never a colour per card.
  *   - TF2 Build never below 14px. Sentences are Verdana, sentence case.
@@ -27,8 +31,9 @@
  * Files, each one job and under 500 lines:
  *   tokens.css (this)   colours, type, fills
  *   frame.css           the bar, the rec room behind, the screen
- *   parts.css           buttons, picks, switches, tags, the pennant
- *   panels.css          paper, panels, rows, fields, the small label
+ *   parts.css           buttons, the leaning plate, picks, class coins,
+ *                       switches, tags, the pennant
+ *   panels.css          paper, the side shade, rows, fields, the small label
  *   items.css           the item tile, a person
  *   cards.css           saved loadouts and saved HUDs as cards
  *   stage.css           the merc's booth, the box that fits one thing
@@ -41,6 +46,7 @@
  *   hud-kit.css         HUD builder: the HUD parts on the board
  *   hud-panel.css       HUD builder: the element list, the inspector
  *   outpost.css         The Outpost
+ *   outpost-thread.css  The Outpost: the comments under a trade
  * ========================================================================== */
 
 @font-face {
@@ -111,6 +117,14 @@
 	--pt-display: "TF2 Build", "Arial Narrow", sans-serif;
 	--pt-label: "TF2 Secondary", "TF2 Build", sans-serif;
 	--pt-text: Verdana, "DejaVu Sans", Geneva, sans-serif;
+
+	/* Corners: TF2's own menu plates are rounded, never square. */
+	--pt-r: 7px;
+	--pt-r-card: 10px;
+	/* The forward lean of the main button and of the band behind a row. */
+	--pt-lean: -9deg;
+	/* The shade a screen's side columns sit on. */
+	--pt-shade: rgba(19, 14, 11, 0.86);
 
 	--pt-drop: 0 4px 0 rgba(0, 0, 0, 0.5);
 	--pt-bevel:

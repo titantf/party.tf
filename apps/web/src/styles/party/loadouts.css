@@ -1,10 +1,13 @@
 /* Loadouts: the kit on the left, the merc in front of the lockers in the
  * middle, the backpack on the right. Three columns as tall as the screen;
- * the kit and the backpack scroll inside themselves. */
+ * the kit and the backpack scroll inside themselves, on the side shade. */
 
 .pt-lo {
+	--pt-shade-l: 330px;
+	--pt-shade-r: max(360px, 30vw);
+
 	display: grid;
-	grid-template-columns: 330px minmax(0, 1fr) minmax(360px, 30vw);
+	grid-template-columns: var(--pt-shade-l) minmax(0, 1fr) var(--pt-shade-r);
 	gap: 16px;
 	min-height: 0;
 }
@@ -21,31 +24,8 @@
 	list-style: none;
 }
 
-.pt-lo__slot {
-	display: flex;
-	gap: 12px;
-	align-items: center;
-	width: 100%;
-	padding: 4px 12px 4px 4px;
-	color: var(--pt-cream);
-	text-align: left;
-	cursor: pointer;
-	background: var(--pt-panel-deep);
-	border: 0;
-	border-left: 6px solid transparent;
-	border-radius: 2px;
-	box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.3);
-}
-
-.pt-lo__slot:hover {
-	background: #2a2420;
-}
-
-.pt-lo__slot.is-on {
-	background: #2f2823;
-	border-left-color: var(--pt-tool);
-}
-
+/* A slot is a row (.pt-row): the item and its name, on the band when it is
+ * the open one. */
 .pt-lo__slot .pt-item {
 	--item: 46px;
 }
@@ -107,21 +87,6 @@
 	min-height: 0;
 }
 
-/* Nine emblems: a class is picked by its coin, as in TF2. */
-.pt-lo__classes {
-	justify-content: center;
-}
-
-.pt-lo__classes button {
-	padding: 6px 8px 4px;
-}
-
-.pt-lo__classes img {
-	width: 34px;
-	height: 34px;
-	margin: 0;
-}
-
 /* The merc stands in the room itself: nothing is drawn behind it here. */
 .pt-lo__stage {
 	position: relative;
@@ -141,7 +106,7 @@
 	grid-template-columns: minmax(0, 1fr);
 	gap: 12px;
 	min-height: 0;
-	padding: 16px 10px 12px 16px;
+	padding: 6px 0 6px 14px;
 }
 
 .pt-lo__pack .pt-panel__head {
@@ -163,10 +128,6 @@
 .pt-lo__options {
 	display: grid;
 	gap: 10px;
-	padding: 10px 12px;
-	background: var(--pt-panel-deep);
-	border-radius: 2px;
-	box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.3);
 }
 
 .pt-lo__option {
@@ -195,7 +156,7 @@
 	white-space: nowrap;
 }
 
-/* A paint can's colour, as a chip. */
+/* A paint can's colour, seen from above: a round lid. */
 .pt-lo__paints {
 	display: flex;
 	flex-wrap: wrap;
@@ -208,7 +169,7 @@
 	padding: 0;
 	cursor: pointer;
 	border: 2px solid #000;
-	border-radius: 2px;
+	border-radius: 50%;
 	box-shadow:
 		inset 0 2px 0 rgba(255, 255, 255, 0.28),
 		0 2px 0 rgba(0, 0, 0, 0.5);
@@ -285,7 +246,9 @@
 
 @media (max-width: 1300px) {
 	.pt-lo {
-		grid-template-columns: 290px minmax(0, 1fr) 322px;
+		--pt-shade-l: 290px;
+		--pt-shade-r: 322px;
+
 		gap: 12px;
 	}
 }

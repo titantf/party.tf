@@ -48,7 +48,8 @@ export function ClassCoin({
 	);
 }
 
-/** Nine coins in a row: a class is picked by its emblem, as in TF2. */
+/** Nine coins in a row: a class is picked by its emblem, as in TF2. The
+ * coin itself is the button (.pt-coins); className places the row. */
 export function ClassPicker({
 	at,
 	className,
@@ -59,7 +60,7 @@ export function ClassPicker({
 	onPick: (cls: TfClass) => void;
 }) {
 	return (
-		<fieldset aria-label="Class" className={className}>
+		<fieldset aria-label="Class" className={`pt-coins ${className}`}>
 			{CLASSES.map((entry) => (
 				<Pick
 					aria-label={entry.name}

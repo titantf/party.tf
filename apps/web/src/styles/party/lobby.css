@@ -59,10 +59,21 @@
 	text-shadow: 2px 2px 0 #17100c;
 }
 
+/* Each row's band starts with a tick in its mode's colour. */
 .pt-lobby__feed .pt-row {
+	--plate: linear-gradient(90deg, var(--pt-tool) 7px, transparent 7px);
+
 	gap: 10px;
-	padding: 7px 12px 6px 8px;
-	border-left: 6px solid var(--pt-tool);
+	padding-left: 22px;
+	text-shadow: 2px 2px 0 #17100c;
+}
+
+.pt-lobby__feed .pt-row:hover {
+	--plate: linear-gradient(
+		90deg,
+		var(--pt-tool) 7px,
+		rgba(235, 226, 202, 0.14) 7px
+	);
 }
 
 .pt-lobby__feed .pt-row__name {
@@ -74,14 +85,15 @@
 	font-size: 14px;
 }
 
-/* A row with no item wears its mode's colour instead. */
+/* A row with no item wears its mode's colour instead, as a coin. */
 .pt-lobby__dot {
 	flex: none;
 	width: 44px;
 	height: 44px;
 	background: linear-gradient(var(--pt-tool-hi), var(--pt-tool-dark));
 	border: 2px solid #000;
-	border-radius: 2px;
+	border-radius: 50%;
+	box-shadow: 0 3px 0 rgba(0, 0, 0, 0.5);
 }
 
 /* ---------- The locker: what your merc is wearing ---------- */
@@ -96,21 +108,15 @@
 	gap: 12px;
 	align-items: center;
 	max-width: calc(100% - var(--pt-gutter) * 2);
-	padding: 8px 10px 8px 8px;
 	color: var(--pt-cream);
 	text-decoration: none;
-	background: rgba(20, 13, 9, 0.74);
-	border-radius: 2px;
-	box-shadow: var(--pt-drop);
-	transition:
-		transform 120ms,
-		background 120ms;
+	text-shadow: 2px 3px 0 #17100c;
+	transition: transform 120ms;
 }
 
 .pt-locker:hover,
 .pt-locker:focus-visible {
-	background: rgba(20, 13, 9, 0.9);
-	transform: translateY(-3px);
+	transform: translateY(-4px);
 }
 
 .pt-locker > img {
@@ -170,20 +176,26 @@
 	cursor: pointer;
 	background: var(--pt-fill-paper);
 	border: 0;
-	border-radius: 2px;
+	border-radius: var(--pt-r-card);
 }
 
+/* The card is a snapshot tucked over the start button: a little askew. */
 .pt-mode {
 	grid-template-columns: 128px minmax(0, 1fr) auto;
 	gap: 14px;
 	align-items: center;
 	padding: 8px 14px 8px 8px;
 	box-shadow: var(--pt-bevel-drop);
-	transition: transform 120ms;
+	rotate: -1.6deg;
+	transition:
+		rotate 140ms,
+		translate 140ms;
 }
 
-.pt-mode:hover {
-	transform: translateY(-3px);
+.pt-mode:hover,
+.pt-mode:focus-visible {
+	rotate: 0deg;
+	translate: 0 -3px;
 }
 
 .pt-mode .pt-art {
@@ -269,18 +281,36 @@
 	padding: 12px 6px 16px;
 }
 
+/* Four snapshots pinned in a row, none of them quite straight. The one
+ * under the pointer straightens and steps up. */
 .pt-modes__tile {
 	gap: 8px;
 	align-content: start;
 	padding: 10px 10px 14px;
 	border-top: 10px solid var(--pt-tool);
 	box-shadow: 0 7px 0 rgba(0, 0, 0, 0.55);
-	transition: transform 140ms;
+	rotate: var(--tilt, -1.4deg);
+	transition:
+		rotate 140ms,
+		translate 140ms;
+}
+
+.pt-modes__tile:nth-child(2) {
+	--tilt: 1.1deg;
+}
+
+.pt-modes__tile:nth-child(3) {
+	--tilt: -0.7deg;
+}
+
+.pt-modes__tile:nth-child(4) {
+	--tilt: 1.6deg;
 }
 
 .pt-modes__tile:hover,
 .pt-modes__tile:focus-visible {
-	transform: translateY(-10px);
+	rotate: 0deg;
+	translate: 0 -10px;
 }
 
 .pt-modes__tile[aria-pressed="true"] {

@@ -3,8 +3,11 @@
  * list scrolls inside its own. */
 
 .pt-op {
+	--pt-shade-l: 270px;
+	--pt-shade-r: 340px;
+
 	display: grid;
-	grid-template-columns: 270px minmax(0, 1fr) 340px;
+	grid-template-columns: var(--pt-shade-l) minmax(0, 1fr) var(--pt-shade-r);
 	gap: 16px;
 	min-height: 0;
 }
@@ -33,6 +36,9 @@
 .pt-op__list {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
+	/* Rows keep their full height and the list scrolls; without this a short
+	 * window squeezes every card and cuts its notes off. */
+	grid-auto-rows: max-content;
 	gap: 14px;
 	align-content: start;
 	padding: 0 6px 6px 0;
@@ -41,12 +47,19 @@
 
 /* ---------- A trade: a bar, one row of items, and the notes ---------- */
 
+/* A trade, and a finished one in Recently done, is a card with round
+ * corners: the one thing on this screen that is a surface of its own. */
+.pt-trade,
+.pt-op__list .pt-row {
+	background: var(--pt-stripes), var(--pt-panel);
+	border-radius: var(--pt-r-card);
+	box-shadow: var(--pt-drop);
+}
+
 .pt-trade {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
-	background: var(--pt-stripes), var(--pt-panel);
-	border-radius: 2px;
-	box-shadow: var(--pt-drop);
+	overflow: hidden;
 }
 
 /* One line: a long name gives way, the two buttons keep the right end. */
@@ -81,7 +94,7 @@
 	line-height: 1;
 	color: #fff9e6;
 	background: var(--pt-grn-dark);
-	border-radius: 2px;
+	border-radius: 5px;
 }
 
 .pt-trade__rep.is-new {
@@ -90,17 +103,17 @@
 }
 
 .pt-trade header .pt-btn {
+	--lift: var(--pt-bevel), 0 2px 0 rgba(0, 0, 0, 0.45);
+
 	padding: 7px 12px 5px;
 	font-size: 16px;
-	box-shadow:
-		var(--pt-bevel),
-		0 2px 0 rgba(0, 0, 0, 0.45);
 }
 
 /* A bookmarked trade keeps its button lit. */
 .pt-trade header .pt-btn.is-on {
+	--plate: var(--pt-fill-tool);
+
 	color: var(--pt-on-tool);
-	background: var(--pt-fill-tool);
 }
 
 .pt-trade header .pt-btn svg {
@@ -226,9 +239,7 @@
 	display: flex;
 	gap: 10px;
 	align-items: center;
-	padding: 6px 10px 6px 6px;
-	background: var(--pt-panel-deep);
-	border-radius: 2px;
+	padding: 3px 0;
 }
 
 /* A long name gives way, so the price and the time always show. */
@@ -290,15 +301,17 @@
 .pt-op__list .pt-stamp {
 	flex: none;
 	font-size: 18px;
-	color: var(--pt-grn-dark);
-	border-color: var(--pt-grn-dark);
+	color: var(--pt-grn-hi);
+	border-color: var(--pt-grn-hi);
 }
 
 /* ---------- A smaller laptop: the side panels give the list room ---------- */
 
 @media (max-width: 1300px) {
 	.pt-op {
-		grid-template-columns: 220px minmax(0, 1fr) 322px;
+		--pt-shade-l: 220px;
+		--pt-shade-r: 322px;
+
 		gap: 12px;
 	}
 }
