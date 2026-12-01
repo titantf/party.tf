@@ -171,66 +171,122 @@ export const ITEMS = {
 export interface SavedLoadout {
 	by: string;
 	classId: TfClass;
+	/** The item that stands for it in a one line row. */
 	hat: Item;
-	items: readonly Item[];
 	name: string;
+	/** The loadout as its link writes it: slots by definition index. */
+	query: string;
 	saves: number;
 }
 
+function saved(
+	classId: TfClass,
+	slots: string,
+	hat: Item,
+	name: string,
+	by: string,
+	saves: number
+): SavedLoadout {
+	return { by, classId, hat, name, query: `c=${classId}&${slots}`, saves };
+}
+
 export const LOADOUTS: readonly SavedLoadout[] = [
-	{
-		by: "Miss Pauling's intern",
-		classId: "soldier",
-		hat: ITEMS.teamCaptain,
-		items: [
-			ITEMS.teamCaptain,
-			ITEMS.original,
-			ITEMS.gunboats,
-			ITEMS.marketGardener,
-		],
-		name: "Sunday Best Soldier",
-		saves: 412,
-	},
-	{
-		by: "Dell_Conagher",
-		classId: "engineer",
-		hat: ITEMS.tenGallon,
-		items: [ITEMS.tenGallon, ITEMS.frontierJustice, ITEMS.wrench],
-		name: "Lone Star Classic",
-		saves: 268,
-	},
-	{
-		by: "tavish.d",
-		classId: "demoman",
-		hat: ITEMS.stovePipe,
-		items: [ITEMS.stovePipe, ITEMS.eyelander],
-		name: "Highland Formal",
-		saves: 197,
-	},
-	{
-		by: "batters_up",
-		classId: "scout",
-		hat: ITEMS.bonkHelm,
-		items: [ITEMS.bonkHelm, ITEMS.forceANature, ITEMS.madMilk, ITEMS.atomizer],
-		name: "Bonk Boy Deluxe",
-		saves: 154,
-	},
-	{
-		by: "herr_doktor",
-		classId: "medic",
-		hat: ITEMS.pickelhaube,
-		items: [ITEMS.pickelhaube, ITEMS.mediGun, ITEMS.ubersaw],
-		name: "Prussian House Call",
-		saves: 131,
-	},
-	{
-		by: "le_sapeur",
-		classId: "spy",
-		hat: ITEMS.fancyFedora,
-		items: [ITEMS.fancyFedora, ITEMS.ambassador],
-		name: "Gentleman of Fortune",
-		saves: 96,
-	},
+	saved(
+		"soldier",
+		"primary=513&secondary=133&melee=416&cosmetic1=378&cosmetic2=446",
+		ITEMS.teamCaptain,
+		"Sunday Best Soldier",
+		"Miss Pauling's intern",
+		412
+	),
+	saved(
+		"pyro",
+		"primary=215&secondary=39&melee=38&cosmetic1=105&cosmetic2=102&effect=burning-flames",
+		ITEMS.brigadeHelm,
+		"Fire Marshal",
+		"mmmph_mph",
+		344
+	),
+	saved(
+		"engineer",
+		"primary=141&secondary=140&cosmetic1=94",
+		ITEMS.tenGallon,
+		"Lone Star Classic",
+		"Dell_Conagher",
+		268
+	),
+	saved(
+		"heavy",
+		"primary=424&secondary=42&melee=43&cosmetic1=96",
+		ITEMS.ushanka,
+		"Iron Curtain Call",
+		"misha.pootis",
+		231
+	),
+	saved(
+		"demoman",
+		"secondary=131&melee=132&cosmetic1=120&held=melee",
+		ITEMS.stovePipe,
+		"Highland Formal",
+		"tavish.d",
+		197
+	),
+	saved(
+		"scout",
+		"primary=45&secondary=222&melee=450&cosmetic1=106&cosmetic2=451",
+		ITEMS.bonkHelm,
+		"Bonk Boy Deluxe",
+		"batters_up",
+		154
+	),
+	saved(
+		"medic",
+		"primary=305&secondary=35&cosmetic1=50&held=secondary",
+		ITEMS.pickelhaube,
+		"Prussian House Call",
+		"herr_doktor",
+		131
+	),
+	saved(
+		"sniper",
+		"primary=56&secondary=58&melee=232&cosmetic1=109",
+		ITEMS.panama,
+		"Outback Tracker",
+		"piss_poor_planning",
+		118
+	),
+	saved(
+		"spy",
+		"secondary=61&melee=225&cosmetic1=55&held=secondary",
+		ITEMS.fancyFedora,
+		"Gentleman of Fortune",
+		"le_sapeur",
+		96
+	),
+	saved(
+		"soldier",
+		"primary=228&melee=775&cosmetic1=251-pb8383b&light=dusk",
+		ITEMS.blackBox,
+		"Parade Ground",
+		"jane.doe",
+		88
+	),
+	saved(
+		"heavy",
+		"melee=43&cosmetic1=246&cosmetic2=49&held=melee",
+		ITEMS.ushanka,
+		"Boxing Day",
+		"sasha_fan_1",
+		73
+	),
+	saved(
+		"engineer",
+		"primary=527&cosmetic1=95&effect=green-energy&light=spot",
+		ITEMS.engineersCap,
+		"Night Shift",
+		"sentry_down",
+		61
+	),
 ];
 
 export interface Trade {

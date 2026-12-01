@@ -34,6 +34,7 @@ import {
 	type WeaponSlot,
 } from "./loadout-kit";
 import {
+	type LoadoutLink,
 	MAX_LOADOUT_NAME,
 	readLoadout,
 	rememberLoadout,
@@ -88,17 +89,23 @@ export function LoadoutsView() {
 		[catalog.catalog, cls, effect, held, kit]
 	);
 
+	/** Puts a loadout on the merc: one from a link, or one from Browse. */
+	function open(loadout: LoadoutLink) {
+		setCls(loadout.cls);
+		setEdited(loadout.kit);
+		setHeld(loadout.held);
+		setSlot(loadout.held);
+		setLight(loadout.light);
+		setEffect(loadout.effect);
+		setName(loadout.name);
+	}
+
 	// A link that names a loadout opens it.
+	// biome-ignore lint/correctness/useExhaustiveDependencies: read once, when the screen opens
 	useEffect(() => {
 		const link = readLoadout(window.location.search);
 		if (link) {
-			setCls(link.cls);
-			setEdited(link.kit);
-			setHeld(link.held);
-			setSlot(link.held);
-			setLight(link.light);
-			setEffect(link.effect);
-			setName(link.name);
+			open(link);
 		}
 		setLinked(true);
 	}, []);
@@ -160,7 +167,14 @@ export function LoadoutsView() {
 				<Subtabs at={tab} note="Example data" onPick={setTab} tabs={TABS} />
 				<div className="pt-cards pt-scroll">
 					{LOADOUTS.map((loadout) => (
-						<LoadoutCard key={loadout.name} loadout={loadout} />
+						<LoadoutCard
+							key={loadout.name}
+							loadout={loadout}
+							onOpen={(picked) => {
+								open(picked);
+								setTab("build");
+							}}
+						/>
 					))}
 				</div>
 			</div>
