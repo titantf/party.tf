@@ -100,6 +100,7 @@ describe.skipIf(!hasHudBase)(
 				colour: "117 107 94 255",
 				face: { family: "TF2", tall: 16, weight: 500 },
 				font: "HudClassHealth",
+				textAlignment: "center",
 				xpos: "76",
 			});
 			// Chat panels read their fonts from chatscheme.res, not clientscheme.res.
