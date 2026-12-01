@@ -3,10 +3,15 @@
 //
 //   <base>/classes/<class>.glb       the nine class models (idle and proud clips)
 //   <base>/stances/<class>.json      TF2's stand poses per weapon slot
+//   <base>/anims/<class>.glb         TF2's animations per class (anims.py)
+//   <base>/anims/<class>.json        their clip index: name, length, loop...
 //   <base>/models/<item path>.glb    converted item models, by TF2 model path
 //   <base>/icons/<icon path>.webp    backpack icons
 //   <base>/items-<class>.json        the item catalog of one class
 //   <base>/effects.json              unusual effect names by id
+//   <base>/skins/blu.json            what BLU changes per RED material (skins.py)
+//   <base>/skins/<texture>.webp      the BLU textures it names
+//   <base>/maps/index.json           the TF2 maps a scene can stand in (maps.ts)
 
 import { promiseCache } from "./cache";
 
@@ -30,6 +35,14 @@ export function stanceUrl(base: string, cls: string): string {
 	return `${base}/stances/${cls}.json`;
 }
 
+export function clipsUrl(base: string, cls: string): string {
+	return `${base}/anims/${cls}.glb`;
+}
+
+export function clipIndexUrl(base: string, cls: string): string {
+	return `${base}/anims/${cls}.json`;
+}
+
 /**
  * The GLB of an item, by its TF2 model path under models/ without .mdl,
  * such as "player/items/soldier/soldier_hat". A leading "models/" and a
@@ -49,6 +62,16 @@ export function iconUrl(base: string, icon: string): string {
 
 export function catalogUrl(base: string, cls: string): string {
 	return `${base}/items-${cls}.json`;
+}
+
+/** The index of what a team's skin changes, such as skins/blu.json. */
+export function skinIndexUrl(base: string, team: string): string {
+	return `${base}/skins/${team}.json`;
+}
+
+/** A team skin's texture, by its path under TF2's materials/. */
+export function skinTextureUrl(base: string, texture: string): string {
+	return `${base}/skins/${texture}.webp`;
 }
 
 /** JSON files by URL, fetched once a page; a failure is retried next time. */

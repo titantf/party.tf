@@ -28,6 +28,26 @@ function ownTint(extras: TfMaterialExtras): string | undefined {
 	return typeof extras.rn_tint === "string" ? extras.rn_tint : undefined;
 }
 
+/** Where paintItem notes a material's paint, for a look that redraws it. */
+const PAINT_KEY = "stagePaintTint";
+
+/** The paint a paint-masked material wears, or undefined. */
+export function paintOf(material: Three.Material): Three.Color | undefined {
+	return material.userData[PAINT_KEY] as Three.Color | undefined;
+}
+
+/** Puts TF2's paint step into a shader whose material has a map. */
+export function paintShader(
+	shader: Three.WebGLProgramParametersWithUniforms,
+	tint: Three.Color
+): void {
+	shader.uniforms.paintTint = { value: tint };
+	shader.fragmentShader = `uniform vec3 paintTint;\n${shader.fragmentShader.replace(
+		"#include <map_fragment>",
+		PAINT_FRAGMENT
+	)}`;
+}
+
 /** A paint-masked material: opaque, its map tinted by `tint` through the
  * map's alpha. */
 function applyPaintMask(
@@ -37,13 +57,8 @@ function applyPaintMask(
 	material.transparent = false;
 	material.alphaTest = 0;
 	material.depthWrite = true;
-	material.onBeforeCompile = (shader) => {
-		shader.uniforms.paintTint = { value: tint };
-		shader.fragmentShader = `uniform vec3 paintTint;\n${shader.fragmentShader.replace(
-			"#include <map_fragment>",
-			PAINT_FRAGMENT
-		)}`;
-	};
+	material.userData[PAINT_KEY] = tint;
+	material.onBeforeCompile = (shader) => paintShader(shader, tint);
 	material.customProgramCacheKey = () => `paint-${tint.getHexString()}`;
 	material.needsUpdate = true;
 }

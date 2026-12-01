@@ -6,6 +6,7 @@ import type * as Three from "three";
 
 import { itemModelUrl } from "./assets";
 import { paintItem } from "./materials";
+import type { TeamSkin } from "./team-skins";
 import { disposeTree, eachBone, findUp, skinnedMeshes } from "./tree";
 
 /** One item to put on, by its TF2 model path. */
@@ -158,7 +159,8 @@ export interface Dressed {
 }
 
 /**
- * Loads the items' models and puts them on the class model. Body groups the
+ * Loads the items' models and puts them on the class model, in the team's
+ * skin when `skin` is given (BLU; RED is the models' own). Body groups the
  * items hide are hidden. Answers once every model is on; a model that fails
  * to load is left off.
  */
@@ -167,7 +169,8 @@ export async function putOn(
 	load: (url: string) => Promise<{ scene: Three.Object3D }>,
 	base: string,
 	merc: Three.Object3D,
-	items: readonly StageItem[]
+	items: readonly StageItem[],
+	skin: TeamSkin | null = null
 ): Promise<Dressed> {
 	const hidden: Three.Object3D[] = [];
 	const hide = new Set(items.flatMap((item) => item.hide ?? []));
@@ -187,6 +190,7 @@ export async function putOn(
 			}
 			try {
 				const gltf = await load(itemModelUrl(base, item.model));
+				await skin?.wearItem(gltf.scene);
 				paintItem(THREE, gltf.scene, item.paint);
 				added.push(...bonemerge(THREE, merc, pose, gltf.scene));
 			} catch {

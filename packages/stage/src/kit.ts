@@ -3,6 +3,8 @@
 // here is on the GPU, so every stage on a page shares it.
 
 import type * as Three from "three";
+import type { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import type { OutlineEffect } from "three/examples/jsm/effects/OutlineEffect.js";
 import type { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import type { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import type { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
@@ -13,6 +15,10 @@ export interface StageKit {
 	cloneSkinned: typeof clone;
 	GLTFLoader: typeof GLTFLoader;
 	MeshoptDecoder: typeof MeshoptDecoder;
+	/** Orbit, pan and zoom with the pointer: the editor's free camera. */
+	OrbitControls: typeof OrbitControls;
+	/** Ink outlines round every mesh, for the cel look. */
+	OutlineEffect: typeof OutlineEffect;
 	RoomEnvironment: typeof RoomEnvironment;
 	THREE: typeof Three;
 }
@@ -26,10 +32,14 @@ export function loadStageKit(): Promise<StageKit> {
 		import("three/examples/jsm/libs/meshopt_decoder.module.js"),
 		import("three/examples/jsm/utils/SkeletonUtils.js"),
 		import("three/examples/jsm/environments/RoomEnvironment.js"),
-	]).then(([THREE, loader, meshopt, skeleton, room]) => ({
+		import("three/examples/jsm/effects/OutlineEffect.js"),
+		import("three/examples/jsm/controls/OrbitControls.js"),
+	]).then(([THREE, loader, meshopt, skeleton, room, outline, orbit]) => ({
 		cloneSkinned: skeleton.clone,
 		GLTFLoader: loader.GLTFLoader,
 		MeshoptDecoder: meshopt.MeshoptDecoder,
+		OrbitControls: orbit.OrbitControls,
+		OutlineEffect: outline.OutlineEffect,
 		RoomEnvironment: room.RoomEnvironment,
 		THREE,
 	}));

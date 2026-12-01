@@ -29,6 +29,19 @@ export function eachMesh(
 	});
 }
 
+/** A mesh's bounds in world space as drawn now: a skinned mesh's through
+ * its bones, since it keeps its own in its skeleton's rest. World matrices
+ * must be up to date. */
+export function drawnBounds(THREE: typeof Three, mesh: Three.Mesh): Three.Box3 {
+	if (isSkinnedMesh(mesh)) {
+		mesh.computeBoundingBox();
+		return (mesh.boundingBox ?? new THREE.Box3())
+			.clone()
+			.applyMatrix4(mesh.matrixWorld);
+	}
+	return new THREE.Box3().setFromObject(mesh);
+}
+
 /** Every skinned mesh under root, root included. */
 export function skinnedMeshes(root: Three.Object3D): Three.SkinnedMesh[] {
 	const found: Three.SkinnedMesh[] = [];
