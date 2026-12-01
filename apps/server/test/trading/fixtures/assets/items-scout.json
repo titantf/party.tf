@@ -1,0 +1,35 @@
+{
+  "class": "scout",
+  "items": {
+    "13": {
+      "n": "Scattergun",
+      "s": "primary",
+      "m": "models/weapons/c_models/c_scattergun",
+      "i": "backpack/weapons/c_models/c_scattergun"
+    },
+    "0": {
+      "n": "Bat",
+      "s": "melee",
+      "m": "models/weapons/c_models/c_bat",
+      "i": "backpack/weapons/c_models/c_bat"
+    },
+    "22": {
+      "n": "Pistol",
+      "s": "secondary",
+      "m": "models/weapons/c_models/c_pistol",
+      "i": "backpack/weapons/c_models/c_pistol"
+    },
+    "378": {
+      "n": "The Team Captain",
+      "s": "cosmetic",
+      "m": "models/player/items/all_class/all_captain",
+      "i": "backpack/player/items/all_class/all_captain"
+    },
+    "126": {
+      "n": "Bill's Hat",
+      "s": "cosmetic",
+      "m": "models/player/items/all_class/bills_hat",
+      "i": "backpack/player/items/all_class/bills_hat"
+    }
+  }
+}

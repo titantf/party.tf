@@ -1,0 +1,23 @@
+{
+  "class": "sniper",
+  "items": {
+    "14": {
+      "n": "Sniper Rifle",
+      "s": "primary",
+      "m": "models/weapons/c_models/c_sniperrifle",
+      "i": "backpack/weapons/c_models/c_sniperrifle"
+    },
+    "378": {
+      "n": "The Team Captain",
+      "s": "cosmetic",
+      "m": "models/player/items/all_class/all_captain",
+      "i": "backpack/player/items/all_class/all_captain"
+    },
+    "126": {
+      "n": "Bill's Hat",
+      "s": "cosmetic",
+      "m": "models/player/items/all_class/bills_hat",
+      "i": "backpack/player/items/all_class/bills_hat"
+    }
+  }
+}

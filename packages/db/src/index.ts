@@ -8,3 +8,7 @@ export async function createDb(env: DatabaseConfig) {
 }
 
 export type Database = Awaited<ReturnType<typeof createDb>>;
+
+export async function closeDb(): Promise<void> {
+	await mongoose.disconnect();
+}

@@ -1,0 +1,23 @@
+{
+  "class": "medic",
+  "items": {
+    "29": {
+      "n": "Medi Gun",
+      "s": "secondary",
+      "m": "models/weapons/c_models/c_medigun",
+      "i": "backpack/weapons/c_models/c_medigun"
+    },
+    "378": {
+      "n": "The Team Captain",
+      "s": "cosmetic",
+      "m": "models/player/items/all_class/all_captain",
+      "i": "backpack/player/items/all_class/all_captain"
+    },
+    "126": {
+      "n": "Bill's Hat",
+      "s": "cosmetic",
+      "m": "models/player/items/all_class/bills_hat",
+      "i": "backpack/player/items/all_class/bills_hat"
+    }
+  }
+}

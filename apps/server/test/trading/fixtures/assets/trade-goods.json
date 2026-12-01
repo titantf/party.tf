@@ -1,0 +1,124 @@
+{
+  "items": {
+    "699": {
+      "craftClass": null,
+      "icon": "backpack/player/items/all_class/something_special",
+      "itemClass": "craft_item",
+      "kind": "tool",
+      "name": "Something Special For Someone Special",
+      "toolType": null,
+      "tradable": false,
+      "type": "Ring"
+    },
+    "725": {
+      "craftClass": null,
+      "icon": "backpack/crafting/mvm_ticket",
+      "itemClass": "craft_item",
+      "kind": "tool",
+      "name": "Tour of Duty Ticket",
+      "toolType": null,
+      "tradable": true,
+      "type": "Ticket"
+    },
+    "5000": {
+      "craftClass": "craft_bar",
+      "icon": "backpack/crafting/pile_of_junk",
+      "itemClass": "craft_item",
+      "kind": "metal",
+      "name": "Scrap Metal",
+      "toolType": null,
+      "tradable": true,
+      "type": "Craft Item"
+    },
+    "5001": {
+      "craftClass": "craft_bar",
+      "icon": "backpack/crafting/pile_of_junk2",
+      "itemClass": "craft_item",
+      "kind": "metal",
+      "name": "Reclaimed Metal",
+      "toolType": null,
+      "tradable": true,
+      "type": "Craft Item"
+    },
+    "5002": {
+      "craftClass": "craft_bar",
+      "icon": "backpack/crafting/pile_of_junk3",
+      "itemClass": "craft_item",
+      "kind": "metal",
+      "name": "Refined Metal",
+      "toolType": null,
+      "tradable": true,
+      "type": "Craft Item"
+    },
+    "5020": {
+      "craftClass": "tool",
+      "icon": "backpack/crafting/tag",
+      "itemClass": "tool",
+      "kind": "tool",
+      "name": "Name Tag",
+      "toolType": "name",
+      "tradable": true,
+      "type": "Tool"
+    },
+    "5021": {
+      "craftClass": "tool",
+      "icon": "backpack/player/items/crafting/key",
+      "itemClass": "tool",
+      "kind": "key",
+      "name": "Mann Co. Supply Crate Key",
+      "toolType": "decoder_ring",
+      "tradable": true,
+      "type": "Tool"
+    },
+    "5022": {
+      "craftClass": "supply_crate",
+      "icon": "backpack/player/items/crafting/crate",
+      "itemClass": "supply_crate",
+      "kind": "crate",
+      "name": "Mann Co. Supply Crate",
+      "toolType": null,
+      "tradable": true,
+      "type": "Supply Crate"
+    },
+    "5044": {
+      "craftClass": "tool",
+      "icon": "backpack/crafting/desc_tag",
+      "itemClass": "tool",
+      "kind": "tool",
+      "name": "Description Tag",
+      "toolType": "desc",
+      "tradable": true,
+      "type": "Tool"
+    },
+    "5046": {
+      "craftClass": "tool",
+      "icon": "backpack/player/items/crafting/teampaint",
+      "itemClass": "tool",
+      "kind": "tool",
+      "name": "Team Spirit",
+      "toolType": "paint_can",
+      "tradable": true,
+      "type": "Tool"
+    },
+    "5049": {
+      "craftClass": "tool",
+      "icon": "backpack/player/items/crafting/key",
+      "itemClass": "tool",
+      "kind": "key",
+      "name": "Mann Co. Supply Crate Key",
+      "toolType": "decoder_ring",
+      "tradable": true,
+      "type": "Tool"
+    },
+    "5726": {
+      "craftClass": null,
+      "icon": "backpack/crafting/professional_grease_basic",
+      "itemClass": "tool",
+      "kind": "tool",
+      "name": "Killstreak Rocket Launcher Kit",
+      "toolType": "killstreakifier",
+      "tradable": true,
+      "type": "Killstreak Kit"
+    }
+  }
+}

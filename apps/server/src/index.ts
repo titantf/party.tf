@@ -20,6 +20,8 @@ import { cors } from "hono/cors";
 
 import { ENV } from "./env.server";
 import { auth } from "./services";
+import { createTradingDeps } from "./trading/context";
+import { tradingRoutes } from "./trading/routes";
 
 initLogger({
 	env: { service: "party.tf-server" },
@@ -56,6 +58,11 @@ app.use(
 );
 
 app.on(["POST", "GET"], "/api/auth/*", async (c) => auth.handler(c.req.raw));
+
+app.route(
+	"/api/trading",
+	tradingRoutes(await createTradingDeps(ENV.TF_ASSETS_DIR))
+);
 
 const nativeAppUrl = "party.tf://";
 const allowedNativeProtocols = new Set([

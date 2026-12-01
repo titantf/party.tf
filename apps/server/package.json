@@ -13,6 +13,7 @@
   "dependencies": {
     "@ai-sdk/devtools": "^1.0.73",
     "@openrouter/ai-sdk-provider": "^3.1.0",
+    "@party.tf/api-client": "workspace:*",
     "@party.tf/auth": "workspace:*",
     "@party.tf/db": "workspace:*",
     "ai": "catalog:",
