@@ -1,72 +1,252 @@
-/* HUD builder, part two: the element list, the inspector, the gallery, and narrow-screen rules. */
+/* HUD builder, the controls: the moment under the board, the side panel
+ * (elements, the picked one, the HUD's style), the presets, and the
+ * narrow-screen rules. Groups sit on darker fills, never inside lines. */
 
-/* ---------- Under the frame: the element list ---------- */
+/* ---------- Under the board ---------- */
 
 .pt-hud__layers {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 10px 14px;
+	gap: 8px 16px;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.pt-hb-states,
+.pt-hb-tools {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 14px;
 	align-items: center;
 }
 
-.pt-hud__layers .pt-picks {
+.pt-hb-states .pt-picks {
+	gap: 4px;
+}
+
+.pt-hb-states .pt-picks button,
+.pt-hb-tools .pt-picks button,
+.pt-hb-tools .pt-btn--sm {
+	padding: 6px 7px 4px;
+	font-size: 13px;
+}
+
+.pt-hb-tools .pt-picks {
+	gap: 4px;
+}
+
+/* ---------- The side panel ---------- */
+
+.pt-side--pinned.pt-hb-side {
+	grid-template-rows: auto minmax(0, 1fr) auto;
+	gap: 12px;
+}
+
+.pt-hb-views {
+	gap: 5px;
+}
+
+.pt-hb-views button {
 	flex: 1;
+	justify-content: center;
+	padding: 8px 6px 6px;
+	font-size: 16px;
 }
-
-.pt-hud__layers .pt-picks button {
-	padding: 7px 11px 5px;
-	font-size: 15px;
-}
-
-/* ---------- The inspector ---------- */
 
 .pt-hud__inspect {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
-	gap: 20px;
+	gap: 12px;
+	align-content: start;
 }
+
+.pt-hb-group {
+	display: grid;
+	gap: 10px;
+	padding: 10px 12px 12px;
+	background: rgba(12, 9, 7, 0.42);
+	border-radius: var(--pt-r);
+}
+
+.pt-hb-group > header {
+	display: flex;
+	gap: 10px;
+	align-items: baseline;
+	justify-content: space-between;
+}
+
+.pt-hb-group h3 {
+	margin: 0;
+	font-family: var(--pt-display);
+	font-size: 18px;
+	font-weight: 400;
+	line-height: 1;
+	color: var(--pt-cream);
+	text-transform: uppercase;
+}
+
+/* ---------- The element list ---------- */
+
+.pt-hb-items {
+	display: grid;
+	gap: 2px;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.pt-hb-item {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+	border-radius: 5px;
+}
+
+.pt-hb-item:hover {
+	background: rgba(235, 226, 202, 0.08);
+}
+
+.pt-hb-item.is-on {
+	color: var(--pt-on-tool);
+	background: var(--pt-fill-tool);
+}
+
+.pt-hb-item.is-part {
+	margin-left: 16px;
+}
+
+.pt-hb-item__name {
+	flex: 1;
+	min-width: 0;
+	padding: 6px 8px 4px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	font-family: var(--pt-label);
+	font-size: 15px;
+	line-height: 1.1;
+	color: inherit;
+	text-align: left;
+	white-space: nowrap;
+	cursor: pointer;
+	background: none;
+	border: 0;
+}
+
+.pt-hb-item:not(.is-on) .pt-hb-item__name {
+	color: var(--pt-cream);
+}
+
+.pt-hb-item__name small {
+	margin-left: 8px;
+	font-size: 12px;
+	color: var(--pt-muted);
+}
+
+.pt-hb-item.is-on .pt-hb-item__name small {
+	color: inherit;
+	opacity: 0.8;
+}
+
+.pt-hb-eye {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 30px;
+	height: 26px;
+	padding: 0;
+	color: rgba(235, 226, 202, 0.35);
+	cursor: pointer;
+	background: none;
+	border: 0;
+	border-radius: 4px;
+}
+
+.pt-hb-eye.is-shown {
+	color: inherit;
+}
+
+.pt-hb-item:not(.is-on) .pt-hb-eye.is-shown {
+	color: var(--pt-cream);
+}
+
+.pt-hb-eye:hover {
+	background: rgba(235, 226, 202, 0.14);
+}
+
+.pt-hb-eye svg {
+	width: 18px;
+	height: 18px;
+	fill: currentColor;
+}
+
+/* ---------- The picked panel ---------- */
 
 .pt-hud__now {
 	display: grid;
 	gap: 5px;
-	padding-bottom: 14px;
-	border-bottom: 2px solid var(--pt-line);
+	padding: 2px 2px 4px;
 }
 
 .pt-hud__now b {
 	font-family: var(--pt-display);
-	font-size: 30px;
+	font-size: 26px;
 	font-weight: 400;
 	line-height: 1;
 	color: var(--pt-blu-hi);
 	text-transform: uppercase;
 }
 
-.pt-hud__pos {
+.pt-hud__now .pt-cap {
+	text-transform: none;
+	overflow-wrap: anywhere;
+}
+
+.pt-hb-place {
 	display: flex;
-	gap: 16px;
+	gap: 12px;
 	align-items: center;
 	justify-content: space-between;
 }
 
-.pt-hud__pos dl {
-	display: flex;
-	gap: 22px;
-	margin: 0;
+.pt-hb-place__keys {
+	display: grid;
+	flex: 1;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 8px 10px;
 }
 
-.pt-hud__pos dt {
+.pt-hb-field {
+	display: grid;
+	gap: 4px;
+	align-content: start;
+	min-width: 0;
+}
+
+.pt-hb-field > span {
 	font-family: var(--pt-label);
-	font-size: 16px;
+	font-size: 14px;
 	line-height: 1;
 	color: var(--pt-muted);
 }
 
-.pt-hud__pos dd {
-	margin: 4px 0 0;
-	font-family: var(--pt-display);
-	font-size: 30px;
-	line-height: 1;
+.pt-hb-field .pt-input {
+	padding: 7px 9px 6px;
+	font-size: 14px;
+}
+
+.pt-hb-field .pt-input[aria-invalid] {
+	box-shadow:
+		inset 0 0 0 2px var(--pt-red-hi),
+		0 3px 0 rgba(0, 0, 0, 0.45);
+}
+
+.pt-hb-field small,
+.pt-hb-problem {
+	margin: 0;
+	font-family: var(--pt-text);
+	font-size: 12px;
+	line-height: 1.3;
+	color: #ff9a8c;
 }
 
 .pt-hud__nudge {
@@ -77,6 +257,9 @@
 		". d .";
 	grid-template-columns: repeat(3, 30px);
 	gap: 2px;
+	padding: 0;
+	margin: 0;
+	border: 0;
 }
 
 .pt-hud__nudge button {
@@ -89,10 +272,8 @@
 	cursor: pointer;
 	background: var(--pt-fill-plate);
 	border: 0;
-	border-radius: 2px;
-	box-shadow:
-		var(--pt-bevel),
-		0 2px 0 rgba(0, 0, 0, 0.5);
+	border-radius: 5px;
+	box-shadow: var(--pt-bevel-drop);
 }
 
 .pt-hud__nudge button:active {
@@ -133,103 +314,21 @@
 	transform: rotate(90deg);
 }
 
-.pt-hud__fonts {
+.pt-hb-font {
 	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 6px;
-}
-
-.pt-hud__fonts button {
-	display: grid;
-	gap: 4px;
-	justify-items: start;
-	padding: 8px 10px 7px;
-	font-size: 13px;
-	line-height: 1;
-	color: var(--pt-ink);
-	text-align: left;
-	cursor: pointer;
-	background: var(--pt-fill-plate);
-	border: 0;
-	border-radius: 2px;
-	box-shadow:
-		var(--pt-bevel),
-		0 3px 0 rgba(0, 0, 0, 0.5);
-}
-
-.pt-hud__fonts button b {
-	font-size: 26px;
-	font-weight: 400;
-}
-
-.pt-hud__fonts button.is-on {
-	color: var(--pt-on-tool);
-	background: var(--pt-fill-tool);
-}
-
-.pt-app .pt-hud__fonts .pt-hud__upload {
-	display: flex;
-	grid-column: 1 / -1;
-	gap: 8px;
-	align-items: center;
-	justify-content: center;
-	padding: 10px;
-	font-family: var(--pt-display);
-	font-size: 16px;
-	color: var(--pt-cream);
-	text-transform: uppercase;
-	background: none;
-	border: 2px dashed rgba(235, 226, 202, 0.35);
-	box-shadow: none;
-}
-
-.pt-hud__upload:hover {
-	border-color: var(--pt-blu-hi);
-}
-
-.pt-hud__upload svg {
-	width: 16px;
-	height: 16px;
-	fill: currentColor;
-}
-
-.pt-hud__inks {
-	display: flex;
-	flex-wrap: wrap;
+	grid-template-columns: minmax(0, 1fr) 76px;
 	gap: 8px;
 }
 
-.pt-hud__inks button {
-	width: 34px;
-	height: 34px;
-	padding: 0;
-	cursor: pointer;
-	border: 2px solid var(--pt-panel-deep);
-	border-radius: 2px;
-	box-shadow: 0 3px 0 rgba(0, 0, 0, 0.5);
+.pt-hb-font select.pt-input {
+	padding-block: 6px;
 }
 
-.pt-hud__inks button.is-on {
-	outline: 3px solid var(--pt-cream);
-	outline-offset: 2px;
-}
+/* ---------- Download, pinned ---------- */
 
-/* Three health states on one row in the narrow panel. */
-.pt-hud__health {
+.pt-hb-export {
 	display: grid;
-	grid-template-columns: repeat(3, auto);
-}
-
-.pt-picks.pt-hud__health button {
-	justify-content: center;
-	padding-inline: 10px;
-}
-
-.pt-hud__toggles {
-	display: grid;
-	gap: 11px;
-	padding-top: 16px;
-	border-top: 2px solid var(--pt-line);
+	gap: 8px;
 }
 
 .pt-hud__export {
@@ -238,13 +337,37 @@
 	font-size: 30px;
 }
 
-@media (max-width: 760px) {
-	.pt-hud__layers .pt-picks {
-		flex: 1 1 100%;
-		order: 2;
-	}
+/* ---------- The presets ---------- */
 
-	.pt-hud__layers .pt-switch {
-		margin-left: auto;
+.pt-app .pt-hud-card {
+	font: inherit;
+	color: var(--pt-ink);
+	text-align: left;
+	cursor: pointer;
+	border: 0;
+}
+
+.pt-hud-card:hover {
+	filter: brightness(1.05);
+}
+
+.pt-hud-card__shot {
+	display: block;
+}
+
+.pt-hud-card__shot .pt-hud-board {
+	width: 100%;
+}
+
+@media (max-width: 760px) {
+	.pt-hud__layers {
+		flex-direction: column;
+		align-items: stretch;
 	}
+}
+
+.pt-hb-classes {
+	--coin: 24px;
+
+	gap: 3px;
 }

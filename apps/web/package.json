@@ -12,6 +12,7 @@
   "dependencies": {
     "@ai-sdk/react": "catalog:",
     "@party.tf/api-client": "workspace:*",
+    "@party.tf/hud": "workspace:*",
     "@party.tf/stage": "workspace:*",
     "@party.tf/tf-equipped": "workspace:*",
     "@party.tf/ui": "workspace:*",
