@@ -19,6 +19,7 @@ TF2 community tools in one site, split out from Renown.
 | `apps/tui` | Terminal UI (OpenTUI) |
 | `packages/auth` | Better Auth setup |
 | `packages/db` | Mongoose models |
+| `packages/tf-equipped` | What a player has equipped in TF2: the shared contract, the Steam backpack reader, the client reader |
 | `packages/ui` | Shared UI components |
 | `packages/config` | Shared TypeScript config |
 
