@@ -21,7 +21,8 @@ import {
 	type Stances,
 	stanceFor,
 } from "./stance";
-import { eachBone, eachMesh, isSkinnedMesh } from "./tree";
+import type { TeamSkin } from "./team-skins";
+import { drawnBounds, eachBone, eachMesh } from "./tree";
 
 /** A clip of the class model, or a stand pose by weapon slot (primary,
  * secondary, melee, item1, pda, building...). */
@@ -54,6 +55,8 @@ interface BuildInput {
 	load: (url: string) => Promise<GLTF>;
 	pose: MercPose;
 	reducedMotion: boolean;
+	/** The team's skin for the body and items; null for RED. */
+	skin: TeamSkin | null;
 	stances: Stances | null;
 }
 
@@ -79,22 +82,13 @@ function noteBones(root: Three.Object3D) {
 	};
 }
 
-/** Bounds of the body as posed now, and of everything shown. Skinned meshes
- * cache theirs, so each is recomputed from the bones. */
+/** Bounds of the body as posed now, and of everything shown. */
 function posedBounds(THREE: typeof Three, root: Three.Object3D) {
 	root.updateMatrixWorld(true);
 	const body = new THREE.Box3();
 	const all = new THREE.Box3();
 	eachMesh(root, (mesh) => {
-		let box: Three.Box3;
-		if (isSkinnedMesh(mesh)) {
-			mesh.computeBoundingBox();
-			box = (mesh.boundingBox ?? new THREE.Box3())
-				.clone()
-				.applyMatrix4(mesh.matrixWorld);
-		} else {
-			box = new THREE.Box3().setFromObject(mesh);
-		}
+		const box = drawnBounds(THREE, mesh);
 		// Body groups an item hides still count, so the merc stands at his
 		// own height whatever he wears.
 		if (!mesh.userData[ITEM_MARK]) {
@@ -118,12 +112,15 @@ export async function buildMerc(input: BuildInput): Promise<BuiltMerc> {
 	const root = cloneSkinned(gltf.scene);
 	noteRestPose(root);
 	const restore = noteBones(root);
+	// The body's team skin first: putOn's items have materials of their own.
+	await input.skin?.wearBody(root);
 	const dressed: Dressed = await putOn(
 		THREE,
 		input.load,
 		input.base,
 		root,
-		input.items
+		input.items,
+		input.skin
 	);
 	tameMetal(root);
 

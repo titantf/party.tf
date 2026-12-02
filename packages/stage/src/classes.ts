@@ -43,3 +43,6 @@ export const CLASS_YAW: Partial<Readonly<Record<TfClass, number>>> = {
 /** The weapon slots a class stands for, in the order TF2's loadout picks the
  * one in the merc's hands. */
 export const HELD_ORDER = ["primary", "secondary", "melee"] as const;
+
+/** A weapon slot a merc can hold. */
+export type HeldSlot = (typeof HELD_ORDER)[number];

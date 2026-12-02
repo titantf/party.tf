@@ -60,3 +60,7 @@ temp
 # TF2 assets: Valve files, linked from outside git by tools/tf-assets/link.ts
 apps/web/public/assets/tf
 .shots
+
+# Python bytecode (tools/tf-assets)
+__pycache__/
+*.pyc

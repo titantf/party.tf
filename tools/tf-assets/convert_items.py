@@ -3,13 +3,17 @@
 Runs inside Blender with the SourceIO add-on, many items per run:
 
   blender -b --factory-startup --python convert_items.py -- \
-      <tf dir> <list file> <raw glb dir> <icon dir> [texture px] [icon px]
+      <tf dir> <list file> <raw glb dir> <image dir> [texture px] [icon px]
 
 <tf dir> holds models/ and materials/ extracted from the game's VPKs
-(pipeline.py does that). The list file has one job per line:
+(pipeline.py and skins.py do that). The list file has one job per line:
 
   model player/items/soldier/soldier_hat     -> <raw glb dir>/player/items/soldier/soldier_hat.glb
-  icon backpack/player/items/soldier/soldier_hat -> <icon dir>/backpack/.../soldier_hat.webp
+  icon backpack/player/items/soldier/soldier_hat -> <image dir>/backpack/.../soldier_hat.webp
+  texture models/player/soldier/soldier_blue -> <image dir>/models/player/soldier/soldier_blue.webp
+
+A texture job writes one material texture on its own, at most [texture px]
+a side: the BLU skins the stage swaps in (skins.py).
 
 Each GLB is made to sit on the class models the site already has: the
 skeleton is in Source units under a root scaled to metres, so a bone of the
@@ -25,22 +29,23 @@ Prints "OK <job>" or "FAIL <job> <why>" per line.
 """
 
 import os
-import re
 import sys
 import traceback
 
-import addon_utils
 import bpy
 
-argv = sys.argv[sys.argv.index("--") + 1 :]
-tf_dir, list_path, raw_dir, icon_dir = argv[:4]
+# Blender runs this file without its folder on the path.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import vmt  # noqa: E402
+from blender_sourceio import import_mdl, script_args, start_sourceio  # noqa: E402
+
+argv = script_args(4)
+tf_dir, list_path, raw_dir, image_dir = argv[:4]
 texture_px = int(argv[4]) if len(argv) > 4 else 512
 icon_px = int(argv[5]) if len(argv) > 5 else 192
 
-module = next(m.__name__ for m in addon_utils.modules() if "sourceio" in m.__name__.lower())
-addon_utils.enable(module, default_set=True)
-bpy.ops.wm.read_factory_settings(use_empty=True)
-addon_utils.enable(module, default_set=True)
+start_sourceio()
 
 from SourceIO.blender_bindings.operators import source1_operators  # noqa: E402
 from SourceIO.blender_bindings.source1.vtf import import_texture  # noqa: E402
@@ -77,48 +82,17 @@ def wipe():
                 pass
 
 
-def parse_vmt(path, depth=0):
-    """The material's parameters, lower-case keys, includes laid under."""
+def read_game_file(path):
+    """An extracted game file's text by its game path, or None."""
     try:
-        text = open(path, encoding="utf-8", errors="replace").read()
+        with open(os.path.join(tf_dir, *path.split("/")), encoding="utf-8", errors="replace") as handle:
+            return handle.read()
     except OSError:
-        return {}
-    text = re.sub(r"//[^\n]*", "", text)
-    params = {}
-    include = re.search(r'^\s*"?include"?\s+"?([^"\n]+?)"?\s*$', text, re.I | re.M)
-    if include and depth < 4:
-        inner = include.group(1).strip().replace("\\", "/").lower()
-        params.update(parse_vmt(os.path.join(tf_dir, inner), depth + 1))
-    for key, quoted, bare in re.findall(
-        r'^\s*"?(\$\w+)"?\s+(?:"([^"\n]*)"|([^\s{}"]+))', text, re.M
-    ):
-        params[key.lower()] = (quoted or bare).strip()
-    return params
-
-
-def colour(value):
-    """"{255 128 0}" or "[1 .5 0]" as #rrggbb, None when it is white."""
-    if not value:
         return None
-    numbers = re.findall(r"-?\d*\.?\d+", value)
-    if len(numbers) < 3:
-        return None
-    parts = [float(n) for n in numbers[:3]]
-    if "{" in value:
-        parts = [p / 255 for p in parts]
-    rgb = tuple(round(max(0.0, min(1.0, p)) * 255) for p in parts)
-    if rgb == (255, 255, 255):
-        return None
-    return "#%02x%02x%02x" % rgb
 
 
 def texture_file(name):
-    clean = name.replace("\\", "/").lower().strip().lstrip("/")
-    if clean.endswith(".vtf"):
-        clean = clean[:-4]
-    if clean.startswith("materials/"):
-        clean = clean[len("materials/") :]
-    return os.path.join(tf_dir, "materials", *clean.split("/")) + ".vtf"
+    return os.path.join(tf_dir, "materials", *vmt.texture_key(name).split("/")) + ".vtf"
 
 
 def load_vtf(path):
@@ -134,14 +108,12 @@ def shrink(image, limit):
 
 
 def plain_material(mat):
-    full = str(mat.get("full_path", "")).replace("\\", "/").lower().lstrip("/")
-    if full.startswith("materials/"):
-        full = full[len("materials/") :]
+    full = vmt.texture_key(str(mat.get("full_path", "")))
     if full.endswith(".vmt"):
         full = full[:-4]
-    params = parse_vmt(os.path.join(tf_dir, "materials", *full.split("/")) + ".vmt") if full else {}
+    params = (vmt.params(read_game_file, f"materials/{full}.vmt") or {}) if full else {}
 
-    tint = colour(params.get("$colortint_base")) or colour(params.get("$color2"))
+    tint = vmt.tint(params)
     mask = params.get("$blendtintbybasealpha", "0").strip('"') not in ("", "0")
     see_through = None
     if params.get("$translucent", "0") not in ("", "0") or params.get("$additive", "0") not in ("", "0"):
@@ -205,21 +177,7 @@ def convert_model(key):
         return "no mdl"
     wipe()
     captured.clear()
-    folder, name = os.path.split(path)
-    bpy.ops.sourceio.mdl(
-        filepath=path,
-        directory=folder + os.sep,
-        files=[{"name": name}],
-        scale=1.0,
-        import_animations=False,
-        import_include_animations=False,
-        create_flex_drivers=False,
-        import_physics=False,
-        import_textures=False,
-        use_bvlg=False,
-        bodygroup_vis_switches=False,
-        discover_resources=True,
-    )
+    import_mdl(path, animations=False)
     meshes = [o for o in bpy.data.objects if o.type == "MESH"]
     armature = next((o for o in bpy.data.objects if o.type == "ARMATURE"), None)
     if not meshes:
@@ -313,10 +271,25 @@ def convert_icon(key):
     path = next((p for p in (base + "_large.vtf", base + ".vtf") if os.path.exists(p)), None)
     if path is None:
         return "no vtf"
+    return save_webp(path, key, icon_px)
+
+
+def convert_texture(key):
+    """A material's texture on its own (a team skin), by its path under
+    materials/ without .vtf."""
+    path = texture_file(key)
+    if not os.path.exists(path):
+        return "no vtf"
+    return save_webp(path, key, texture_px)
+
+
+def save_webp(vtf_path, key, limit):
+    """The VTF as <image dir>/<key>.webp, at most `limit` pixels a side,
+    alpha kept."""
     wipe()
-    image = load_vtf(path)
-    shrink(image, icon_px)
-    out_path = os.path.join(icon_dir, *key.split("/")) + ".webp"
+    image = load_vtf(vtf_path)
+    shrink(image, limit)
+    out_path = os.path.join(image_dir, *key.split("/")) + ".webp"
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     scene = bpy.context.scene
     scene.view_settings.view_transform = "Standard"
@@ -330,6 +303,8 @@ def convert_icon(key):
     return None
 
 
+CONVERTERS = {"icon": convert_icon, "model": convert_model, "texture": convert_texture}
+
 with open(list_path, encoding="utf-8") as handle:
     jobs = [line.split(None, 1) for line in handle.read().splitlines() if line.strip()]
 
@@ -337,8 +312,12 @@ for job in jobs:
     if len(job) != 2:
         continue
     kind, key = job[0], job[1].strip()
+    convert = CONVERTERS.get(kind)
+    if convert is None:
+        print("FAIL", kind, key, "unknown job kind", flush=True)
+        continue
     try:
-        problem = convert_model(key) if kind == "model" else convert_icon(key)
+        problem = convert(key)
     except Exception as error:  # noqa: BLE001
         traceback.print_exc()
         problem = f"{type(error).__name__}: {error}"

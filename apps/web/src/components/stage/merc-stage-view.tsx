@@ -8,6 +8,7 @@
 import {
 	createMercStage,
 	hasWebGL,
+	type LightId,
 	type MercSpec,
 	type MercStage,
 } from "@party.tf/stage";
@@ -18,17 +19,22 @@ export type MercStageState = "loading" | "ready" | "failed";
 export function MercStageView({
 	className,
 	label,
+	light = "studio",
 	spec,
 }: {
 	className?: string;
 	/** What the merc is, for screen readers. */
 	label: string;
+	/** The light mood; changing it relights the merc at once. */
+	light?: LightId;
 	/** The merc to show; changing it swaps the merc once the new one is in. */
 	spec: MercSpec;
 }) {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	const stageRef = useRef<Promise<MercStage | null> | null>(null);
 	const [state, setState] = useState<MercStageState>("loading");
+	// The light the stage starts in, without recreating it on a new mood.
+	const firstLight = useRef(light);
 	// The merc is swapped when what it is changes, not on every new object.
 	const specKey = JSON.stringify(spec);
 
@@ -43,6 +49,7 @@ export function MercStageView({
 		}
 		let live = true;
 		const pending = createMercStage(canvas, {
+			light: firstLight.current,
 			onState: (next) => live && setState(next),
 		}).catch(() => {
 			if (live) {
@@ -62,6 +69,10 @@ export function MercStageView({
 		const next = JSON.parse(specKey) as MercSpec;
 		stageRef.current?.then((stage) => stage?.setMerc(next));
 	}, [specKey]);
+
+	useEffect(() => {
+		stageRef.current?.then((stage) => stage?.setLight(light));
+	}, [light]);
 
 	return (
 		<canvas
