@@ -135,11 +135,17 @@
 	background: rgba(235, 226, 202, 0.16);
 }
 
-/* A class standing in for a 3D model: a faded emblem, never larger than a portrait. */
+/* A class standing in for its 3D model: its emblem standing at the foot of
+ * the model's box, as the model stands on its plate. */
+.pt-hb-model.pt-hb-centre {
+	align-items: flex-end;
+	padding-bottom: calc(var(--u) * 14);
+}
+
 .pt-hb-model .pt-hb-coin {
-	width: min(100%, calc(var(--u) * 150));
+	width: min(100%, calc(var(--u) * 80));
 	height: auto;
-	opacity: 0.4;
+	opacity: 0.9;
 }
 
 .pt-hb-door {
@@ -201,6 +207,11 @@
 	flex-direction: column;
 	gap: calc(var(--u) * 2);
 	justify-content: flex-end;
+}
+
+/* Chat wraps a long line, as the game's chat does. */
+.pt-hb-chat .pt-hb-words {
+	white-space: normal;
 }
 
 .pt-hb-chat b {

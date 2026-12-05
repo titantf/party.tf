@@ -2,6 +2,7 @@
 // eye beside it hides or shows it in the HUD. Elements TF2 only shows at
 // run time are marked. The picked element opens to list its parts.
 
+import { cn } from "@party.tf/ui/lib/utils";
 import { Group } from "./hud-fields";
 import {
 	type BoardElement,
@@ -44,7 +45,7 @@ function Row({
 					panel.shown ? `Hide ${panel.def.name}` : `Show ${panel.def.name}`
 				}
 				aria-pressed={panel.shown}
-				className={`pt-hb-eye${panel.shown ? "is-shown" : ""}`}
+				className={cn("pt-hb-eye", panel.shown && "is-shown")}
 				onClick={() =>
 					edit((current) =>
 						setVisible(current, panel.target, flippedVisible(panel, current))

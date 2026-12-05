@@ -10,39 +10,14 @@ import type { CSSProperties } from "react";
 import { GAME_ART } from "./hud-art-game";
 import { Bar, Coin } from "./hud-art-kit";
 import { SCREEN_ART } from "./hud-art-screens";
+import { PanelText } from "./hud-art-text";
 import { type ArtProps, panelKey } from "./hud-draw-context";
 import type { BoardPanel } from "./hud-frames";
 import type { PreviewState } from "./hud-moment";
-import {
-	alignStyle,
-	panelColour,
-	panelFont,
-	textStyle,
-	units,
-} from "./hud-paint";
-import { barFill, isBar, PLAYERS, sampleText } from "./hud-samples";
+import { panelColour, units } from "./hud-paint";
+import { barFill, isBar, PLAYERS } from "./hud-samples";
 
 const ART = { ...GAME_ART, ...SCREEN_ART };
-
-/** A label tall enough for this many lines of its font wraps its text, as TF2's wrapping labels do. */
-const WRAP_LINES = 2.2;
-
-/** A text panel: the sample text in the panel's font, colour and alignment. */
-function PanelText({ ctx, element, panel }: ArtProps) {
-	const font = panelFont(panel, ctx.layout);
-	const style: CSSProperties = {
-		...textStyle(font, panelColour(panel, ctx.layout, ctx.state)),
-		...alignStyle(panel.defaults?.textAlignment),
-	};
-	const part = panel === element ? undefined : panel.def;
-	const wraps =
-		font !== undefined && panel.frame.tall >= font.size * WRAP_LINES;
-	return (
-		<span className={wraps ? "is-wrap pt-hb-text" : "pt-hb-text"} style={style}>
-			{sampleText(ctx.screen, element.def, part, ctx.state)}
-		</span>
-	);
-}
 
 type Shape =
 	| "avatar"

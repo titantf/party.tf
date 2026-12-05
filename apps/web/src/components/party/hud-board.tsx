@@ -6,6 +6,7 @@
 // presets' previews).
 
 import type { ScreenDef } from "@party.tf/hud";
+import { cn } from "@party.tf/ui/lib/utils";
 import type { CSSProperties, PointerEvent, RefObject } from "react";
 
 import type { DrawContext } from "./hud-draw-context";
@@ -19,17 +20,13 @@ import {
 	partOrder,
 } from "./hud-frames";
 import type { Extent } from "./hud-geometry";
-import { placementText, screenExtent } from "./hud-geometry";
+import { screenExtent } from "./hud-geometry";
 import { sameTarget, type Target } from "./hud-layout";
 import { inMoment } from "./hud-moment";
 import { HANDLES } from "./hud-placing";
 import { Pic } from "./pic";
 
 type Look = "drawn" | "outline" | "hidden";
-
-/** Room the picked panel's tag needs above it and to its right, in units. */
-const TAG_ROOM = 30;
-const TAG_WIDTH = 200;
 
 /** How the board shows a panel: drawn, as an outline, or not at all. */
 function lookOf(
@@ -111,23 +108,14 @@ function ElementBox({
 	);
 }
 
-/** The picked panel's outline, its name and position, and its resize handles. */
-function Picked({ extent, panel }: { extent: Extent; panel: BoardPanel }) {
-	const text = placementText(panel.defaults, panel.style?.placement);
-	const { frame } = panel;
-	const classes = [
-		"pt-hb-pick",
-		frame.top < TAG_ROOM ? "is-top" : "",
-		frame.left + TAG_WIDTH > extent.wide ? "is-right" : "",
-	];
+/**
+ * The picked panel's outline, drawn just outside its box so it never covers
+ * what it picks, and its resize handles. Its name and position are under the
+ * board.
+ */
+function Picked({ panel }: { panel: BoardPanel }) {
 	return (
-		<div className={classes.join(" ").trim()} style={boxStyle(panel)}>
-			<span className="pt-hb-pick__tag">
-				{panel.def.name}
-				<small>
-					{text.xpos} {text.ypos} {text.wide}x{text.tall}
-				</small>
-			</span>
+		<div className="pt-hb-pick" style={boxStyle(panel)}>
 			{HANDLES.map((edges) => (
 				<i
 					className={`pt-hb-pick__handle is-${edges.replace(" ", "-")}`}
@@ -144,7 +132,7 @@ function Viewmodel({ clear }: { clear: boolean }) {
 	return (
 		<svg
 			aria-hidden="true"
-			className={`pt-hb-viewmodel${clear ? "is-clear" : ""}`}
+			className={cn("pt-hb-viewmodel", clear && "is-clear")}
 			preserveAspectRatio="none"
 			viewBox="0 0 200 140"
 		>
@@ -225,7 +213,7 @@ export function HudBoard({
 						still={still}
 					/>
 				))}
-				{picked ? <Picked extent={extent} panel={picked} /> : null}
+				{picked ? <Picked panel={picked} /> : null}
 			</div>
 			{grid ? (
 				<span aria-hidden="true" className="pt-hud-board__guide" />

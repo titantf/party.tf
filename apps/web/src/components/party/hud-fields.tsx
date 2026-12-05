@@ -2,6 +2,7 @@
 // a text field that takes its value on Enter or when you leave it (and says
 // why a value cannot be used), and a number field kept inside its bounds.
 
+import { cn } from "@party.tf/ui/lib/utils";
 import { type ReactNode, useEffect, useId, useState } from "react";
 
 /** A group of controls on a darker fill, with its heading. */
@@ -58,7 +59,7 @@ export function CommitField({
 	}
 
 	return (
-		<label className={`pt-hb-field${wide ? "is-wide" : ""}`} htmlFor={id}>
+		<label className={cn("pt-hb-field", wide && "is-wide")} htmlFor={id}>
 			<span>{label}</span>
 			<input
 				aria-invalid={problem ? true : undefined}

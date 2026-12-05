@@ -4,6 +4,7 @@
 // Machine. Each draws inside its panel's box.
 
 import type { TfClass } from "@party.tf/stage";
+import { cn } from "@party.tf/ui/lib/utils";
 
 import {
 	Bar,
@@ -77,7 +78,7 @@ function Players({ ctx, element, panel }: ArtProps) {
 				const name = PLAYERS[(index + (blue ? 0 : 6)) % PLAYERS.length];
 				return (
 					<span
-						className={`pt-hb-table__row${index === 0 && blue ? "is-you" : ""}`}
+						className={cn("pt-hb-table__row", index === 0 && blue && "is-you")}
 						key={name}
 						style={{ height: units(tall) }}
 					>

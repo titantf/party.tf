@@ -157,11 +157,16 @@
 		);
 }
 
-/* An element or a part: a box in TF2's units. */
+/* An element or a part: a box in TF2's units. Like vgui, an element clips
+ * its parts to its own box. */
 .pt-hb-el,
 .pt-hb-part {
 	position: absolute;
 	cursor: grab;
+}
+
+.pt-hb-el {
+	overflow: hidden;
 }
 
 .pt-hud-board.is-still .pt-hb-el,
@@ -184,77 +189,43 @@
 	pointer-events: auto;
 }
 
+/* The board shows the HUD as the game draws it: what this moment does not
+ * draw, and what the layout hides, shows its box only under the pointer or
+ * when picked (the element list names them all). */
 .pt-hud-board:not(.is-still) .pt-hb-el:not(.is-container):hover,
 .pt-hud-board:not(.is-still) .pt-hb-el.is-open .pt-hb-part:hover {
 	outline: 1px solid rgba(156, 203, 232, 0.75);
-}
-
-/* Not in this moment of the match: an outline to pick and move. */
-.pt-hb-el.is-outline:not(.is-container) {
-	outline: 1px dashed rgba(235, 226, 202, 0.4);
 	outline-offset: -1px;
 }
 
-/* Hidden by the layout or a switch. */
-.pt-hb-el.is-hidden,
-.pt-hb-part.is-hidden {
-	outline: 1px dashed rgba(217, 92, 80, 0.6);
+.pt-hud-board:not(.is-still) .pt-hb-el.is-outline:not(.is-container):hover,
+.pt-hud-board:not(.is-still) .pt-hb-part.is-outline:hover {
+	outline-style: dashed;
+}
+
+/* Hidden by the layout or a switch: striped once you point at it or pick it. */
+.pt-hb-el.is-hidden:is(:hover, .is-open),
+.pt-hb-part.is-hidden:hover {
+	outline: 1px dashed rgba(217, 92, 80, 0.7);
 	outline-offset: -1px;
 	background: repeating-linear-gradient(
 		-45deg,
-		rgba(184, 56, 59, 0.16) 0 4px,
+		rgba(184, 56, 59, 0.2) 0 4px,
 		transparent 4px 9px
 	);
 }
 
-/* The picked element's parts are outlined so each can be picked. */
-.pt-hb-el.is-open .pt-hb-part {
-	outline: 1px dotted rgba(156, 203, 232, 0.55);
-	outline-offset: -1px;
-}
-
 /* ---------- What is picked: outline, tag and handles ---------- */
 
+/* Outside the box and with no fill, so it never covers what it picks. */
 .pt-hb-pick {
 	position: absolute;
 	z-index: 5;
+	box-sizing: content-box;
+	padding: 3px;
+	margin: -3px;
 	pointer-events: none;
-	outline: 2px dashed var(--pt-blu-hi);
-	outline-offset: 1px;
-	background: rgba(88, 133, 162, 0.14);
-}
-
-.pt-hb-pick__tag {
-	position: absolute;
-	bottom: calc(100% + 6px);
-	left: -3px;
-	display: flex;
-	gap: 8px;
-	align-items: baseline;
-	padding: 4px 7px 2px;
-	font-family: var(--pt-label);
-	font-size: 13px;
-	color: #f2f6f8;
-	white-space: nowrap;
-	background: var(--pt-blu);
-	border-radius: 4px;
-	box-shadow: 0 2px 0 rgba(0, 0, 0, 0.4);
-}
-
-.pt-hb-pick__tag small {
-	font-size: 12px;
-	opacity: 0.8;
-}
-
-/* Near the top or the right of the screen the tag moves inside the board. */
-.pt-hb-pick.is-top .pt-hb-pick__tag {
-	top: calc(100% + 6px);
-	bottom: auto;
-}
-
-.pt-hb-pick.is-right .pt-hb-pick__tag {
-	right: -3px;
-	left: auto;
+	outline: 1px solid var(--pt-blu-hi);
 }
 
 .pt-hb-pick__handle {
@@ -384,9 +355,5 @@
 	.pt-hud__frame::after {
 		width: 56px;
 		height: 18px;
-	}
-
-	.pt-hb-pick__tag small {
-		display: none;
 	}
 }
