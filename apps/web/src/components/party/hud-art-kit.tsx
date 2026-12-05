@@ -120,7 +120,8 @@ export function Coin({ cls }: { cls: TfClass | "random" }) {
 	);
 }
 
-const CROSS = "M8.5 2h7v6.5H22v7h-6.5V22h-7v-6.5H2v-7h6.5z";
+/** TF2's health cross: arms two fifths of its size, wide enough for the number. */
+const CROSS = "M7.2 0h9.6v7.2H24v9.6h-7.2V24H7.2v-7.2H0V7.2h7.2z";
 
 /** The health cross with a number on it, as target IDs and the freeze panel show it. */
 export function HealthCross({

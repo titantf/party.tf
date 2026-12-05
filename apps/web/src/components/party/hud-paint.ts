@@ -150,22 +150,29 @@ export function textStyle(
 	};
 }
 
-const HORIZONTAL: Readonly<Record<string, string>> = {
-	east: "flex-end",
-	west: "flex-start",
-};
-const VERTICAL: Readonly<Record<string, string>> = {
-	north: "flex-start",
-	south: "flex-end",
+type Flex = "center" | "flex-end" | "flex-start";
+
+const WEST: readonly [Flex, Flex] = ["center", "flex-start"];
+
+/** vgui's nine textAlignment values as [vertical, horizontal] flex alignment. */
+const ALIGNMENTS: Readonly<Record<string, readonly [Flex, Flex]>> = {
+	center: ["center", "center"],
+	east: ["center", "flex-end"],
+	north: ["flex-start", "center"],
+	"north-east": ["flex-start", "flex-end"],
+	"north-west": ["flex-start", "flex-start"],
+	south: ["flex-end", "center"],
+	"south-east": ["flex-end", "flex-end"],
+	"south-west": ["flex-end", "flex-start"],
+	west: WEST,
 };
 
-/** vgui's textAlignment ("north-west", "center", "east") as flex alignment; west when unset. */
+/**
+ * vgui's textAlignment as flex alignment. Like vgui, a value it does not know
+ * ("Left") keeps a label's default, west.
+ */
 export function alignStyle(alignment: string | undefined): CSSProperties {
-	const words = (alignment ?? "west").toLowerCase().split("-");
-	const vertical = words.find((word) => word in VERTICAL);
-	const horizontal = words.find((word) => word in HORIZONTAL);
-	return {
-		alignItems: (vertical && VERTICAL[vertical]) || "center",
-		justifyContent: (horizontal && HORIZONTAL[horizontal]) || "center",
-	};
+	const [vertical, horizontal] =
+		ALIGNMENTS[(alignment ?? "").toLowerCase()] ?? WEST;
+	return { alignItems: vertical, justifyContent: horizontal };
 }

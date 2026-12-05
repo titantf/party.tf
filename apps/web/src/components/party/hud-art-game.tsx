@@ -4,6 +4,7 @@
 // panel's settings (the kill feed's lines, colours and font) as the game
 // reads them.
 
+import { cn } from "@party.tf/ui/lib/utils";
 import {
 	at,
 	Bar,
@@ -15,8 +16,9 @@ import {
 	Plate,
 	Words,
 } from "./hud-art-kit";
+import { PanelText } from "./hud-art-text";
 import type { ArtProps, ArtTable } from "./hud-draw-context";
-import { STATE_VALUES } from "./hud-moment";
+import { inMoment, STATE_VALUES } from "./hud-moment";
 import { faceFont, panelColour, panelFont, units } from "./hud-paint";
 import { PLAYERS } from "./hud-samples";
 import {
@@ -57,7 +59,7 @@ function KillFeed({ ctx, element }: ArtProps) {
 	});
 	return (
 		<span
-			className={`pt-hb-feed${right ? "is-right" : ""}`}
+			className={cn("pt-hb-feed", right && "is-right")}
 			style={{ gap: units(spacing) }}
 		>
 			{rows.map((row) => {
@@ -173,6 +175,22 @@ function TargetPlate({ ctx }: ArtProps) {
 			</FaceWords>
 		</Plate>
 	);
+}
+
+/** Units the game leaves between a target ID's avatar and the name. */
+const AVATAR_GAP = 3;
+
+/** A target ID's name, moved right past the avatar as the game moves it. */
+function TargetName(props: ArtProps) {
+	const { ctx, element, panel } = props;
+	const avatar = element.parts.find((part) => part.def.id === "avatar");
+	const drawn =
+		avatar?.shown &&
+		inMoment(ctx.screen, avatar.target, avatar.defaults?.visible, ctx.state);
+	const indent = drawn
+		? avatar.frame.left + avatar.frame.wide + AVATAR_GAP - panel.frame.left
+		: 0;
+	return <PanelText {...props} indent={Math.max(0, indent)} />;
 }
 
 const BUILDINGS = [
@@ -481,6 +499,7 @@ export const GAME_ART: ArtTable = {
 			<HealthCross ctx={ctx} value={STATE_VALUES.health.normal} />
 		</span>
 	),
+	"game:targetId.name": TargetName,
 	"game:teamStatus": TeamStatus,
 	"game:voice": Voice,
 	"game:weaponSelection": WeaponSelection,

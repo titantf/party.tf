@@ -118,6 +118,7 @@ export function Workbench({
 					onGrid={builder.setGrid}
 					onRatio={(id) => edit((current) => setRatio(current, id))}
 					onState={showState}
+					picked={findPanel(elements, selected)}
 					ratio={layout.ratio}
 					screen={screen.id}
 					state={preview}

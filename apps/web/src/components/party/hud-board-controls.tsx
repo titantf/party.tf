@@ -1,14 +1,30 @@
 // Under the board: the moment it shows (the class you play, health, ammo
 // and Über states, and the game mode on the in-game screen), the preview
-// ratio, undo and redo, and the grid.
+// ratio, undo and redo, the grid, and the picked panel's name and place as
+// TF2 writes it.
 
 import type { HudLayout, ScreenId } from "@party.tf/hud";
 
 import { ClassPicker } from "./classes";
+import type { BoardPanel } from "./hud-frames";
+import { placementText } from "./hud-geometry";
 import type { History } from "./hud-history";
 import { RATIOS } from "./hud-look";
 import { type PreviewState, STATE_PICKS } from "./hud-moment";
 import { Picks } from "./parts";
+
+/** The picked panel's name and its xpos, ypos, wide and tall. */
+function PickedPlace({ panel }: { panel: BoardPanel }) {
+	const text = placementText(panel.defaults, panel.style?.placement);
+	return (
+		<output className="pt-hb-picked">
+			{panel.def.name}
+			<small>
+				{text.xpos} {text.ypos} {text.wide}x{text.tall}
+			</small>
+		</output>
+	);
+}
 
 export function BoardControls({
 	grid,
@@ -16,6 +32,7 @@ export function BoardControls({
 	onGrid,
 	onRatio,
 	onState,
+	picked,
 	ratio,
 	screen,
 	state,
@@ -25,6 +42,7 @@ export function BoardControls({
 	onGrid: (on: boolean) => void;
 	onRatio: (ratio: HudLayout["ratio"]) => void;
 	onState: (state: Partial<PreviewState>) => void;
+	picked: BoardPanel | undefined;
 	ratio: HudLayout["ratio"];
 	screen: ScreenId;
 	state: PreviewState;
@@ -98,6 +116,7 @@ export function BoardControls({
 					<i />
 					Grid
 				</label>
+				{picked ? <PickedPlace panel={picked} /> : null}
 			</div>
 		</div>
 	);
