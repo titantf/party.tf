@@ -1,9 +1,0 @@
-{
-  "extends": "@party.tf/config/tsconfig.base.json",
-  "compilerOptions": {
-    "lib": ["ESNext", "DOM", "DOM.Iterable"],
-    "types": []
-  },
-  "include": ["src/**/*.ts"],
-  "exclude": ["node_modules"]
-}

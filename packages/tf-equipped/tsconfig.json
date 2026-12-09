@@ -1,7 +1,0 @@
-{
-  "extends": "@party.tf/config/tsconfig.base.json",
-  "compilerOptions": {
-    "noEmit": true
-  },
-  "include": ["src/**/*.ts", "test/**/*.ts"]
-}

@@ -1,5 +1,0 @@
-env = false
-
-[test]
-# Route tests run against a real MongoDB (see test/setup/database.ts).
-preload = ["./test/setup/database.ts"]
