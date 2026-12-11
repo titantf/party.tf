@@ -1,0 +1,21 @@
+{
+  "name": "@party.tf/db",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@party.tf/api-client": "workspace:*",
+    "mongoose": "^9.12.1",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@party.tf/config": "workspace:*",
+    "typescript": "^6.0.3",
+    "varlock": "catalog:"
+  }
+}

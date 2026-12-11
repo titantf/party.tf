@@ -1,0 +1,62 @@
+/* What a 3D stage sits in: the merc's booth, used by the lobby and by
+ * Loadouts, and the box that shows one thing as large as it fits. */
+
+.pt-merc {
+	position: absolute;
+	inset: 0;
+}
+
+.pt-merc canvas {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	touch-action: pan-y;
+	cursor: grab;
+	opacity: 0;
+	transition: opacity 240ms;
+}
+
+.pt-merc canvas:active {
+	cursor: grabbing;
+}
+
+.pt-merc canvas[data-state="ready"] {
+	opacity: 1;
+}
+
+/* Until the model is in, the class emblem holds the spot. */
+.pt-merc__wait {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 160px;
+	height: 160px;
+	object-fit: contain;
+	opacity: 0.5;
+	transform: translate(-50%, -50%);
+}
+
+.pt-merc:has(canvas[data-state="ready"]) .pt-merc__wait {
+	display: none;
+}
+
+/* A box that shows one thing as large as fits both ways, whatever its
+ * ratio: the film screen, the HUD frame. --pt-fit-h is the height to fit. */
+.pt-fit {
+	--pt-fit-h: 100cqh;
+
+	display: grid;
+	place-items: center;
+	min-height: 0;
+	container-type: size;
+}
+
+@media (max-width: 1100px) {
+	/* No fixed height here: the box is as wide as the screen allows. */
+	.pt-fit {
+		--pt-fit-h: 60svh;
+
+		container-type: inline-size;
+	}
+}

@@ -1,0 +1,23 @@
+{
+  "name": "@party.tf/stage",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@party.tf/tf-equipped": "workspace:*",
+    "three": "0.181",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@party.tf/config": "workspace:*",
+    "@types/three": "0.181",
+    "typescript": "^6.0.3"
+  }
+}

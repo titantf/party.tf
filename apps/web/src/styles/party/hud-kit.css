@@ -1,0 +1,314 @@
+/* The HUD drawn on the board: labels, plates, bars and TF2's images drawn
+ * as their shapes. The panels the game draws in code are in hud-game.css.
+ * Every length is in TF2's units
+ * (--u, set on .pt-hb), so a drawing scales with the board the way the HUD
+ * scales with your screen. */
+
+/* ---------- Layout helpers ---------- */
+
+.pt-hb-fill {
+	position: absolute;
+	inset: 0;
+}
+
+.pt-hb-centre {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.pt-hb-row {
+	display: flex;
+	gap: calc(var(--u) * 4);
+	align-items: center;
+}
+
+.pt-hb-stack {
+	display: flex;
+	flex-direction: column;
+	gap: calc(var(--u) * 3);
+}
+
+.pt-hb-pad {
+	padding: calc(var(--u) * 5) calc(var(--u) * 7);
+}
+
+/* ---------- Text ---------- */
+
+.pt-hb-text {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	overflow: hidden;
+	white-space: nowrap;
+	text-shadow: calc(var(--u) * 1) calc(var(--u) * 1) 0 rgba(0, 0, 0, 0.7);
+}
+
+.pt-hb-text.is-wrap {
+	line-height: 1.15;
+	white-space: normal;
+}
+
+.pt-hb-words {
+	overflow: hidden;
+	text-overflow: clip;
+	white-space: nowrap;
+	text-shadow: calc(var(--u) * 1) calc(var(--u) * 1) 0 rgba(0, 0, 0, 0.7);
+}
+
+.pt-hb-float {
+	position: absolute;
+	transform: translate(-50%, -50%);
+}
+
+/* Menu buttons are plates with their label on them. */
+.pt-hb-el--button > .pt-hb-text,
+.pt-hb-el--loadout > .pt-hb-text {
+	background: linear-gradient(rgba(64, 58, 53, 0.95), rgba(40, 36, 33, 0.95));
+	border-radius: calc(var(--u) * 3);
+	box-shadow: 0 calc(var(--u) * 1) 0 rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- Plates, bars, coins, icons ---------- */
+
+.pt-hb-plate {
+	display: flex;
+	gap: calc(var(--u) * 4);
+	align-items: center;
+	min-width: 0;
+	background: rgba(36, 33, 31, 0.82);
+	border-radius: calc(var(--u) * 4);
+}
+
+.pt-hb-plate--deep {
+	background: rgba(12, 11, 10, 0.78);
+}
+
+.pt-hb-plate--tan {
+	color: #3e3a35;
+	text-shadow: none;
+	background: rgba(235, 226, 202, 0.92);
+}
+
+.pt-hb-plate--tan .pt-hb-words {
+	text-shadow: none;
+}
+
+.pt-hb-plate--blu {
+	background: var(--hb-blu);
+}
+
+.pt-hb-plate--red {
+	background: var(--hb-red);
+}
+
+.pt-hb-bar {
+	position: absolute;
+	inset: 0;
+	display: block;
+	min-height: 2px;
+	color: var(--hb-tan);
+	background: rgba(0, 0, 0, 0.55);
+	border-radius: calc(var(--u) * 1);
+}
+
+.pt-hb-stack .pt-hb-bar,
+.pt-hb-plate .pt-hb-bar {
+	position: relative;
+	flex: 1;
+	height: calc(var(--u) * 5);
+}
+
+.pt-hb-bar::after {
+	position: absolute;
+	inset: 0 auto 0 0;
+	width: var(--fill);
+	content: "";
+	background: currentColor;
+	border-radius: inherit;
+}
+
+.pt-hb-coin {
+	display: grid;
+	place-items: center;
+	width: 100%;
+	max-width: 100%;
+	height: 100%;
+	max-height: 100%;
+	aspect-ratio: 1;
+}
+
+.pt-hb-coin img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	filter: drop-shadow(0 calc(var(--u) * 1) 0 rgba(0, 0, 0, 0.5));
+}
+
+.pt-hb-coin--random {
+	font-family: var(--pt-display);
+	font-size: calc(var(--u) * 30);
+	font-style: normal;
+	color: var(--hb-tan);
+	background: rgba(36, 33, 31, 0.85);
+	border-radius: 50%;
+}
+
+.pt-hb-icon {
+	flex: none;
+	width: calc(var(--u) * 10);
+	height: calc(var(--u) * 10);
+	fill: currentColor;
+}
+
+.pt-hb-cross {
+	position: relative;
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: calc(var(--u) * 22);
+	height: calc(var(--u) * 22);
+	color: #3e3a35;
+}
+
+.pt-hb-cross svg {
+	position: absolute;
+	inset: 0;
+	fill: var(--hb-tan);
+}
+
+.pt-hb-cross .pt-hb-words {
+	position: relative;
+	font-size: calc(var(--u) * 9);
+	text-shadow: none;
+}
+
+/* ---------- TF2's images, drawn as their shapes ---------- */
+
+.pt-hb-img {
+	position: absolute;
+	inset: 0;
+	display: block;
+}
+
+.pt-hb-img--plate {
+	background: rgba(36, 33, 31, 0.72);
+	border-radius: calc(var(--u) * 5);
+}
+
+.pt-hb-img--fill {
+	color: rgba(0, 0, 0, 0.7);
+	background: currentColor;
+}
+
+.pt-hb-img--blu {
+	background: var(--hb-blu);
+	border-radius: calc(var(--u) * 3);
+}
+
+.pt-hb-img--red {
+	background: var(--hb-red);
+	border-radius: calc(var(--u) * 3);
+}
+
+.pt-hb-img--line {
+	top: 50%;
+	bottom: auto;
+	height: max(1px, calc(var(--u) * 1));
+	background: rgba(235, 226, 202, 0.45);
+}
+
+.pt-hb-img--cross,
+.pt-hb-img--cross-bg,
+.pt-hb-img--glow {
+	clip-path: polygon(
+		30% 0,
+		70% 0,
+		70% 30%,
+		100% 30%,
+		100% 70%,
+		70% 70%,
+		70% 100%,
+		30% 100%,
+		30% 70%,
+		0 70%,
+		0 30%,
+		30% 30%
+	);
+}
+
+.pt-hb-img--cross {
+	color: var(--hb-tan);
+	background: currentColor;
+}
+
+.pt-hb-img--cross.is-low {
+	animation: pt-hb-blink 0.5s steps(2) infinite;
+}
+
+.pt-hb-img--cross-bg {
+	background: rgba(0, 0, 0, 0.6);
+}
+
+.pt-hb-img--glow.is-buffed {
+	background: rgba(120, 190, 255, 0.85);
+	animation: pt-hb-pulse 0.9s ease-in-out infinite alternate;
+}
+
+.pt-hb-img--glow.is-low {
+	background: rgba(255, 60, 40, 0.85);
+	animation: pt-hb-pulse 0.5s ease-in-out infinite alternate;
+}
+
+.pt-hb-img--low {
+	background: radial-gradient(rgba(255, 50, 40, 0.55), transparent 70%);
+	animation: pt-hb-blink 0.5s steps(2) infinite;
+}
+
+.pt-hb-img--ring {
+	border: calc(var(--u) * 3) solid rgba(235, 226, 202, 0.35);
+	border-top-color: var(--hb-tan);
+	border-radius: 50%;
+}
+
+.pt-hb-img--marker {
+	background: var(--hb-tan);
+	clip-path: polygon(50% 100%, 0 0, 100% 0);
+}
+
+.pt-hb-img--coin {
+	display: grid;
+	place-items: center;
+}
+
+.pt-hb-img--logo {
+	display: grid;
+	align-content: center;
+	font-family: "TF2 Build", sans-serif;
+	font-size: calc(var(--u) * 22);
+	color: #f0e6cf;
+	text-transform: uppercase;
+	text-shadow: calc(var(--u) * 2) calc(var(--u) * 2) 0 rgba(0, 0, 0, 0.6);
+}
+
+.pt-hb-img--avatar {
+	display: grid;
+	place-items: center;
+	font-family: var(--pt-display);
+	font-size: calc(var(--u) * 10);
+	color: #fff;
+	background: var(--hb-blu);
+	border-radius: calc(var(--u) * 2);
+}
+
+@keyframes pt-hb-pulse {
+	from {
+		opacity: 0.35;
+	}
+}
+
+@keyframes pt-hb-blink {
+	50% {
+		opacity: 0.4;
+	}
+}

@@ -1,0 +1,9 @@
+{
+  "class": "soldier",
+  "items": {
+    "6": { "s": "melee" },
+    "10": { "s": "secondary" },
+    "18": { "s": "primary" },
+    "30000": { "s": "cosmetic", "st": { "0": {}, "1": {} } }
+  }
+}

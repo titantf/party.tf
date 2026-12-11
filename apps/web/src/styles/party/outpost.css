@@ -1,0 +1,336 @@
+/* The Outpost: the search, one list of trades laid out the way TF2 Outpost
+ * did it, and the price check. Three columns as tall as the screen; the
+ * list scrolls inside its own. */
+
+.pt-op {
+	--pt-shade-l: 270px;
+	--pt-shade-r: 340px;
+
+	display: grid;
+	grid-template-columns: var(--pt-shade-l) minmax(0, 1fr) var(--pt-shade-r);
+	gap: 16px;
+	min-height: 0;
+}
+
+.pt-op__filters button {
+	flex: 1 1 40%;
+	justify-content: center;
+}
+
+/* Anywhere, Has, Wants: three on one line. */
+.pt-op__sides {
+	flex-wrap: nowrap;
+}
+
+.pt-op__sides button {
+	flex: 1 1 auto;
+	min-width: 0;
+	padding-inline: 6px;
+	font-size: 15px;
+}
+
+.pt-op__rule {
+	margin: 0;
+}
+
+.pt-op__list {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	/* Rows keep their full height and the list scrolls; without this a short
+	 * window squeezes every card and cuts its notes off. */
+	grid-auto-rows: max-content;
+	gap: 14px;
+	align-content: start;
+	padding: 0 6px 6px 0;
+	margin: 0;
+}
+
+/* ---------- A trade: a bar, one row of items, and the notes ---------- */
+
+/* A trade, and a finished one in Recently done, is a card with round
+ * corners: the one thing on this screen that is a surface of its own. */
+.pt-trade,
+.pt-op__list .pt-row {
+	background: var(--pt-stripes), var(--pt-panel);
+	border-radius: var(--pt-r-card);
+	box-shadow: var(--pt-drop);
+}
+
+.pt-trade {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	overflow: hidden;
+}
+
+/* One line: a long name gives way, the two buttons keep the right end. */
+.pt-trade header {
+	display: grid;
+	grid-template-columns: minmax(0, auto) auto auto 1fr;
+	gap: 6px 10px;
+	align-items: center;
+	padding: 8px 10px 8px 12px;
+	color: var(--pt-ink);
+	background: var(--pt-fill-plate-flat);
+}
+
+.pt-trade header small {
+	font-family: var(--pt-label);
+	font-size: 15px;
+	color: var(--pt-ink-soft);
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.pt-trade__do {
+	display: flex;
+	gap: 8px;
+	justify-self: end;
+}
+
+.pt-trade__rep {
+	padding: 4px 7px 2px;
+	font-family: var(--pt-display);
+	font-size: 14px;
+	line-height: 1;
+	color: #fff9e6;
+	background: var(--pt-grn-dark);
+	border-radius: 5px;
+}
+
+.pt-trade__rep.is-new {
+	color: var(--pt-ink);
+	background: var(--pt-ylw);
+}
+
+.pt-trade header .pt-btn {
+	--lift: var(--pt-bevel), 0 2px 0 rgba(0, 0, 0, 0.45);
+
+	padding: 7px 12px 5px;
+	font-size: 16px;
+}
+
+/* A bookmarked trade keeps its button lit. */
+.pt-trade header .pt-btn.is-on {
+	--plate: var(--pt-fill-tool);
+
+	color: var(--pt-on-tool);
+}
+
+.pt-trade header .pt-btn svg {
+	width: 14px;
+	height: 14px;
+}
+
+/* One row, as on TF2 Outpost: what they have, the arrow, what they want.
+ * It packs to the left and reads left to right. When it is too long, the
+ * arrow and the wanted items go to the next line together. */
+.pt-trade__swap {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	align-items: center;
+	padding: 12px 12px 0;
+}
+
+.pt-trade__for,
+.pt-trade__items {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+	min-width: 0;
+	max-width: 100%;
+}
+
+.pt-trade__items {
+	flex-wrap: wrap;
+}
+
+.pt-trade__arrow {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 56px;
+	color: var(--pt-tool-hi);
+	filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.45));
+}
+
+.pt-trade__arrow svg {
+	width: 38px;
+	height: 38px;
+	fill: currentColor;
+}
+
+.pt-trade__or {
+	padding-left: 6px;
+	font-family: var(--pt-label);
+	font-size: 17px;
+	color: var(--pt-cream);
+	text-transform: uppercase;
+}
+
+.pt-trade p {
+	padding: 10px 14px 12px;
+	margin: 0;
+	font-size: 14px;
+	line-height: 1.5;
+	color: #e3d9c2;
+}
+
+/* ---------- Price check ---------- */
+
+.pt-price .pt-panel__head {
+	margin: 0;
+}
+
+.pt-price__item {
+	display: flex;
+	gap: 14px;
+	align-items: center;
+}
+
+.pt-price__item > div {
+	display: grid;
+	gap: 6px;
+	min-width: 0;
+}
+
+.pt-price__item b {
+	font-family: var(--pt-display);
+	font-size: 24px;
+	font-weight: 400;
+	line-height: 1;
+	color: color-mix(in srgb, var(--q, var(--pt-cream)) 78%, #fff);
+	text-transform: uppercase;
+}
+
+.pt-price__item span {
+	font-size: 13px;
+	color: var(--pt-muted);
+}
+
+.pt-price__side h3 {
+	display: flex;
+	gap: 8px;
+	align-items: baseline;
+	margin: 0 0 8px;
+	font-family: var(--pt-display);
+	font-size: 19px;
+	font-weight: 400;
+	line-height: 1;
+	text-transform: uppercase;
+}
+
+.pt-price__side h3 small {
+	font-family: var(--pt-label);
+	font-size: 15px;
+	color: var(--pt-muted);
+}
+
+.pt-price__side ul {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 4px;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.pt-price__side li {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	padding: 3px 0;
+}
+
+/* A long name gives way, so the price and the time always show. */
+.pt-price__side li .pt-who {
+	flex: 1;
+	min-width: 0;
+	font-size: 15px;
+}
+
+.pt-price__side li .pt-who > span {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.pt-price__side li .pt-who i {
+	width: 24px;
+	height: 24px;
+	font-size: 14px;
+}
+
+.pt-price__side li b {
+	font-family: var(--pt-display);
+	font-size: 18px;
+	font-weight: 400;
+	line-height: 1;
+	color: var(--pt-grn-hi);
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.pt-price__side li small {
+	width: 46px;
+	font-family: var(--pt-label);
+	font-size: 14px;
+	color: var(--pt-muted);
+	text-align: right;
+	white-space: nowrap;
+}
+
+.pt-price__none {
+	margin: 0;
+	font-size: 13px;
+	color: var(--pt-muted);
+}
+
+.pt-price__actions {
+	display: flex;
+	gap: 8px;
+}
+
+.pt-price__actions .pt-btn {
+	flex: 1;
+}
+
+/* ---------- Recently done ---------- */
+
+.pt-op__list .pt-stamp {
+	flex: none;
+	font-size: 18px;
+	color: var(--pt-grn-hi);
+	border-color: var(--pt-grn-hi);
+}
+
+/* ---------- A smaller laptop: the side panels give the list room ---------- */
+
+@media (max-width: 1300px) {
+	.pt-op {
+		--pt-shade-l: 220px;
+		--pt-shade-r: 322px;
+
+		gap: 12px;
+	}
+}
+
+/* ---------- Narrow screens: one column, the screen scrolls ---------- */
+
+@media (max-width: 1100px) {
+	.pt-op {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 760px) {
+	/* Too narrow for the bar on one line: the buttons go under the name. */
+	.pt-trade__do {
+		grid-column: 1 / -1;
+	}
+
+	.pt-trade__arrow {
+		width: 44px;
+	}
+}

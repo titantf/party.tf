@@ -1,0 +1,203 @@
+"use client";
+
+// The backpack of the Loadouts screen: everything from the TF2 catalog that
+// fits the open slot, with a search, and paint and style for the item worn.
+
+import type { CatalogEntry, ItemPick } from "@party.tf/stage";
+import { useState } from "react";
+
+import {
+	isWeaponSlot,
+	type PoolItem,
+	type SlotId,
+	searchPool,
+	tileItem,
+} from "./loadout-kit";
+import { PAINTS, paintCss } from "./paints";
+import { ItemTile, Pick } from "./parts";
+import type { CatalogState } from "./use-catalog";
+
+/** Items shown at first, and added by each "Show more". */
+const PAGE = 48;
+
+function Paints({
+	onPaint,
+	paint,
+}: {
+	onPaint: (paint: number | undefined) => void;
+	paint: number | undefined;
+}) {
+	const worn = PAINTS.find((entry) => entry.color === paint);
+	return (
+		<div className="pt-lo__option">
+			<span>
+				Paint
+				<small>{worn?.name ?? "None"}</small>
+			</span>
+			<div className="pt-lo__paints">
+				<Pick
+					aria-label="No paint"
+					className="pt-lo__paint pt-lo__paint--none"
+					on={paint === undefined}
+					onClick={() => onPaint(undefined)}
+					title="No paint"
+				/>
+				{PAINTS.map((entry) => (
+					<Pick
+						aria-label={entry.name}
+						className="pt-lo__paint"
+						key={entry.color}
+						on={entry.color === paint}
+						onClick={() => onPaint(entry.color)}
+						style={{ background: paintCss(entry.color) }}
+						title={entry.name}
+					/>
+				))}
+			</div>
+		</div>
+	);
+}
+
+function Styles({
+	entry,
+	onStyle,
+	style,
+}: {
+	entry: CatalogEntry;
+	onStyle: (style: number | undefined) => void;
+	style: number | undefined;
+}) {
+	const ids = Object.keys(entry.st ?? {}).map(Number);
+	if (ids.length === 0) {
+		return null;
+	}
+	return (
+		<div className="pt-lo__option">
+			<span>Style</span>
+			<div className="pt-picks">
+				<Pick on={style === undefined} onClick={() => onStyle(undefined)}>
+					Default
+				</Pick>
+				{ids.map((id) => (
+					<Pick key={id} on={id === style} onClick={() => onStyle(id)}>
+						Style {id + 1}
+					</Pick>
+				))}
+			</div>
+		</div>
+	);
+}
+
+/** What the backpack says while it has nothing to show. */
+const EMPTY: Readonly<Record<CatalogState["state"], string>> = {
+	failed: "The locker is stuck",
+	loading: "Opening the locker",
+	ready: "Nothing by that name",
+};
+
+export function LoadoutPack({
+	catalog,
+	onPick,
+	pick,
+	pool,
+	slot,
+	slotName,
+}: {
+	catalog: CatalogState;
+	/** Puts an item in the open slot, or empties it. */
+	onPick: (pick: ItemPick | undefined) => void;
+	/** What the open slot holds now. */
+	pick: ItemPick | undefined;
+	pool: readonly PoolItem[];
+	slot: SlotId;
+	slotName: string;
+}) {
+	const [search, setSearch] = useState("");
+	const [shown, setShown] = useState(PAGE);
+	const found = searchPool(pool, search);
+	const worn = pick ? catalog.catalog?.items[String(pick.defindex)] : undefined;
+	const cosmetic = !isWeaponSlot(slot);
+	const styled = Object.keys(worn?.st ?? {}).length > 0;
+
+	return (
+		<div className="pt-lo__pack pt-panel">
+			<h2 className="pt-panel__head">
+				{slotName}
+				<small>
+					{found.length.toLocaleString("en")}{" "}
+					{found.length === 1 ? "item" : "items"}
+				</small>
+			</h2>
+			<div className="pt-lo__find">
+				<input
+					aria-label={`Search ${slotName} items`}
+					className="pt-input"
+					onChange={(event) => {
+						setSearch(event.target.value);
+						setShown(PAGE);
+					}}
+					placeholder="Search"
+					type="search"
+					value={search}
+				/>
+				{cosmetic && pick ? (
+					<button
+						className="pt-btn pt-btn--row pt-btn--sm"
+						onClick={() => onPick(undefined)}
+						type="button"
+					>
+						Take it off
+					</button>
+				) : null}
+			</div>
+
+			{pick && worn && (cosmetic || styled) ? (
+				<div className="pt-lo__options">
+					{cosmetic ? (
+						<Paints
+							onPaint={(paint) => onPick({ ...pick, paint })}
+							paint={pick.paint}
+						/>
+					) : null}
+					<Styles
+						entry={worn}
+						onStyle={(style) => onPick({ ...pick, style })}
+						style={pick.style}
+					/>
+				</div>
+			) : null}
+
+			{catalog.state === "ready" && found.length > 0 ? (
+				<div className="pt-lo__grid pt-scroll">
+					{found.slice(0, shown).map(({ defindex, entry }) => {
+						const on = pick?.defindex === defindex;
+						return (
+							<Pick
+								className="pt-lo__pick"
+								key={defindex}
+								on={on}
+								onClick={() => onPick({ defindex })}
+							>
+								<ItemTile item={tileItem(entry)} />
+								<span className="pt-q-unique">{entry.n}</span>
+							</Pick>
+						);
+					})}
+					{found.length > shown ? (
+						<button
+							className="pt-btn pt-btn--row pt-lo__more"
+							onClick={() => setShown(shown + PAGE)}
+							type="button"
+						>
+							Show {Math.min(PAGE, found.length - shown)} more
+						</button>
+					) : null}
+				</div>
+			) : (
+				<p className="pt-empty">
+					<strong>{EMPTY[catalog.state]}</strong>
+				</p>
+			)}
+		</div>
+	);
+}

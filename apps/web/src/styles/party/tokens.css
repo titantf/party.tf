@@ -1,0 +1,282 @@
+/* ==========================================================================
+ * party.tf: one palette, one set of parts, one frame for all four tools.
+ *
+ * The world is TF2's, the same one renown.tf uses: its fonts, tan plates,
+ * hard shadows, team colours and painted scenes. party.tf's own
+ * layer is the rec room behind respawn: a string of bunting and four
+ * stations in one room. It is built like a game's menu: a lobby where you
+ * pick a mode, and screens as tall as the window that never scroll. Each
+ * tool is a mode, a station of the room, and owns one team colour.
+ *
+ *   Loadouts      the lockers          RED
+ *   Easy SFM      the film set         YLW
+ *   HUD builder   the drafting table   BLU
+ *   The Outpost   the notice board     GRN
+ *
+ * Rules:
+ *   - Shadows are hard offsets. No blur glows, no glass, no backdrop blur.
+ *   - Nothing is a box in a box. A screen's columns sit on shade that runs
+ *     off the window's edges; no panel has a frame.
+ *   - Shapes say what a thing is. What you choose among is a rounded plate.
+ *     The one main button leans forward. Where you are is a word with a
+ *     stroke under it, or a leaning band behind a row. Classes are coins.
+ *   - A tool's colour marks where you are, what is selected and the one main
+ *     button of the screen. It is never decoration, and never a colour per card.
+ *   - TF2 Build never below 14px. Sentences are Verdana, sentence case.
+ *   - No monospace anywhere.
+ *   - The page never scrolls. A panel that holds more than fits scrolls
+ *     inside itself.
+ *   - No text that only explains the screen. A label, a name, a number.
+ *
+ * Files, each one job and under 500 lines:
+ *   tokens.css (this)   colours, type, fills
+ *   frame.css           the bar, the rec room behind, the screen
+ *   parts.css           buttons, the leaning plate, picks, class coins,
+ *                       switches, tags, the pennant
+ *   panels.css          paper, the side shade, rows, fields, the small label
+ *   items.css           the item tile, a person
+ *   cards.css           saved loadouts and saved HUDs as cards
+ *   stage.css           the merc's booth, the box that fits one thing
+ *   lobby.css           the lobby and mode select
+ *   loadouts.css        Loadouts
+ *   sfm.css             Easy SFM: the call sheet
+ *   sfm-screen.css      Easy SFM: screen, transport, reel, render
+ *   sfm-clips.css       Easy SFM: finished clips
+ *   hud.css             HUD builder: screens, the frame, the board
+ *   hud-kit.css         HUD builder: the HUD parts on the board
+ *   hud-panel.css       HUD builder: the element list, the inspector
+ *   outpost.css         The Outpost
+ *   outpost-thread.css  The Outpost: the comments under a trade
+ * ========================================================================== */
+
+@font-face {
+	font-family: "TF2 Build";
+	src: url("/assets/tf2/tf2-build.ttf") format("truetype");
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "TF2 Secondary";
+	src: url("/assets/tf2/tf2-secondary.ttf") format("truetype");
+	font-display: swap;
+}
+
+:root {
+	/* Wall and panels: barn timber, a shade warmer than Renown's dusk */
+	--pt-wall-deep: #191412;
+	--pt-wall: #29221d;
+	--pt-panel: #3d352d;
+	--pt-panel-deep: #1f1a17;
+	--pt-line: rgba(235, 226, 202, 0.18);
+
+	/* Plates and paper: TF2 menu tans */
+	--pt-cream: #ebe2ca;
+	--pt-paper: #f3e9cf;
+	--pt-paper-low: #e0d5b8;
+	--pt-tan: #c5bba5;
+	--pt-tan-dark: #9a9080;
+	--pt-ink: #2a2725;
+	--pt-ink-soft: #5d554a;
+	--pt-muted: #b9ae99;
+	--pt-cork: #b98a55;
+	--pt-cork-dark: #8f6638;
+
+	/* The four teams. One per tool. */
+	--pt-red: #b8383b;
+	--pt-red-hi: #d95c50;
+	--pt-red-dark: #7e2527;
+	--pt-ylw: #e3ac2f;
+	--pt-ylw-hi: #f6d264;
+	--pt-ylw-dark: #a97a1f;
+	--pt-blu: #5885a2;
+	--pt-blu-hi: #7aa5c0;
+	--pt-blu-dark: #395a70;
+	--pt-grn: #7fa645;
+	--pt-grn-hi: #9cc65a;
+	--pt-grn-dark: #4c6b22;
+
+	/* TF2 logo orange: the label above a heading, and the logo. */
+	--pt-orange: #e8853d;
+
+	/* The tool you are in. Home has no tool, so it falls back to orange. */
+	--pt-tool: var(--pt-orange);
+	--pt-tool-hi: #f3a25f;
+	--pt-tool-dark: #a8551c;
+	--pt-on-tool: #fff3e2;
+
+	/* TF2 item qualities: item names and tile edges only. */
+	--q-normal: #b2b2b2;
+	--q-unique: #ffd700;
+	--q-vintage: #476291;
+	--q-genuine: #4d7455;
+	--q-strange: #cf6a32;
+	--q-unusual: #8650ac;
+	--q-haunted: #38f3ab;
+	--q-collectors: #aa0000;
+
+	--pt-display: "TF2 Build", "Arial Narrow", sans-serif;
+	--pt-label: "TF2 Secondary", "TF2 Build", sans-serif;
+	--pt-text: Verdana, "DejaVu Sans", Geneva, sans-serif;
+
+	/* Corners: TF2's own menu plates are rounded, never square. */
+	--pt-r: 7px;
+	--pt-r-card: 10px;
+	/* The forward lean of the main button and of the band behind a row. */
+	--pt-lean: -9deg;
+	/* The shade a screen's side columns sit on. */
+	--pt-shade: rgba(19, 14, 11, 0.86);
+
+	--pt-drop: 0 4px 0 rgba(0, 0, 0, 0.5);
+	--pt-bevel:
+		inset 0 2px 0 rgba(255, 255, 255, 0.45),
+		inset 0 -3px 0 rgba(42, 39, 37, 0.22);
+	--pt-gutter: clamp(16px, 4vw, 56px);
+	--pt-stripes: repeating-linear-gradient(
+		135deg,
+		rgba(255, 255, 255, 0.035) 0 3px,
+		transparent 3px 9px
+	);
+	/* Fills and lifts: one definition each, used on every screen. */
+	--pt-fill-paper: linear-gradient(var(--pt-paper), var(--pt-paper-low));
+	--pt-fill-plate: linear-gradient(
+		#f1e8d0,
+		var(--pt-tan) 55%,
+		var(--pt-tan-dark)
+	);
+	--pt-fill-plate-flat: linear-gradient(#f1e8d0, var(--pt-tan));
+	--pt-bevel-drop: var(--pt-bevel), var(--pt-drop);
+
+	/* The rec room painting, shared by the backdrop and every crop of it. */
+	--pt-painting: url("/assets/art/rec-room-4096.webp");
+	--pt-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 -.16'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* The tool's own fill. It is declared wherever a tool's colours are set, so
+ * it is mixed from that tool's colours and not from the page's. */
+:root,
+[data-tool] {
+	--pt-fill-tool: linear-gradient(
+		var(--pt-tool-hi),
+		var(--pt-tool) 50%,
+		var(--pt-tool-dark)
+	);
+}
+
+[data-tool="loadouts"] {
+	--pt-tool: var(--pt-red);
+	--pt-tool-hi: var(--pt-red-hi);
+	--pt-tool-dark: var(--pt-red-dark);
+	--pt-on-tool: #fff3e2;
+}
+
+[data-tool="sfm"] {
+	--pt-tool: var(--pt-ylw);
+	--pt-tool-hi: var(--pt-ylw-hi);
+	--pt-tool-dark: var(--pt-ylw-dark);
+	--pt-on-tool: var(--pt-ink);
+}
+
+[data-tool="hud"] {
+	--pt-tool: var(--pt-blu);
+	--pt-tool-hi: var(--pt-blu-hi);
+	--pt-tool-dark: var(--pt-blu-dark);
+	--pt-on-tool: #f2f6f8;
+}
+
+[data-tool="outpost"] {
+	--pt-tool: var(--pt-grn);
+	--pt-tool-hi: var(--pt-grn-hi);
+	--pt-tool-dark: var(--pt-grn-dark);
+	--pt-on-tool: #fff9e6;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	min-width: 320px;
+	background: var(--pt-wall-deep);
+}
+
+body {
+	min-width: 320px;
+	margin: 0;
+	overflow-x: hidden;
+}
+
+button,
+a {
+	-webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+	display: none !important;
+}
+
+/* ---------- The app: one bar, one screen as tall as the window ---------- */
+
+.pt-app {
+	position: relative;
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr);
+	grid-template-columns: minmax(0, 1fr);
+	height: 100svh;
+	overflow: hidden;
+	font-family: var(--pt-text);
+	font-size: 15px;
+	line-height: 1.55;
+	color: var(--pt-cream);
+	background:
+		var(--pt-grain),
+		radial-gradient(
+			110% 620px at 50% 0,
+			rgba(196, 122, 66, 0.13),
+			rgba(196, 122, 66, 0) 72%
+		),
+		linear-gradient(#2f2721, #241d19);
+}
+
+/* Zero specificity, so a part's own font always wins. */
+:where(.pt-app) :where(button, input, select, textarea) {
+	font-family: inherit;
+}
+
+.pt-app a {
+	color: inherit;
+}
+
+.pt-app :focus-visible {
+	outline: 3px solid var(--pt-cream);
+	outline-offset: 3px;
+}
+
+.pt-app img {
+	max-width: none;
+}
+
+/* Button groups are fieldsets for screen readers; drop the browser frame. */
+:where(.pt-app) fieldset {
+	min-inline-size: 0;
+	padding: 0;
+	margin: 0;
+	border: 0;
+}
+
+/* ---------- Motion off ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+	.pt-app *,
+	.pt-app *::before,
+	.pt-app *::after {
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+	}
+}
+
+@media (max-width: 760px) {
+	.pt-app {
+		font-size: 14px;
+	}
+}

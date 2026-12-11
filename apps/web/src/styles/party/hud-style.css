@@ -1,0 +1,164 @@
+/* HUD builder, the style tab: theme colours, font roles and uploads,
+ * the schema's switches. The rest of the side panel is in hud-panel.css. */
+
+/* ---------- Colours and fonts ---------- */
+
+.pt-hb-colour {
+	display: grid;
+	gap: 8px;
+}
+
+.pt-hud__inks {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	align-items: center;
+}
+
+.pt-hud__inks button,
+.pt-hb-colour__wheel {
+	width: 30px;
+	height: 30px;
+	padding: 0;
+	cursor: pointer;
+	border: 2px solid var(--pt-panel-deep);
+	border-radius: 5px;
+	box-shadow: 0 3px 0 rgba(0, 0, 0, 0.5);
+}
+
+.pt-hud__inks button.is-on {
+	outline: 3px solid var(--pt-cream);
+	outline-offset: 2px;
+}
+
+.pt-hud__inks .pt-hb-colour__tf2 {
+	width: auto;
+	padding: 0 6px;
+	font-family: var(--pt-display);
+	font-size: 12px;
+	color: #2a2725;
+	background: var(--pt-tan);
+}
+
+.pt-hb-colour__wheel {
+	background: conic-gradient(red, yellow, lime, cyan, blue, magenta, red);
+}
+
+.pt-hb-colour__wheel::-webkit-color-swatch-wrapper {
+	padding: 0;
+	opacity: 0;
+}
+
+.pt-hud__fonts {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 6px;
+}
+
+.pt-hb-fontpick {
+	position: relative;
+	display: grid;
+}
+
+.pt-hb-fontpick > button:first-child {
+	display: grid;
+	gap: 3px;
+	justify-items: start;
+	min-width: 0;
+	padding: 7px 9px 6px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	font-size: 12px;
+	line-height: 1;
+	color: var(--pt-ink);
+	text-align: left;
+	white-space: nowrap;
+	cursor: pointer;
+	background: var(--pt-fill-plate);
+	border: 0;
+	border-radius: 5px;
+	box-shadow: var(--pt-bevel-drop);
+}
+
+.pt-hb-fontpick > button:first-child b {
+	font-size: 22px;
+	font-weight: 400;
+}
+
+.pt-hb-fontpick > button.is-on {
+	color: var(--pt-on-tool);
+	background: var(--pt-fill-tool);
+}
+
+.pt-hb-fontpick__drop {
+	position: absolute;
+	top: 4px;
+	right: 4px;
+	display: grid;
+	place-items: center;
+	width: 20px;
+	height: 20px;
+	padding: 0;
+	color: var(--pt-ink);
+	cursor: pointer;
+	background: rgba(255, 255, 255, 0.5);
+	border: 0;
+	border-radius: 4px;
+}
+
+.pt-hb-fontpick__drop svg {
+	width: 11px;
+	height: 11px;
+	fill: currentColor;
+}
+
+.pt-app .pt-hud__fonts .pt-hud__upload {
+	display: flex;
+	grid-column: 1 / -1;
+	gap: 8px;
+	align-items: center;
+	justify-content: center;
+	padding: 9px;
+	font-family: var(--pt-display);
+	font-size: 15px;
+	color: var(--pt-cream);
+	text-transform: uppercase;
+	cursor: pointer;
+	background: rgba(235, 226, 202, 0.08);
+	border-radius: 5px;
+}
+
+.pt-hud__upload:hover,
+.pt-hud__upload:focus-within {
+	background: rgba(235, 226, 202, 0.16);
+}
+
+.pt-hud__upload svg {
+	width: 15px;
+	height: 15px;
+	fill: currentColor;
+}
+
+/* A file input lives inside its label, out of sight but still focusable. */
+.pt-hb-file {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+}
+
+.pt-hud__toggles {
+	display: grid;
+	gap: 11px;
+}
+
+.pt-hb-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.pt-hb-actions label.pt-btn {
+	position: relative;
+	cursor: pointer;
+}
